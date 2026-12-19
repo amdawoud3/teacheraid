@@ -3,52 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#0b1111" />
   <title>TeacherAid</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f3f6f6;
       --surface: #ffffff;
-      --surface-2: #eef2f6;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --accent: #0f766e;
-      --accent-text: #ffffff;
-      --accent-soft: #ccfbf1;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
+      --surface-2: #e9efef;
+      --text: #0b1414;
+      --muted: #526363;
+      --border: #d0dada;
+      --hero-bg: linear-gradient(135deg, #86e3de 0%, #5fd3cc 100%);
+      --hero-text: #072625;
+      --hero-sub: rgba(7, 38, 37, 0.72);
+      --hero-pill: rgba(255, 255, 255, 0.38);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.14);
+      --accent-pill: #7be0da;
+      --accent-pill-text: #062827;
+      --nav-active: #c87b4b;
       --ok: #15803d;
-      --ok-soft: #dcfce7;
+      --ok-soft: rgba(21, 128, 61, 0.14);
       --warn: #b45309;
-      --warn-soft: #fef3c7;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      --warn-soft: rgba(180, 83, 9, 0.14);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.14);
     }
 
     body.dark {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --accent: #14b8a6;
-      --accent-text: #042f2e;
-      --accent-soft: rgba(20, 184, 166, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.16);
+      --bg: #080c0c;
+      --surface: #111818;
+      --surface-2: #182222;
+      --text: #f2f7f7;
+      --muted: #8ea3a3;
+      --border: #233232;
+      --hero-bg: linear-gradient(135deg, #96ebe6 0%, #6dd5cf 100%);
+      --hero-text: #062625;
+      --hero-sub: rgba(6, 38, 37, 0.75);
+      --hero-pill: rgba(6, 38, 37, 0.11);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --accent-pill: #8ce5e0;
+      --accent-pill-text: #052322;
+      --nav-active: #e09f70;
       --ok: #4ade80;
-      --ok-soft: rgba(74, 222, 128, 0.16);
+      --ok-soft: rgba(74, 222, 128, 0.14);
       --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.16);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -60,15 +67,17 @@
     }
 
     .app {
-      max-width: 680px;
+      max-width: 540px;
       margin: 0 auto;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
     }
 
-    /* Header */
+    svg { display: block; flex-shrink: 0; }
+
+    /* Top Header */
     header {
       position: sticky;
       top: 0;
@@ -77,200 +86,261 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--accent-text);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      flex-shrink: 0;
+      padding: 14px 16px 10px;
+      background: var(--bg);
     }
 
     .brand-title {
-      font-weight: 700;
-      font-size: 16px;
-      line-height: 1.15;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-      display: inline-block;
-    }
-    .status-dot.offline { background: var(--warn); }
-
-    .header-actions {
+    .header-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
-      font-size: 17px;
       display: grid;
       place-items: center;
       cursor: pointer;
     }
 
-    .icon-btn:active { transform: scale(0.96); }
-
-    /* Main Content */
+    /* Main */
     main {
       flex: 1;
-      padding: 14px 16px;
+      padding: 6px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-date {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hero-sub);
+      margin-bottom: 4px;
+    }
+
+    .hero-greeting {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .hero-cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--hero-pill);
+      color: var(--hero-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .hero-stat {
+      background: var(--hero-pill);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .hero-stat-num {
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1.15;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--hero-sub);
+      margin-top: 2px;
+    }
+
+    /* Section Title */
+    .section-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Quick Access 2x2 Grid */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
+    .qa-card:active { transform: scale(0.98); }
 
-    .card-title {
-      margin: 0 0 10px;
-      font-size: 15px;
-      font-weight: 700;
+    .qa-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    .qa-icon-box {
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      padding: 12px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
     }
 
-    .stat-label {
+    .qa-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .qa-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .qa-sub {
       font-size: 12px;
       color: var(--muted);
+      margin-top: 3px;
     }
 
-    .stat-value {
-      font-size: 22px;
-      font-weight: 800;
-      margin-top: 4px;
+    /* Standard Cards & Lists */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 8px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .pills {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
       scrollbar-width: none;
     }
     .pills::-webkit-scrollbar { display: none; }
 
     .pill {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 650;
       white-space: nowrap;
       cursor: pointer;
     }
     .pill.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn.primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    .btn.ok {
-      background: var(--ok-soft);
-      color: var(--ok);
-      border-color: transparent;
-    }
-    .btn.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-color: transparent;
-    }
-    .btn.danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: transparent;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      background: var(--teal);
+      color: #042422;
+      border-color: var(--teal);
     }
 
     .student-card {
-      border: 1px solid var(--border);
       background: var(--surface-2);
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -285,8 +355,8 @@
     }
 
     .student-name {
-      font-weight: 700;
       font-size: 15px;
+      font-weight: 700;
     }
 
     .meta {
@@ -295,52 +365,81 @@
     }
 
     .tag {
-      display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--teal-soft);
+      color: var(--teal);
     }
 
-    .grid-toggles {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
-    input, select, textarea {
-      width: 100%;
+    .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 10px;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn.primary { background: var(--teal); color: #042422; border-color: var(--teal); }
+    .btn.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .btn.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
       padding: 10px 12px;
       font-size: 14px;
       font-family: inherit;
     }
+    textarea { min-height: 120px; resize: vertical; }
 
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .stack {
+    /* Floating Action Bar */
+    .fab-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 78px;
+      z-index: 25;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
-    .preview-box {
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+    .fab-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 0;
+      background: var(--accent-pill);
+      color: var(--accent-pill-text);
+      font-size: 14px;
+      font-weight: 750;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
     }
 
-    /* Single Horizontal Bottom Navigation */
+    /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
       left: 0;
@@ -348,48 +447,36 @@
       bottom: 0;
       z-index: 30;
       display: flex;
-      flex-direction: row;
       align-items: stretch;
       justify-content: space-around;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
     }
 
     .nav-btn {
       flex: 1 1 0;
-      min-width: 0;
       border: 0;
       background: transparent;
       color: var(--muted);
-      border-radius: 10px;
-      padding: 6px 4px;
+      border-radius: 12px;
+      padding: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
+      gap: 4px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 650;
       cursor: pointer;
     }
-
-    .nav-btn span.ico {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .nav-btn.active { color: var(--nav-active); }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(2, 6, 23, 0.65);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -399,11 +486,11 @@
 
     .modal {
       width: 100%;
-      max-width: 640px;
+      max-width: 520px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 22px;
+      padding: 18px;
       max-height: 85vh;
       overflow-y: auto;
       display: flex;
@@ -418,15 +505,14 @@
       transform: translateX(-50%);
       z-index: 60;
       background: var(--text);
-      color: var(--surface);
-      padding: 9px 14px;
+      color: var(--bg);
+      padding: 9px 15px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 650;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      white-space: nowrap;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -434,72 +520,67 @@
 <body>
   <div class="app">
     <header>
-      <div class="brand">
-        <div class="brand-badge">T</div>
-        <div>
-          <div class="brand-title">TeacherAid</div>
-          <div class="brand-sub">
-            <span class="status-dot" id="netDot"></span>
-            <span id="netLabel">Online</span>
-            <span id="todayLabel"></span>
-          </div>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
-        <button class="icon-btn" id="backupBtn" title="Backup & PWA" aria-label="Backup and PWA">💾</button>
-        <button class="icon-btn" id="quickCmdBtn" title="Quick Log Command" aria-label="Quick Log Command">💬</button>
+      <div class="brand-title">TeacherAid</div>
+      <div class="header-right">
+        <button class="mode-pill" id="modeSwitchBtn" aria-label="Switch mode">
+          <span id="modeIcon"></span>
+          <span id="modeLabel">School</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+        <button class="icon-btn" id="quickCmdBtn" aria-label="Quick Log Command"></button>
       </div>
     </header>
 
     <main id="viewContainer"></main>
 
+    <div class="fab-wrap" id="fabWrap">
+      <button class="fab-main" id="fabAddBtn">
+        <span id="fabPlusIcon"></span>
+        <span>Quick Log</span>
+      </button>
+    </div>
+
     <nav class="bottom-nav" aria-label="Primary Navigation">
-      <button class="nav-btn active" data-tab="home"><span class="ico">🏠</span><span>Home</span></button>
-      <button class="nav-btn" data-tab="school"><span class="ico">🏫</span><span>School</span></button>
-      <button class="nav-btn" data-tab="private"><span class="ico">👤</span><span>Private</span></button>
-      <button class="nav-btn" data-tab="reports"><span class="ico">📤</span><span>Reports</span></button>
+      <button class="nav-btn active" data-tab="home"><span id="icoHome"></span><span>Home</span></button>
+      <button class="nav-btn" data-tab="school"><span id="icoSchool"></span><span>School</span></button>
+      <button class="nav-btn" data-tab="private"><span id="icoPrivate"></span><span>Private</span></button>
+      <button class="nav-btn" data-tab="reports"><span id="icoReports"></span><span>Reports</span></button>
     </nav>
   </div>
 
-  <!-- Quick Log Command Modal -->
+  <!-- Quick Log Modal -->
   <div class="modal-backdrop" id="cmdModal">
     <div class="modal">
-      <div class="card-title">
-        <span>Quick Log Command</span>
-        <button class="btn" id="closeCmdModal">✕</button>
+      <div class="card-head">
+        <strong>Quick Log Command</strong>
+        <button class="btn" id="closeCmdModal">Close</button>
       </div>
-      <div class="meta">Type a quick update (works from any tab without leaving your place).</div>
-      <input id="cmdInput" type="text" placeholder='e.g. "Ali had session", "Ali paid", "Sara absent"' />
+      <div class="meta">Type a quick update for today without switching tabs.</div>
+      <input id="cmdInput" type="text" placeholder='e.g. "Ali had session", "Sara absent"' />
       <div class="pills">
         <button class="pill" data-sample="Ali had session">Ali had session</button>
         <button class="pill" data-sample="Ali paid">Ali paid</button>
         <button class="pill" data-sample="Sara absent">Sara absent</button>
         <button class="pill" data-sample="Omar no homework">Omar no homework</button>
       </div>
-      <div class="preview-box" id="cmdPreview">Detected action will appear here.</div>
-      <div class="btn-row">
-        <button class="btn primary" id="applyCmdBtn" style="flex:1;">Apply Change</button>
-      </div>
+      <div class="meta" id="cmdPreview">Detected action will appear here.</div>
+      <button class="btn primary" id="applyCmdBtn">Apply Change</button>
     </div>
   </div>
 
-  <!-- Backup / Restore Modal -->
+  <!-- Backup Modal -->
   <div class="modal-backdrop" id="backupModal">
     <div class="modal">
-      <div class="card-title">
-        <span>Backup, Restore & PWA</span>
-        <button class="btn" id="closeBackupModal">✕</button>
+      <div class="card-head">
+        <strong>Backup & Restore</strong>
+        <button class="btn" id="closeBackupModal">Close</button>
       </div>
-      <div class="meta">Your records stay in browser <code>localStorage</code>. Export JSON weekly to Google Drive.</div>
+      <div class="meta">All student records and daily history are saved privately on this device. Export JSON weekly to Google Drive.</div>
       <div class="btn-row">
         <button class="btn primary" id="exportJsonBtn">Export JSON</button>
         <button class="btn" id="importJsonBtn">Import JSON</button>
-        <button class="btn danger" id="resetDemoBtn">Reset Demo Data</button>
+        <button class="btn danger" id="resetDemoBtn">Reset Demo</button>
         <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
-      </div>
-      <div class="preview-box">
-        <strong>Install as App (PWA):</strong> Host this <code>index.html</code> over HTTPS (e.g., GitHub Pages), open in Chrome, tap <strong>⋮</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong>.
       </div>
     </div>
   </div>
@@ -508,52 +589,97 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "teacheraid_state_v1";
+      const ICONS = {
+        home: `<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.5v9.8a1 1 0 0 0 1 1h5.5v-6.2h5v6.2H20a1 1 0 0 0 1-1v-9.8L12 3.2z"/></svg>`,
+        school: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+        users: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        checkList: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>`,
+        chart: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`,
+        backup: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
+        sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+        moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+        chat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+        plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+        calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`
+      };
+
+      const STORAGE_KEY = "teacheraid_state_v2";
       const THEME_KEY = "teacheraid_theme";
       const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      function todayISO() {
+        const d = new Date();
+        const off = d.getTimezoneOffset() * 60000;
+        return new Date(d.getTime() - off).toISOString().slice(0, 10);
+      }
+
+      function shiftDate(iso, delta) {
+        const d = new Date(iso + "T12:00:00");
+        d.setDate(d.getDate() + delta);
+        const off = d.getTimezoneOffset() * 60000;
+        return new Date(d.getTime() - off).toISOString().slice(0, 10);
+      }
+
+      function formatNiceDate(iso) {
+        const d = new Date(iso + "T12:00:00");
+        return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      }
 
       const DEFAULT_STATE = {
         activeTab: "home",
         selectedClass: "All Classes",
+        schoolDate: todayISO(),
         privateView: "today",
         reportLang: "en",
         reportType: "reminder",
         selectedReportStudentId: "",
         classes: ["Grade 4A", "Grade 6B"],
         schoolStudents: [
-          { id: "s1", name: "Sara", className: "Grade 4A", attendance: "Present", homework: "Done", tools: "Ready", behavior: "Good" },
-          { id: "s2", name: "Omar", className: "Grade 6B", attendance: "Present", homework: "Missing", tools: "Needs Book", behavior: "Fair" }
+          { id: "s1", name: "Sara", className: "Grade 4A" },
+          { id: "s2", name: "Omar", className: "Grade 6B" }
         ],
+        // Saved permanently by date: { "2026-12-20": { "s1": { attendance, homework, tools, behavior } } }
+        schoolHistory: {},
         privateStudents: [
-          { id: "p1", name: "Ali", days: ["Sat", "Tue"], time: "5:00 PM", rate: 150, unpaidSessions: 2, lastStatus: "None", payments: [] },
-          { id: "p2", name: "Mona", days: ["Sat"], time: "6:30 PM", rate: 200, unpaidSessions: 1, lastStatus: "None", payments: [] },
+          { id: "p1", name: "Ali", days: ["Sun", "Tue"], time: "5:00 PM", rate: 150, unpaidSessions: 2, lastStatus: "None", payments: [] },
+          { id: "p2", name: "Mona", days: ["Sun"], time: "6:30 PM", rate: 200, unpaidSessions: 1, lastStatus: "None", payments: [] },
           { id: "p3", name: "Youssef", days: ["Mon", "Thu"], time: "4:00 PM", rate: 120, unpaidSessions: 3, lastStatus: "None", payments: [] }
         ]
       };
 
-      function safeReadStorage(key, fallback) {
+      function safeRead(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
+        } catch (_) { return fallback; }
+      }
+
+      function safeWrite(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+
+      let state = { ...DEFAULT_STATE, ...safeRead(STORAGE_KEY, {}) };
+      if (!state.schoolHistory || typeof state.schoolHistory !== "object") state.schoolHistory = {};
+      if (!state.schoolDate) state.schoolDate = todayISO();
+
+      function saveState() { safeWrite(STORAGE_KEY, state); }
+
+      function getSchoolLog(dateIso, studentId) {
+        if (!state.schoolHistory[dateIso]) state.schoolHistory[dateIso] = {};
+        if (!state.schoolHistory[dateIso][studentId]) {
+          state.schoolHistory[dateIso][studentId] = { attendance: "Present", homework: "Done", tools: "Ready", behavior: "Good" };
         }
+        return state.schoolHistory[dateIso][studentId];
       }
 
-      function safeWriteStorage(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (_) {}
-      }
-
-      let state = { ...DEFAULT_STATE, ...safeReadStorage(STORAGE_KEY, {}) };
-      if (!Array.isArray(state.classes) || !state.classes.length) state.classes = [...DEFAULT_STATE.classes];
-      if (!Array.isArray(state.schoolStudents)) state.schoolStudents = [...DEFAULT_STATE.schoolStudents];
-      if (!Array.isArray(state.privateStudents)) state.privateStudents = [...DEFAULT_STATE.privateStudents];
-
-      function saveState() {
-        safeWriteStorage(STORAGE_KEY, state);
-      }
+      // Wire static SVG icons
+      document.getElementById("icoHome").innerHTML = ICONS.home;
+      document.getElementById("icoSchool").innerHTML = ICONS.checkList;
+      document.getElementById("icoPrivate").innerHTML = ICONS.users;
+      document.getElementById("icoReports").innerHTML = ICONS.chart;
+      document.getElementById("quickCmdBtn").innerHTML = ICONS.chat;
+      document.getElementById("fabPlusIcon").innerHTML = ICONS.plus;
+      document.getElementById("modeIcon").innerHTML = ICONS.school;
 
       function showToast(msg) {
         const el = document.getElementById("toast");
@@ -567,89 +693,40 @@
       function applyTheme(mode) {
         const isDark = mode === "dark";
         document.body.classList.toggle("dark", isDark);
-        document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+        document.getElementById("themeBtn").innerHTML = isDark ? ICONS.sun : ICONS.moon;
         try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (_) {}
       }
-
-      let savedTheme = "light";
-      try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
       applyTheme(savedTheme);
-
       document.getElementById("themeBtn").addEventListener("click", () => {
         applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
       });
 
-      // Online status + today date
-      const now = new Date();
-      const todayDay = DAYS[now.getDay()];
-      document.getElementById("todayLabel").textContent = "• " + now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-
-      function syncNet() {
-        const online = navigator.onLine !== false;
-        document.getElementById("netDot").classList.toggle("offline", !online);
-        document.getElementById("netLabel").textContent = online ? "Online" : "Offline";
-      }
-      window.addEventListener("online", syncNet);
-      window.addEventListener("offline", syncNet);
-      syncNet();
-
-
-      // Navigation
-      function setTab(tab) {
-        state.activeTab = tab;
-        saveState();
-        document.querySelectorAll(".nav-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tab);
-        });
-        render();
-      }
-
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setTab(btn.dataset.tab));
-      });
-
-      function totalDue() {
-        return state.privateStudents.reduce((sum, s) => sum + (Number(s.unpaidSessions || 0) * Number(s.rate || 0)), 0);
-      }
-
+      const todayDay = DAYS[new Date().getDay()];
       function todaysPrivateStudents() {
         return state.privateStudents.filter((s) => Array.isArray(s.days) && s.days.includes(todayDay));
       }
 
-      // Command Parser
-      function parseCommand(text) {
-        const clean = (text || "").trim();
-        if (!clean) return null;
-        const lower = clean.toLowerCase();
-
-        const privMatch = state.privateStudents.find((s) => lower.includes(s.name.toLowerCase()));
-        if (privMatch) {
-          if (lower.includes("paid") || lower.includes("pay")) {
-            return { type: "paid", student: privMatch, label: `${privMatch.name} → Mark Paid (${privMatch.unpaidSessions * privMatch.rate})` };
-          }
-          if (lower.includes("miss") || lower.includes("cancel")) {
-            return { type: "missed", student: privMatch, label: `${privMatch.name} → Missed Session` };
-          }
-          if (lower.includes("had") || lower.includes("session") || lower.includes("done")) {
-            return { type: "had", student: privMatch, label: `${privMatch.name} → Had Session (+1 unpaid)` };
-          }
-        }
-
-        const schMatch = state.schoolStudents.find((s) => lower.includes(s.name.toLowerCase()));
-        if (schMatch) {
-          if (lower.includes("absent") || lower.includes("miss")) {
-            return { type: "absent", student: schMatch, label: `${schMatch.name} → Absent` };
-          }
-          if (lower.includes("no homework") || lower.includes("missing")) {
-            return { type: "no_hw", student: schMatch, label: `${schMatch.name} → Homework Missing` };
-          }
-          if (lower.includes("book") || lower.includes("tool")) {
-            return { type: "no_tools", student: schMatch, label: `${schMatch.name} → Needs Book/Tools` };
-          }
-        }
-
-        return { type: "unknown", label: "Could not match a student/action. Try: 'Ali had session'" };
+      function greetingText() {
+        const h = new Date().getHours();
+        if (h < 12) return "Good morning, Teacher";
+        if (h < 17) return "Good afternoon, Teacher";
+        return "Good evening, Teacher";
       }
+
+      function setTab(tab) {
+        state.activeTab = tab;
+        saveState();
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.getElementById("modeLabel").textContent = tab === "private" ? "Private" : "School";
+        render();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+      document.getElementById("modeSwitchBtn").addEventListener("click", () => {
+        setTab(state.activeTab === "private" ? "school" : "private");
+      });
 
       // Quick Log Modal
       const cmdModal = document.getElementById("cmdModal");
@@ -657,270 +734,295 @@
       const cmdPreview = document.getElementById("cmdPreview");
       let pendingCmd = null;
 
-      function updateCmdPreview() {
-        pendingCmd = parseCommand(cmdInput.value);
-        cmdPreview.textContent = pendingCmd ? `Detected: ${pendingCmd.label}` : "Detected action will appear here.";
-      }
-
-      document.getElementById("quickCmdBtn").addEventListener("click", () => {
+      function openCmd() {
         cmdModal.classList.add("open");
         cmdInput.value = "";
         updateCmdPreview();
         setTimeout(() => cmdInput.focus(), 50);
-      });
+      }
+      document.getElementById("quickCmdBtn").addEventListener("click", openCmd);
+      document.getElementById("fabAddBtn").addEventListener("click", openCmd);
       document.getElementById("closeCmdModal").addEventListener("click", () => cmdModal.classList.remove("open"));
-      cmdInput.addEventListener("input", updateCmdPreview);
 
+      function parseCommand(text) {
+        const lower = (text || "").trim().toLowerCase();
+        if (!lower) return null;
+        const priv = state.privateStudents.find((s) => lower.includes(s.name.toLowerCase()));
+        if (priv) {
+          if (lower.includes("paid") || lower.includes("pay")) return { type: "paid", st: priv, label: `${priv.name} → Mark Paid` };
+          if (lower.includes("miss") || lower.includes("cancel")) return { type: "missed", st: priv, label: `${priv.name} → Missed` };
+          if (lower.includes("had") || lower.includes("session") || lower.includes("done")) return { type: "had", st: priv, label: `${priv.name} → Had Session (+1)` };
+        }
+        const sch = state.schoolStudents.find((s) => lower.includes(s.name.toLowerCase()));
+        if (sch) {
+          if (lower.includes("absent") || lower.includes("miss")) return { type: "absent", st: sch, label: `${sch.name} → Absent (${state.schoolDate})` };
+          if (lower.includes("homework") || lower.includes("hw")) return { type: "no_hw", st: sch, label: `${sch.name} → HW Missing (${state.schoolDate})` };
+        }
+        return { type: "unknown", label: "Try: 'Ali had session' or 'Sara absent'" };
+      }
+
+      function updateCmdPreview() {
+        pendingCmd = parseCommand(cmdInput.value);
+        cmdPreview.textContent = pendingCmd ? `Detected: ${pendingCmd.label}` : "Detected action will appear here.";
+      }
+      cmdInput.addEventListener("input", updateCmdPreview);
       cmdModal.querySelectorAll(".pill[data-sample]").forEach((p) => {
-        p.addEventListener("click", () => {
-          cmdInput.value = p.dataset.sample;
-          updateCmdPreview();
-        });
+        p.addEventListener("click", () => { cmdInput.value = p.dataset.sample; updateCmdPreview(); });
       });
 
       document.getElementById("applyCmdBtn").addEventListener("click", () => {
-        if (!pendingCmd || pendingCmd.type === "unknown") {
-          showToast("Enter a valid command first");
-          return;
-        }
-        const st = pendingCmd.student;
-        if (pendingCmd.type === "had") {
-          st.unpaidSessions = Number(st.unpaidSessions || 0) + 1;
-          st.lastStatus = "Had";
-        } else if (pendingCmd.type === "missed") {
-          st.lastStatus = "Missed";
-        } else if (pendingCmd.type === "paid") {
-          const amt = Number(st.unpaidSessions || 0) * Number(st.rate || 0);
-          st.payments.unshift({ date: now.toLocaleDateString(), amount: amt });
-          st.unpaidSessions = 0;
-          st.lastStatus = "Paid";
+        if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Enter a valid command");
+        const st = pendingCmd.st;
+        if (pendingCmd.type === "had") { st.unpaidSessions++; st.lastStatus = "Had"; }
+        else if (pendingCmd.type === "missed") { st.lastStatus = "Missed"; }
+        else if (pendingCmd.type === "paid") {
+          st.payments.unshift({ date: todayISO(), amount: st.unpaidSessions * st.rate });
+          st.unpaidSessions = 0; st.lastStatus = "Paid";
         } else if (pendingCmd.type === "absent") {
-          st.attendance = "Absent";
+          getSchoolLog(state.schoolDate, st.id).attendance = "Absent";
         } else if (pendingCmd.type === "no_hw") {
-          st.homework = "Missing";
-        } else if (pendingCmd.type === "no_tools") {
-          st.tools = "Needs Book";
+          getSchoolLog(state.schoolDate, st.id).homework = "Missing";
         }
         saveState();
         cmdModal.classList.remove("open");
-        showToast("Updated: " + pendingCmd.label);
+        showToast("Saved: " + pendingCmd.label);
         render();
       });
 
       // Backup Modal
       const backupModal = document.getElementById("backupModal");
-      document.getElementById("backupBtn").addEventListener("click", () => backupModal.classList.add("open"));
       document.getElementById("closeBackupModal").addEventListener("click", () => backupModal.classList.remove("open"));
-
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `teacheraid-backup-${now.toISOString().slice(0, 10)}.json`;
+        a.download = `teacheraid-backup-${todayISO()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("JSON backup downloaded");
+        showToast("Backup exported");
       });
-
       const fileInput = document.getElementById("importFileInput");
       document.getElementById("importJsonBtn").addEventListener("click", () => fileInput.click());
       fileInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result || "{}"));
-            if (Array.isArray(parsed.privateStudents) && Array.isArray(parsed.schoolStudents)) {
+            const parsed = JSON.parse(String(r.result || "{}"));
+            if (Array.isArray(parsed.privateStudents)) {
               state = { ...DEFAULT_STATE, ...parsed };
-              saveState();
-              render();
-              showToast("Backup restored");
-            } else {
-              showToast("Invalid backup file");
+              saveState(); render(); showToast("Backup restored");
             }
-          } catch (_) {
-            showToast("Could not read JSON");
-          }
+          } catch (_) { showToast("Invalid JSON"); }
         };
-        reader.readAsText(file);
+        r.readAsText(file);
       });
-
       document.getElementById("resetDemoBtn").addEventListener("click", () => {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        saveState();
-        render();
-        showToast("Demo data restored");
+        saveState(); render(); showToast("Demo data restored");
       });
 
-      // Rendering
+      // Render Views
       function render() {
-        const container = document.getElementById("viewContainer");
-        if (state.activeTab === "home") return renderHome(container);
-        if (state.activeTab === "school") return renderSchool(container);
-        if (state.activeTab === "private") return renderPrivate(container);
-        return renderReports(container);
+        const c = document.getElementById("viewContainer");
+        if (state.activeTab === "home") return renderHome(c);
+        if (state.activeTab === "school") return renderSchool(c);
+        if (state.activeTab === "private") return renderPrivate(c);
+        return renderReports(c);
       }
 
-      function renderHome(container) {
-        const todayPriv = todaysPrivateStudents();
-        container.innerHTML = `
-          <div class="card">
-            <h2 class="card-title">Overview</h2>
-            <div class="stats-grid">
-              <div class="stat">
-                <div class="stat-label">Total Due (All Private)</div>
-                <div class="stat-value">${totalDue()}</div>
+      function renderHome(c) {
+        const tIso = todayISO();
+        const presentToday = state.schoolStudents.filter((s) => {
+          const log = state.schoolHistory[tIso]?.[s.id];
+          return !log || log.attendance === "Present";
+        }).length;
+        const todayPriv = todaysPrivateStudents().length;
+
+        c.innerHTML = `
+          <div class="hero">
+            <div class="hero-top">
+              <div>
+                <div class="hero-date">${ICONS.calendar}<span>${formatNiceDate(tIso)}</span></div>
+                <h1 class="hero-greeting">${greetingText()}</h1>
               </div>
-              <div class="stat">
-                <div class="stat-label">Today's Sessions (${todayDay})</div>
-                <div class="stat-value">${todayPriv.length}</div>
+              <button class="hero-cmd-btn" id="heroCmdBtn">${ICONS.chat}<span>Quick Log</span></button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-num">${state.schoolStudents.length}</div>
+                <div class="hero-stat-label">Students</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-num">${presentToday}</div>
+                <div class="hero-stat-label">Present Today</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-num">${todayPriv}</div>
+                <div class="hero-stat-label">Private Today</div>
               </div>
             </div>
           </div>
 
+          <h2 class="section-title">Quick Access</h2>
+          <div class="qa-grid">
+            <button class="qa-card" data-go="school">
+              <div class="qa-top">
+                <div class="qa-icon-box">${ICONS.checkList}</div>
+                <span class="qa-badge">${presentToday}/${state.schoolStudents.length}</span>
+              </div>
+              <div>
+                <div class="qa-title">Attendance</div>
+                <div class="qa-sub">Daily roll call & HW</div>
+              </div>
+            </button>
+
+            <button class="qa-card" data-go="private">
+              <div class="qa-top">
+                <div class="qa-icon-box">${ICONS.users}</div>
+                <span class="qa-badge">${todayPriv} today</span>
+              </div>
+              <div>
+                <div class="qa-title">Private</div>
+                <div class="qa-sub">Sessions & rates</div>
+              </div>
+            </button>
+
+            <button class="qa-card" data-go="reports">
+              <div class="qa-top">
+                <div class="qa-icon-box">${ICONS.chart}</div>
+                <span class="qa-badge">EN / AR</span>
+              </div>
+              <div>
+                <div class="qa-title">Reports</div>
+                <div class="qa-sub">WhatsApp templates</div>
+              </div>
+            </button>
+
+            <button class="qa-card" id="qaBackupBtn">
+              <div class="qa-top">
+                <div class="qa-icon-box">${ICONS.backup}</div>
+                <span class="qa-badge">JSON</span>
+              </div>
+              <div>
+                <div class="qa-title">Backup</div>
+                <div class="qa-sub">Save & restore data</div>
+              </div>
+            </button>
+          </div>
+        `;
+
+        document.getElementById("heroCmdBtn")?.addEventListener("click", openCmd);
+        document.getElementById("qaBackupBtn")?.addEventListener("click", () => backupModal.classList.add("open"));
+        c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.go)));
+      }
+
+      function renderSchool(c) {
+        const filters = ["All Classes", ...state.classes];
+        const filtered = state.selectedClass === "All Classes"
+          ? state.schoolStudents
+          : state.schoolStudents.filter((s) => s.className === state.selectedClass);
+        const isToday = state.schoolDate === todayISO();
+
+        c.innerHTML = `
           <div class="card">
-            <h2 class="card-title">Today's Private Queue</h2>
+            <div class="date-bar">
+              <button class="btn" id="prevDateBtn">Prev Day</button>
+              <div class="date-label">${formatNiceDate(state.schoolDate)} ${isToday ? "(Today)" : ""}</div>
+              <button class="btn" id="nextDateBtn">Next Day</button>
+            </div>
+            <div class="pills">
+              ${filters.map((cl) => `<button class="pill ${state.selectedClass === cl ? "active" : ""}" data-class="${cl}">${cl}</button>`).join("")}
+              <button class="pill" id="addClassBtn">+ Class</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <strong>Students (${filtered.length})</strong>
+              <button class="btn primary" id="addSchoolStudentBtn">+ Student</button>
+            </div>
             <div class="stack">
-              ${todayPriv.length ? todayPriv.map((s) => {
-                const due = s.unpaidSessions * s.rate;
+              ${filtered.map((s) => {
+                const log = getSchoolLog(state.schoolDate, s.id);
                 return `
                   <div class="student-card">
                     <div class="student-top">
                       <div>
-                        <div class="student-name">${s.name} <span class="tag">${s.time}</span></div>
-                        <div class="meta">${s.unpaidSessions} unpaid • ${due} due • Last: ${s.lastStatus}</div>
+                        <div class="student-name">${s.name}</div>
+                        <div class="meta">${s.className} • Saved for ${state.schoolDate}</div>
                       </div>
+                      <span class="tag">${log.attendance}</span>
                     </div>
-                    <div class="btn-row">
-                      <button class="btn ok" data-priv-had="${s.id}">✓ Had Session</button>
-                      <button class="btn warn" data-priv-miss="${s.id}">✗ Missed</button>
-                      <button class="btn primary" data-priv-paid="${s.id}">Mark Paid</button>
+                    <div class="grid-2">
+                      <button class="btn ${log.attendance === "Present" ? "ok" : "danger"}" data-att="${s.id}">Att: ${log.attendance}</button>
+                      <button class="btn ${log.homework === "Done" ? "ok" : "warn"}" data-hw="${s.id}">HW: ${log.homework}</button>
+                      <button class="btn ${log.tools === "Ready" ? "ok" : "warn"}" data-tools="${s.id}">Tools: ${log.tools}</button>
+                      <button class="btn" data-beh="${s.id}">Behavior: ${log.behavior}</button>
                     </div>
                   </div>
                 `;
-              }).join("") : `<div class="meta">No private sessions scheduled for ${todayDay}.</div>`}
-            </div>
-          </div>
-        `;
-        bindPrivateActions(container);
-      }
-
-      function renderSchool(container) {
-        const classFilters = ["All Classes", ...state.classes];
-        const filtered = state.selectedClass === "All Classes"
-          ? state.schoolStudents
-          : state.schoolStudents.filter((s) => s.className === state.selectedClass);
-
-        container.innerHTML = `
-          <div class="card">
-            <div class="card-title">
-              <span>Classes</span>
-              <button class="btn" id="addClassBtn">+ Class</button>
-            </div>
-            <div class="pills">
-              ${classFilters.map((c) => `<button class="pill ${state.selectedClass === c ? "active" : ""}" data-class="${c}">${c}</button>`).join("")}
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>Students (${filtered.length})</span>
-              <button class="btn primary" id="addSchoolStudentBtn">+ Student</button>
-            </div>
-            <div class="stack">
-              ${filtered.map((s) => `
-                <div class="student-card">
-                  <div class="student-top">
-                    <div>
-                      <div class="student-name">${s.name}</div>
-                      <div class="meta">${s.className} • Behavior: ${s.behavior}</div>
-                    </div>
-                    <span class="tag">${s.attendance}</span>
-                  </div>
-                  <div class="grid-toggles">
-                    <button class="btn ${s.attendance === "Present" ? "ok" : "danger"}" data-att="${s.id}">Att: ${s.attendance}</button>
-                    <button class="btn ${s.homework === "Done" ? "ok" : "warn"}" data-hw="${s.id}">HW: ${s.homework}</button>
-                    <button class="btn ${s.tools === "Ready" ? "ok" : "warn"}" data-tools="${s.id}">Tools: ${s.tools}</button>
-                    <button class="btn" data-beh="${s.id}">Behavior: ${s.behavior}</button>
-                  </div>
-                </div>
-              `).join("")}
+              }).join("")}
             </div>
           </div>
         `;
 
-        container.querySelectorAll(".pill[data-class]").forEach((p) => {
-          p.addEventListener("click", () => {
-            state.selectedClass = p.dataset.class;
-            saveState();
-            render();
-          });
+        document.getElementById("prevDateBtn").addEventListener("click", () => {
+          state.schoolDate = shiftDate(state.schoolDate, -1); saveState(); render();
         });
-
-        document.getElementById("addClassBtn")?.addEventListener("click", () => {
-          const name = prompt("New class name (e.g., Grade 5A):");
-          if (!name || !name.trim()) return;
-          const clean = name.trim();
-          if (!state.classes.includes(clean)) state.classes.push(clean);
-          state.selectedClass = clean;
-          saveState();
-          render();
+        document.getElementById("nextDateBtn").addEventListener("click", () => {
+          state.schoolDate = shiftDate(state.schoolDate, 1); saveState(); render();
         });
-
-        document.getElementById("addSchoolStudentBtn")?.addEventListener("click", () => {
-          const name = prompt("Student name:");
-          if (!name || !name.trim()) return;
+        c.querySelectorAll(".pill[data-class]").forEach((p) => p.addEventListener("click", () => {
+          state.selectedClass = p.dataset.class; saveState(); render();
+        }));
+        document.getElementById("addClassBtn").addEventListener("click", () => {
+          const n = prompt("New class name (e.g. Grade 5A):");
+          if (!n || !n.trim()) return;
+          if (!state.classes.includes(n.trim())) state.classes.push(n.trim());
+          state.selectedClass = n.trim(); saveState(); render();
+        });
+        document.getElementById("addSchoolStudentBtn").addEventListener("click", () => {
+          const n = prompt("Student name:");
+          if (!n || !n.trim()) return;
           const cls = state.selectedClass === "All Classes" ? state.classes[0] : state.selectedClass;
-          state.schoolStudents.push({
-            id: "s_" + Date.now(),
-            name: name.trim(),
-            className: cls,
-            attendance: "Present",
-            homework: "Done",
-            tools: "Ready",
-            behavior: "Good"
-          });
-          saveState();
-          render();
+          state.schoolStudents.push({ id: "s_" + Date.now(), name: n.trim(), className: cls });
+          saveState(); render();
         });
 
-        container.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.schoolStudents.find((x) => x.id === b.dataset.att);
-          if (!st) return;
-          st.attendance = st.attendance === "Present" ? "Absent" : "Present";
+        c.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => {
+          const l = getSchoolLog(state.schoolDate, b.dataset.att);
+          l.attendance = l.attendance === "Present" ? "Absent" : "Present";
           saveState(); render();
         }));
-        container.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.schoolStudents.find((x) => x.id === b.dataset.hw);
-          if (!st) return;
-          st.homework = st.homework === "Done" ? "Missing" : "Done";
+        c.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => {
+          const l = getSchoolLog(state.schoolDate, b.dataset.hw);
+          l.homework = l.homework === "Done" ? "Missing" : "Done";
           saveState(); render();
         }));
-        container.querySelectorAll("[data-tools]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.schoolStudents.find((x) => x.id === b.dataset.tools);
-          if (!st) return;
-          st.tools = st.tools === "Ready" ? "Needs Book" : "Ready";
+        c.querySelectorAll("[data-tools]").forEach((b) => b.addEventListener("click", () => {
+          const l = getSchoolLog(state.schoolDate, b.dataset.tools);
+          l.tools = l.tools === "Ready" ? "Needs Book" : "Ready";
           saveState(); render();
         }));
-        container.querySelectorAll("[data-beh]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.schoolStudents.find((x) => x.id === b.dataset.beh);
-          if (!st) return;
-          const cycle = ["Good", "Fair", "Needs Focus"];
-          st.behavior = cycle[(cycle.indexOf(st.behavior) + 1) % cycle.length];
+        c.querySelectorAll("[data-beh]").forEach((b) => b.addEventListener("click", () => {
+          const l = getSchoolLog(state.schoolDate, b.dataset.beh);
+          const seq = ["Good", "Fair", "Needs Focus"];
+          l.behavior = seq[(seq.indexOf(l.behavior) + 1) % seq.length];
           saveState(); render();
         }));
       }
 
-      function renderPrivate(container) {
+      function renderPrivate(c) {
         const list = state.privateView === "today" ? todaysPrivateStudents() : state.privateStudents;
-        container.innerHTML = `
+        c.innerHTML = `
           <div class="card">
-            <div class="card-title">
+            <div class="card-head">
               <div class="pills">
-                <button class="pill ${state.privateView === "today" ? "active" : ""}" data-pview="today">Today (${todayDay})</button>
-                <button class="pill ${state.privateView === "all" ? "active" : ""}" data-pview="all">All Students</button>
+                <button class="pill ${state.privateView === "today" ? "active" : ""}" data-pv="today">Today (${todayDay})</button>
+                <button class="pill ${state.privateView === "all" ? "active" : ""}" data-pv="all">All Students</button>
               </div>
               <button class="btn primary" id="addPrivBtn">+ Student</button>
             </div>
@@ -932,142 +1034,113 @@
                     <div class="student-top">
                       <div>
                         <div class="student-name">${s.name} <span class="tag">${s.time}</span></div>
-                        <div class="meta">Days: ${(s.days || []).join(", ")} • Rate: ${s.rate}/session</div>
+                        <div class="meta">Days: ${(s.days || []).join(", ")} • Rate: <strong>${s.rate}/session</strong></div>
                         <div class="meta"><strong>${s.unpaidSessions} unpaid</strong> • <strong>${due} due</strong> • Last: ${s.lastStatus}</div>
                       </div>
+                      <button class="btn" data-edit-rate="${s.id}">Edit Rate</button>
                     </div>
                     <div class="btn-row">
-                      <button class="btn ok" data-priv-had="${s.id}">✓ Had Session</button>
-                      <button class="btn warn" data-priv-miss="${s.id}">✗ Missed</button>
-                      <button class="btn primary" data-priv-paid="${s.id}">Mark Paid</button>
+                      <button class="btn ok" data-phad="${s.id}">Had Session</button>
+                      <button class="btn warn" data-pmiss="${s.id}">Missed</button>
+                      <button class="btn primary" data-ppaid="${s.id}">Mark Paid</button>
                     </div>
                   </div>
                 `;
-              }).join("") : `<div class="meta">No students in this view.</div>`}
+              }).join("") : `<div class="meta">No private students scheduled here.</div>`}
             </div>
           </div>
         `;
 
-        container.querySelectorAll("[data-pview]").forEach((b) => b.addEventListener("click", () => {
-          state.privateView = b.dataset.pview;
-          saveState(); render();
+        c.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => {
+          state.privateView = b.dataset.pv; saveState(); render();
         }));
-
-        document.getElementById("addPrivBtn")?.addEventListener("click", () => {
-          const name = prompt("Private student name:");
+        document.getElementById("addPrivBtn").addEventListener("click", () => {
+          const name = prompt("Student name:");
           if (!name || !name.trim()) return;
-          const daysRaw = prompt("Session days (comma-separated, e.g. Sat, Tue):", todayDay) || todayDay;
-          const time = prompt("Session time (e.g. 5:00 PM):", "5:00 PM") || "5:00 PM";
-          const rate = Number(prompt("Fee per session:", "150") || "150");
-          state.privateStudents.push({
-            id: "p_" + Date.now(),
-            name: name.trim(),
-            days: daysRaw.split(",").map((d) => d.trim()).filter(Boolean),
-            time: time.trim(),
-            rate: Number.isFinite(rate) ? rate : 150,
-            unpaidSessions: 0,
-            lastStatus: "None",
-            payments: []
-          });
+          const days = (prompt("Days (e.g. Sun, Tue):", todayDay) || todayDay).split(",").map((x) => x.trim()).filter(Boolean);
+          const time = prompt("Time (e.g. 5:00 PM):", "5:00 PM") || "5:00 PM";
+          const rate = Number(prompt("Price per session:", "150") || "150");
+          state.privateStudents.push({ id: "p_" + Date.now(), name: name.trim(), days, time, rate: Number.isFinite(rate) ? rate : 150, unpaidSessions: 0, lastStatus: "None", payments: [] });
           saveState(); render();
         });
-
-        bindPrivateActions(container);
-      }
-
-      function bindPrivateActions(container) {
-        container.querySelectorAll("[data-priv-had]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.privHad);
+        c.querySelectorAll("[data-edit-rate]").forEach((b) => b.addEventListener("click", () => {
+          const st = state.privateStudents.find((x) => x.id === b.dataset.editRate);
           if (!st) return;
-          st.unpaidSessions = Number(st.unpaidSessions || 0) + 1;
-          st.lastStatus = "Had";
-          saveState(); showToast(`${st.name}: +1 unpaid session`); render();
-        }));
-
-        container.querySelectorAll("[data-priv-miss]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.privMiss);
-          if (!st) return;
-          st.lastStatus = "Missed";
-          saveState(); showToast(`${st.name}: marked missed`); render();
-        }));
-
-        container.querySelectorAll("[data-priv-paid]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.privPaid);
-          if (!st) return;
-          const amount = Number(st.unpaidSessions || 0) * Number(st.rate || 0);
-          st.payments.unshift({ date: now.toLocaleDateString(), amount });
-          st.unpaidSessions = 0;
-          st.lastStatus = "Paid";
-          saveState(); showToast(`${st.name}: marked paid (${amount})`); render();
-        }));
-      }
-
-      function buildReportText() {
-        const st = state.privateStudents.find((x) => x.id === state.selectedReportStudentId) || state.privateStudents[0];
-        if (!st) return "";
-        const due = st.unpaidSessions * st.rate;
-        if (state.reportLang === "ar") {
-          if (state.reportType === "session") {
-            return `مرحباً، ملخص سريع لحصة ${st.name} الخصوصية اليوم (${now.toLocaleDateString()}). الموعد القادم: ${st.time}.`;
+          const next = prompt(`New price per session for ${st.name}:`, String(st.rate));
+          if (next === null) return;
+          const num = Number(next);
+          if (Number.isFinite(num) && num >= 0) {
+            st.rate = num; saveState(); showToast(`${st.name} rate updated to ${num}`); render();
           }
-          return `مرحباً، تذكير ودي بخصوص حصص ${st.name} الخصوصية؛ يوجد حالياً ${st.unpaidSessions} حصة غير مدفوعة منذ آخر تسوية (${due}).`;
-        }
-        if (state.reportType === "session") {
-          return `Hi, quick note after ${st.name}'s private session today (${now.toLocaleDateString()}). Next session: ${st.time}.`;
-        }
-        return `Hi, gentle reminder regarding ${st.name}'s private sessions. There are currently ${st.unpaidSessions} unpaid sessions since the last payment (${due}).`;
+        }));
+        c.querySelectorAll("[data-phad]").forEach((b) => b.addEventListener("click", () => {
+          const st = state.privateStudents.find((x) => x.id === b.dataset.phad);
+          if (!st) return;
+          st.unpaidSessions++; st.lastStatus = "Had"; saveState(); showToast(`${st.name}: +1 unpaid`); render();
+        }));
+        c.querySelectorAll("[data-pmiss]").forEach((b) => b.addEventListener("click", () => {
+          const st = state.privateStudents.find((x) => x.id === b.dataset.pmiss);
+          if (!st) return;
+          st.lastStatus = "Missed"; saveState(); showToast(`${st.name}: missed`); render();
+        }));
+        c.querySelectorAll("[data-ppaid]").forEach((b) => b.addEventListener("click", () => {
+          const st = state.privateStudents.find((x) => x.id === b.dataset.ppaid);
+          if (!st) return;
+          const amt = st.unpaidSessions * st.rate;
+          st.payments.unshift({ date: todayISO(), amount: amt });
+          st.unpaidSessions = 0; st.lastStatus = "Paid";
+          saveState(); showToast(`${st.name}: paid (${amt})`); render();
+        }));
       }
 
-      function renderReports(container) {
-        if (!state.selectedReportStudentId && state.privateStudents[0]) {
-          state.selectedReportStudentId = state.privateStudents[0].id;
+      function renderReports(c) {
+        if (!state.selectedReportStudentId && state.privateStudents[0]) state.selectedReportStudentId = state.privateStudents[0].id;
+        const st = state.privateStudents.find((x) => x.id === state.selectedReportStudentId) || state.privateStudents[0];
+        let msg = "";
+        if (st) {
+          const due = st.unpaidSessions * st.rate;
+          if (state.reportLang === "ar") {
+            msg = state.reportType === "session"
+              ? `مرحباً، ملخص سريع لحصة ${st.name} الخصوصية اليوم (${todayISO()}). الموعد القادم: ${st.time}.`
+              : `مرحباً، تذكير ودي بخصوص حصص ${st.name} الخصوصية؛ يوجد حالياً ${st.unpaidSessions} حصة غير مدفوعة منذ آخر تسوية (${due}).`;
+          } else {
+            msg = state.reportType === "session"
+              ? `Hi, quick note after ${st.name}'s private session today (${todayISO()}). Next session: ${st.time}.`
+              : `Hi, gentle reminder regarding ${st.name}'s private sessions. There are currently ${st.unpaidSessions} unpaid sessions since the last payment (${due}).`;
+          }
         }
-        const text = buildReportText();
-
-        container.innerHTML = `
+        c.innerHTML = `
           <div class="card">
-            <h2 class="card-title">WhatsApp Message Generator</h2>
-            <div class="stack">
-              <select id="repStudent">
-                ${state.privateStudents.map((s) => `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name} (${s.unpaidSessions} unpaid)</option>`).join("")}
-              </select>
-              <div class="btn-row">
-                <button class="pill ${state.reportType === "reminder" ? "active" : ""}" data-rtype="reminder">Payment Reminder</button>
-                <button class="pill ${state.reportType === "session" ? "active" : ""}" data-rtype="session">Session Note</button>
-                <button class="pill ${state.reportLang === "en" ? "active" : ""}" data-rlang="en">English</button>
-                <button class="pill ${state.reportLang === "ar" ? "active" : ""}" data-rlang="ar">العربية</button>
-              </div>
-              <textarea id="repText" ${state.reportLang === "ar" ? 'dir="rtl"' : ""}>${text}</textarea>
-              <button class="btn primary" id="copyRepBtn">Copy for WhatsApp</button>
+            <strong>WhatsApp Report Generator</strong>
+            <select id="repStudent">
+              ${state.privateStudents.map((s) => `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name} (${s.unpaidSessions} unpaid)</option>`).join("")}
+            </select>
+            <div class="btn-row">
+              <button class="pill ${state.reportType === "reminder" ? "active" : ""}" data-rt="reminder">Reminder</button>
+              <button class="pill ${state.reportType === "session" ? "active" : ""}" data-rt="session">Session Note</button>
+              <button class="pill ${state.reportLang === "en" ? "active" : ""}" data-rl="en">English</button>
+              <button class="pill ${state.reportLang === "ar" ? "active" : ""}" data-rl="ar">العربية</button>
             </div>
+            <textarea id="repText" ${state.reportLang === "ar" ? 'dir="rtl"' : ""}>${msg}</textarea>
+            <button class="btn primary" id="copyRepBtn">Copy for WhatsApp</button>
           </div>
         `;
-
-        document.getElementById("repStudent")?.addEventListener("change", (e) => {
-          state.selectedReportStudentId = e.target.value;
-          saveState(); render();
-        });
-        container.querySelectorAll("[data-rtype]").forEach((b) => b.addEventListener("click", () => {
-          state.reportType = b.dataset.rtype;
-          saveState(); render();
-        }));
-        container.querySelectorAll("[data-rlang]").forEach((b) => b.addEventListener("click", () => {
-          state.reportLang = b.dataset.rlang;
-          saveState(); render();
-        }));
-        document.getElementById("copyRepBtn")?.addEventListener("click", async () => {
-          const val = document.getElementById("repText")?.value || "";
-          try {
-            await navigator.clipboard.writeText(val);
-            showToast("Copied to clipboard");
-          } catch (_) {
-            showToast("Select and copy manually");
-          }
+        document.getElementById("repStudent").addEventListener("change", (e) => { state.selectedReportStudentId = e.target.value; saveState(); render(); });
+        c.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => { state.reportType = b.dataset.rt; saveState(); render(); }));
+        c.querySelectorAll("[data-rl]").forEach((b) => b.addEventListener("click", () => { state.reportLang = b.dataset.rl; saveState(); render(); }));
+        document.getElementById("copyRepBtn").addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(document.getElementById("repText").value); showToast("Copied"); }
+          catch (_) { showToast("Copy manually"); }
         });
       }
 
       render();
     })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
   </script>
 </body>
 </html>
