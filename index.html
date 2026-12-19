@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f766e" />
   <title>TeacherAid</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #f4f6f8;
@@ -592,22 +593,6 @@
       window.addEventListener("offline", syncNet);
       syncNet();
 
-      // Inline PWA manifest (safe guard)
-      try {
-        const manifest = {
-          name: "TeacherAid",
-          short_name: "TeacherAid",
-          start_url: ".",
-          display: "standalone",
-          background_color: "#0b1120",
-          theme_color: "#0f766e"
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (_) {}
 
       // Navigation
       function setTab(tab) {
