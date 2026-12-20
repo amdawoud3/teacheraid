@@ -90,17 +90,8 @@
       background: var(--bg);
     }
 
-    .brand-title {
-      font-size: 20px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
 
     .mode-pill {
       display: inline-flex;
@@ -148,29 +139,9 @@
       gap: 16px;
     }
 
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .hero-date {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--hero-sub);
-      margin-bottom: 4px;
-    }
-
-    .hero-greeting {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .hero-date { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--hero-sub); margin-bottom: 4px; }
+    .hero-greeting { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 
     .hero-cmd-btn {
       display: inline-flex;
@@ -186,46 +157,14 @@
       cursor: pointer;
     }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .hero-stat { background: var(--hero-pill); border-radius: 16px; padding: 10px 12px; }
+    .hero-stat-num { font-size: 20px; font-weight: 750; line-height: 1.15; }
+    .hero-stat-label { font-size: 11px; font-weight: 600; color: var(--hero-sub); margin-top: 2px; }
 
-    .hero-stat {
-      background: var(--hero-pill);
-      border-radius: 16px;
-      padding: 10px 12px;
-    }
+    .section-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 
-    .hero-stat-num {
-      font-size: 20px;
-      font-weight: 750;
-      line-height: 1.15;
-    }
-
-    .hero-stat-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--hero-sub);
-      margin-top: 2px;
-    }
-
-    /* Section Title */
-    .section-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    /* Quick Access 2x2 Grid */
-    .qa-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
+    .qa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .qa-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -238,48 +177,13 @@
       text-align: left;
       color: var(--text);
     }
-
     .qa-card:active { transform: scale(0.98); }
+    .qa-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .qa-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+    .qa-badge { padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .qa-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .qa-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-    .qa-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .qa-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      display: grid;
-      place-items: center;
-    }
-
-    .qa-badge {
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .qa-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .qa-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    /* Standard Cards & Lists */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -290,12 +194,7 @@
       gap: 12px;
     }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .date-bar {
       display: flex;
@@ -307,27 +206,11 @@
       padding: 6px 8px;
     }
 
-    .date-label {
-      font-size: 13px;
-      font-weight: 700;
-    }
+    .date-label { font-size: 13px; font-weight: 700; }
+    .day-nav { display: flex; align-items: center; gap: 6px; }
+    .day-nav .pills { flex: 1; }
 
-    .day-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .day-nav .pills {
-      flex: 1;
-    }
-
-    .pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
 
     .pill {
@@ -343,11 +226,7 @@
       user-select: none;
       -webkit-user-select: none;
     }
-    .pill.active {
-      background: var(--teal);
-      color: #042422;
-      border-color: var(--teal);
-    }
+    .pill.active { background: var(--teal); color: #042422; border-color: var(--teal); }
 
     .student-card {
       background: var(--surface-2);
@@ -359,53 +238,15 @@
       gap: 10px;
     }
 
-    .student-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .student-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .student-name { font-size: 15px; font-weight: 700; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .tag { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--teal-soft); color: var(--teal); }
 
-    .student-name {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .history-list { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .history-item { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
 
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .tag {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--teal-soft);
-      color: var(--teal);
-    }
-
-    .history-list {
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .btn {
       border: 1px solid var(--border);
@@ -430,6 +271,7 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
 
+    label.field-label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 650; color: var(--muted); }
     input, select, textarea {
       width: 100%;
       border: 1px solid var(--border);
@@ -440,19 +282,9 @@
       font-size: 14px;
       font-family: inherit;
     }
-    textarea { min-height: 120px; resize: vertical; }
+    textarea { min-height: 150px; resize: vertical; }
 
-    /* Floating Action Bar */
-    .fab-wrap {
-      position: fixed;
-      right: 16px;
-      bottom: 78px;
-      z-index: 25;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .fab-wrap { position: fixed; right: 16px; bottom: 78px; z-index: 25; display: flex; align-items: center; gap: 8px; }
     .fab-main {
       display: inline-flex;
       align-items: center;
@@ -468,7 +300,6 @@
       cursor: pointer;
     }
 
-    /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
       left: 0;
@@ -500,7 +331,6 @@
     }
     .nav-btn.active { color: var(--nav-active); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -544,6 +374,17 @@
       transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
+
+    /* Print / PDF Styling */
+    .print-only { display: none; }
+    @media print {
+      header, nav.bottom-nav, .fab-wrap, .modal-backdrop, .toast, #viewContainer { display: none !important; }
+      body, .app { background: #ffffff !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      .print-only { display: block !important; padding: 24px; font-family: system-ui, sans-serif; }
+      .print-only h1 { margin: 0 0 6px; font-size: 22px; }
+      .print-only .print-meta { color: #444; font-size: 13px; margin-bottom: 16px; }
+      .print-only pre { white-space: pre-wrap; font-family: inherit; font-size: 15px; line-height: 1.6; border: 1px solid #ccc; padding: 16px; border-radius: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -577,6 +418,12 @@
     </nav>
   </div>
 
+  <div class="print-only" id="printSheet">
+    <h1 id="printTitle">TeacherAid Report</h1>
+    <div class="print-meta" id="printMeta"></div>
+    <pre id="printBody"></pre>
+  </div>
+
   <!-- Quick Log Modal -->
   <div class="modal-backdrop" id="cmdModal">
     <div class="modal">
@@ -608,6 +455,35 @@
         <button class="btn primary" id="renameClassBtn">Edit Class Name</button>
         <button class="btn danger" id="deleteClassBtn">Delete Class</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Private Student Three-Dots Menu Modal -->
+  <div class="modal-backdrop" id="privMenuModal">
+    <div class="modal">
+      <div class="card-head">
+        <strong id="privMenuTitle">Student Options</strong>
+        <button class="btn" id="closePrivMenuModal">Cancel</button>
+      </div>
+      <div class="stack">
+        <button class="btn primary" id="openEditPrivBtn">Edit (Name, Rate, Days, Time)</button>
+        <button class="btn danger" id="deletePrivFromMenuBtn">Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Private Student Modal -->
+  <div class="modal-backdrop" id="editPrivModal">
+    <div class="modal">
+      <div class="card-head">
+        <strong>Edit Private Student</strong>
+        <button class="btn" id="closeEditPrivModal">Cancel</button>
+      </div>
+      <label class="field-label">Name <input id="editPrivName" type="text" /></label>
+      <label class="field-label">Rate per session <input id="editPrivRate" type="number" min="0" step="1" /></label>
+      <label class="field-label">Days (comma separated, e.g. Sun, Tue) <input id="editPrivDays" type="text" /></label>
+      <label class="field-label">Time (e.g. 5:00 PM) <input id="editPrivTime" type="text" /></label>
+      <button class="btn primary" id="saveEditPrivBtn">Save Changes</button>
     </div>
   </div>
 
@@ -645,7 +521,8 @@
         plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
         calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
         chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
-        chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`
+        chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+        dots: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`
       };
 
       const STORAGE_KEY = "teacheraid_state_v2";
@@ -671,13 +548,21 @@
         return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
       }
 
+      function lastNDates(n) {
+        const out = [];
+        const t = todayISO();
+        for (let i = n - 1; i >= 0; i--) out.push(shiftDate(t, -i));
+        return out;
+      }
+
       const DEFAULT_STATE = {
         activeTab: "home",
         selectedClass: "All Classes",
         schoolDate: todayISO(),
-        privateView: todayDay, // "All" or "Sun".."Sat"
+        privateView: todayDay,
         reportLang: "en",
         reportType: "reminder",
+        reportPeriod: "daily", // "daily" | "weekly"
         reportSource: "private",
         selectedReportStudentId: "",
         classes: ["Grade 4A", "Grade 6B"],
@@ -694,12 +579,8 @@
       };
 
       function safeRead(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) { return fallback; }
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; }
       }
-
       function safeWrite(key, val) {
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
       }
@@ -708,6 +589,7 @@
       if (!state.schoolHistory || typeof state.schoolHistory !== "object") state.schoolHistory = {};
       if (!state.schoolDate) state.schoolDate = todayISO();
       if (!state.reportSource) state.reportSource = "private";
+      if (!state.reportPeriod) state.reportPeriod = "daily";
       if (state.privateView === "today") state.privateView = todayDay;
       if (state.privateView === "all") state.privateView = "All";
 
@@ -724,10 +606,9 @@
       function logPrivateEvent(st, type, amount) {
         if (!Array.isArray(st.history)) st.history = [];
         st.history.unshift({ date: todayISO(), type, amount: amount || 0 });
-        if (st.history.length > 25) st.history = st.history.slice(0, 25);
+        if (st.history.length > 50) st.history = st.history.slice(0, 50);
       }
 
-      // Wire static SVG icons
       document.getElementById("icoHome").innerHTML = ICONS.home;
       document.getElementById("icoSchool").innerHTML = ICONS.checkList;
       document.getElementById("icoPrivate").innerHTML = ICONS.users;
@@ -744,7 +625,6 @@
         showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
-      // Theme
       function applyTheme(mode) {
         const isDark = mode === "dark";
         document.body.classList.toggle("dark", isDark);
@@ -795,10 +675,7 @@
         document.getElementById("classActionTitle").textContent = clsName;
         classActionModal.classList.add("open");
       }
-
-      document.getElementById("closeClassActionModal").addEventListener("click", () => {
-        classActionModal.classList.remove("open");
-      });
+      document.getElementById("closeClassActionModal").addEventListener("click", () => classActionModal.classList.remove("open"));
 
       document.getElementById("renameClassBtn").addEventListener("click", () => {
         classActionModal.classList.remove("open");
@@ -807,29 +684,73 @@
         if (!next || !next.trim() || next.trim() === activeActionClass) return;
         const trimmed = next.trim();
         state.classes = state.classes.map((c) => (c === activeActionClass ? trimmed : c));
-        state.schoolStudents.forEach((s) => {
-          if (s.className === activeActionClass) s.className = trimmed;
-        });
+        state.schoolStudents.forEach((s) => { if (s.className === activeActionClass) s.className = trimmed; });
         if (state.selectedClass === activeActionClass) state.selectedClass = trimmed;
-        saveState();
-        showToast(`Renamed to ${trimmed}`);
-        render();
+        saveState(); showToast(`Renamed to ${trimmed}`); render();
       });
 
       document.getElementById("deleteClassBtn").addEventListener("click", () => {
         classActionModal.classList.remove("open");
         if (!activeActionClass) return;
         const count = state.schoolStudents.filter((s) => s.className === activeActionClass).length;
-        const msg = count
-          ? `Delete "${activeActionClass}" and its ${count} student(s)?`
-          : `Delete class "${activeActionClass}"?`;
+        const msg = count ? `Delete "${activeActionClass}" and its ${count} student(s)?` : `Delete class "${activeActionClass}"?`;
         if (!confirm(msg)) return;
         state.classes = state.classes.filter((c) => c !== activeActionClass);
         state.schoolStudents = state.schoolStudents.filter((s) => s.className !== activeActionClass);
         if (state.selectedClass === activeActionClass) state.selectedClass = "All Classes";
+        saveState(); showToast(`Deleted ${activeActionClass}`); render();
+      });
+
+      // Private Three-Dots Menu + Edit Modal
+      const privMenuModal = document.getElementById("privMenuModal");
+      const editPrivModal = document.getElementById("editPrivModal");
+      let activePrivId = null;
+
+      function openPrivMenu(id) {
+        const st = state.privateStudents.find((x) => x.id === id);
+        if (!st) return;
+        activePrivId = id;
+        document.getElementById("privMenuTitle").textContent = st.name;
+        privMenuModal.classList.add("open");
+      }
+      document.getElementById("closePrivMenuModal").addEventListener("click", () => privMenuModal.classList.remove("open"));
+      document.getElementById("closeEditPrivModal").addEventListener("click", () => editPrivModal.classList.remove("open"));
+
+      document.getElementById("openEditPrivBtn").addEventListener("click", () => {
+        privMenuModal.classList.remove("open");
+        const st = state.privateStudents.find((x) => x.id === activePrivId);
+        if (!st) return;
+        document.getElementById("editPrivName").value = st.name;
+        document.getElementById("editPrivRate").value = st.rate;
+        document.getElementById("editPrivDays").value = (st.days || []).join(", ");
+        document.getElementById("editPrivTime").value = st.time || "";
+        editPrivModal.classList.add("open");
+      });
+
+      document.getElementById("saveEditPrivBtn").addEventListener("click", () => {
+        const st = state.privateStudents.find((x) => x.id === activePrivId);
+        if (!st) return;
+        const name = document.getElementById("editPrivName").value.trim();
+        const rate = Number(document.getElementById("editPrivRate").value);
+        const days = document.getElementById("editPrivDays").value.split(",").map((x) => x.trim()).filter(Boolean);
+        const time = document.getElementById("editPrivTime").value.trim() || "5:00 PM";
+        if (!name) return showToast("Enter a name");
+        st.name = name;
+        st.rate = Number.isFinite(rate) && rate >= 0 ? rate : st.rate;
+        st.days = days.length ? days : [todayDay];
+        st.time = time;
         saveState();
-        showToast(`Deleted ${activeActionClass}`);
+        editPrivModal.classList.remove("open");
+        showToast(`Updated ${st.name}`);
         render();
+      });
+
+      document.getElementById("deletePrivFromMenuBtn").addEventListener("click", () => {
+        privMenuModal.classList.remove("open");
+        const st = state.privateStudents.find((x) => x.id === activePrivId);
+        if (!st || !confirm(`Delete private student "${st.name}"?`)) return;
+        state.privateStudents = state.privateStudents.filter((x) => x.id !== st.id);
+        saveState(); showToast(`Deleted ${st.name}`); render();
       });
 
       // Quick Log Modal
@@ -877,29 +798,16 @@
       document.getElementById("applyCmdBtn").addEventListener("click", () => {
         if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Enter a valid command");
         const st = pendingCmd.st;
-        if (pendingCmd.type === "had") {
-          st.unpaidSessions++;
-          st.lastStatus = "Had";
-          logPrivateEvent(st, "Had Session", 0);
-        } else if (pendingCmd.type === "missed") {
-          st.lastStatus = "Canceled";
-          logPrivateEvent(st, "Canceled", 0);
-        } else if (pendingCmd.type === "paid") {
+        if (pendingCmd.type === "had") { st.unpaidSessions++; st.lastStatus = "Had"; logPrivateEvent(st, "Had Session", 0); }
+        else if (pendingCmd.type === "missed") { st.lastStatus = "Canceled"; logPrivateEvent(st, "Canceled", 0); }
+        else if (pendingCmd.type === "paid") {
           const amt = st.unpaidSessions * st.rate;
           if (!Array.isArray(st.payments)) st.payments = [];
           st.payments.unshift({ date: todayISO(), amount: amt });
-          st.unpaidSessions = 0;
-          st.lastStatus = "Paid";
-          logPrivateEvent(st, "Paid", amt);
-        } else if (pendingCmd.type === "absent") {
-          getSchoolLog(state.schoolDate, st.id).attendance = "Absent";
-        } else if (pendingCmd.type === "no_hw") {
-          getSchoolLog(state.schoolDate, st.id).homework = "Missing";
-        }
-        saveState();
-        cmdModal.classList.remove("open");
-        showToast("Saved: " + pendingCmd.label);
-        render();
+          st.unpaidSessions = 0; st.lastStatus = "Paid"; logPrivateEvent(st, "Paid", amt);
+        } else if (pendingCmd.type === "absent") { getSchoolLog(state.schoolDate, st.id).attendance = "Absent"; }
+        else if (pendingCmd.type === "no_hw") { getSchoolLog(state.schoolDate, st.id).homework = "Missing"; }
+        saveState(); cmdModal.classList.remove("open"); showToast("Saved: " + pendingCmd.label); render();
       });
 
       // Backup Modal
@@ -909,11 +817,8 @@
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = `teacheraid-backup-${todayISO()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Backup exported");
+        a.href = url; a.download = `teacheraid-backup-${todayISO()}.json`; a.click();
+        URL.revokeObjectURL(url); showToast("Backup exported");
       });
       const fileInput = document.getElementById("importFileInput");
       document.getElementById("importJsonBtn").addEventListener("click", () => fileInput.click());
@@ -925,8 +830,7 @@
           try {
             const parsed = JSON.parse(String(r.result || "{}"));
             if (Array.isArray(parsed.privateStudents)) {
-              state = { ...DEFAULT_STATE, ...parsed };
-              saveState(); render(); showToast("Backup restored");
+              state = { ...DEFAULT_STATE, ...parsed }; saveState(); render(); showToast("Backup restored");
             }
           } catch (_) { showToast("Invalid JSON"); }
         };
@@ -934,11 +838,9 @@
       });
       document.getElementById("resetDemoBtn").addEventListener("click", () => {
         if (!confirm("Reset all data back to the demo students?")) return;
-        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        saveState(); render(); showToast("Demo data restored");
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); render(); showToast("Demo data restored");
       });
 
-      // Render Views
       function render() {
         const c = document.getElementById("viewContainer");
         if (state.activeTab === "home") return renderHome(c);
@@ -965,69 +867,32 @@
               <button class="hero-cmd-btn" id="heroCmdBtn">${ICONS.chat}<span>Quick Log</span></button>
             </div>
             <div class="hero-stats">
-              <div class="hero-stat">
-                <div class="hero-stat-num">${state.schoolStudents.length}</div>
-                <div class="hero-stat-label">Students</div>
-              </div>
-              <div class="hero-stat">
-                <div class="hero-stat-num">${presentToday}</div>
-                <div class="hero-stat-label">Present Today</div>
-              </div>
-              <div class="hero-stat">
-                <div class="hero-stat-num">${todayPriv}</div>
-                <div class="hero-stat-label">Private Today</div>
-              </div>
+              <div class="hero-stat"><div class="hero-stat-num">${state.schoolStudents.length}</div><div class="hero-stat-label">Students</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">${presentToday}</div><div class="hero-stat-label">Present Today</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">${todayPriv}</div><div class="hero-stat-label">Private Today</div></div>
             </div>
           </div>
 
           <h2 class="section-title">Quick Access</h2>
           <div class="qa-grid">
             <button class="qa-card" data-go="school">
-              <div class="qa-top">
-                <div class="qa-icon-box">${ICONS.checkList}</div>
-                <span class="qa-badge">${presentToday}/${state.schoolStudents.length}</span>
-              </div>
-              <div>
-                <div class="qa-title">Attendance</div>
-                <div class="qa-sub">Daily roll call & HW</div>
-              </div>
+              <div class="qa-top"><div class="qa-icon-box">${ICONS.checkList}</div><span class="qa-badge">${presentToday}/${state.schoolStudents.length}</span></div>
+              <div><div class="qa-title">Attendance</div><div class="qa-sub">Daily roll call & HW</div></div>
             </button>
-
             <button class="qa-card" data-go="private">
-              <div class="qa-top">
-                <div class="qa-icon-box">${ICONS.users}</div>
-                <span class="qa-badge">${todayPriv} today</span>
-              </div>
-              <div>
-                <div class="qa-title">Private</div>
-                <div class="qa-sub">Sessions & rates</div>
-              </div>
+              <div class="qa-top"><div class="qa-icon-box">${ICONS.users}</div><span class="qa-badge">${todayPriv} today</span></div>
+              <div><div class="qa-title">Private</div><div class="qa-sub">Sessions & rates</div></div>
             </button>
-
             <button class="qa-card" data-go="reports">
-              <div class="qa-top">
-                <div class="qa-icon-box">${ICONS.chart}</div>
-                <span class="qa-badge">EN / AR</span>
-              </div>
-              <div>
-                <div class="qa-title">Reports</div>
-                <div class="qa-sub">School & Private</div>
-              </div>
+              <div class="qa-top"><div class="qa-icon-box">${ICONS.chart}</div><span class="qa-badge">PDF</span></div>
+              <div><div class="qa-title">Reports</div><div class="qa-sub">Daily, weekly & PDF</div></div>
             </button>
-
             <button class="qa-card" id="qaBackupBtn">
-              <div class="qa-top">
-                <div class="qa-icon-box">${ICONS.backup}</div>
-                <span class="qa-badge">JSON</span>
-              </div>
-              <div>
-                <div class="qa-title">Backup</div>
-                <div class="qa-sub">Save & restore data</div>
-              </div>
+              <div class="qa-top"><div class="qa-icon-box">${ICONS.backup}</div><span class="qa-badge">JSON</span></div>
+              <div><div class="qa-title">Backup</div><div class="qa-sub">Save & restore data</div></div>
             </button>
           </div>
         `;
-
         document.getElementById("heroCmdBtn")?.addEventListener("click", openCmd);
         document.getElementById("qaBackupBtn")?.addEventListener("click", () => backupModal.classList.add("open"));
         c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.go)));
@@ -1084,46 +949,24 @@
           </div>
         `;
 
-        document.getElementById("prevDateBtn").addEventListener("click", () => {
-          state.schoolDate = shiftDate(state.schoolDate, -1); saveState(); render();
-        });
-        document.getElementById("nextDateBtn").addEventListener("click", () => {
-          state.schoolDate = shiftDate(state.schoolDate, 1); saveState(); render();
-        });
+        document.getElementById("prevDateBtn").addEventListener("click", () => { state.schoolDate = shiftDate(state.schoolDate, -1); saveState(); render(); });
+        document.getElementById("nextDateBtn").addEventListener("click", () => { state.schoolDate = shiftDate(state.schoolDate, 1); saveState(); render(); });
 
         c.querySelectorAll(".pill[data-class]").forEach((p) => {
           const clsName = p.dataset.class;
-          let pressTimer = null;
-          let longPressed = false;
-
+          let pressTimer = null, longPressed = false;
           if (clsName !== "All Classes") {
-            const startPress = () => {
-              longPressed = false;
-              pressTimer = setTimeout(() => {
-                longPressed = true;
-                openClassActions(clsName);
-              }, 500);
-            };
+            const startPress = () => { longPressed = false; pressTimer = setTimeout(() => { longPressed = true; openClassActions(clsName); }, 500); };
             const cancelPress = () => clearTimeout(pressTimer);
-
             p.addEventListener("touchstart", startPress, { passive: true });
             p.addEventListener("touchend", cancelPress);
             p.addEventListener("touchmove", cancelPress);
             p.addEventListener("mousedown", startPress);
             p.addEventListener("mouseup", cancelPress);
             p.addEventListener("mouseleave", cancelPress);
-            p.addEventListener("contextmenu", (e) => {
-              e.preventDefault();
-              openClassActions(clsName);
-            });
+            p.addEventListener("contextmenu", (e) => { e.preventDefault(); openClassActions(clsName); });
           }
-
-          p.addEventListener("click", () => {
-            if (longPressed) return;
-            state.selectedClass = clsName;
-            saveState();
-            render();
-          });
+          p.addEventListener("click", () => { if (longPressed) return; state.selectedClass = clsName; saveState(); render(); });
         });
 
         document.getElementById("addClassBtn").addEventListener("click", () => {
@@ -1146,28 +989,10 @@
           state.schoolStudents = state.schoolStudents.filter((x) => x.id !== st.id);
           saveState(); showToast(`Deleted ${st.name}`); render();
         }));
-
-        c.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => {
-          const l = getSchoolLog(state.schoolDate, b.dataset.att);
-          l.attendance = l.attendance === "Present" ? "Absent" : "Present";
-          saveState(); render();
-        }));
-        c.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => {
-          const l = getSchoolLog(state.schoolDate, b.dataset.hw);
-          l.homework = l.homework === "Done" ? "Missing" : "Done";
-          saveState(); render();
-        }));
-        c.querySelectorAll("[data-tools]").forEach((b) => b.addEventListener("click", () => {
-          const l = getSchoolLog(state.schoolDate, b.dataset.tools);
-          l.tools = l.tools === "Ready" ? "Needs Book" : "Ready";
-          saveState(); render();
-        }));
-        c.querySelectorAll("[data-beh]").forEach((b) => b.addEventListener("click", () => {
-          const l = getSchoolLog(state.schoolDate, b.dataset.beh);
-          const seq = ["Good", "Fair", "Needs Focus"];
-          l.behavior = seq[(seq.indexOf(l.behavior) + 1) % seq.length];
-          saveState(); render();
-        }));
+        c.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.att); l.attendance = l.attendance === "Present" ? "Absent" : "Present"; saveState(); render(); }));
+        c.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.hw); l.homework = l.homework === "Done" ? "Missing" : "Done"; saveState(); render(); }));
+        c.querySelectorAll("[data-tools]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.tools); l.tools = l.tools === "Ready" ? "Needs Book" : "Ready"; saveState(); render(); }));
+        c.querySelectorAll("[data-beh]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.beh); const seq = ["Good", "Fair", "Needs Focus"]; l.behavior = seq[(seq.indexOf(l.behavior) + 1) % seq.length]; saveState(); render(); }));
       }
 
       function renderPrivate(c) {
@@ -1200,10 +1025,7 @@
                         <div class="meta">Days: ${(s.days || []).join(", ")} • Rate: <strong>${s.rate}/session</strong></div>
                         <div class="meta"><strong>${s.unpaidSessions} unpaid</strong> • <strong>${due} due</strong> • Last: ${s.lastStatus}</div>
                       </div>
-                      <div class="btn-row">
-                        <button class="btn sm" data-edit-rate="${s.id}">Rate</button>
-                        <button class="btn sm danger" data-del-priv="${s.id}">Delete</button>
-                      </div>
+                      <button class="icon-btn" data-pmenu="${s.id}" aria-label="Options">${ICONS.dots}</button>
                     </div>
                     <div class="btn-row">
                       <button class="btn ok" data-phad="${s.id}">Had Session</button>
@@ -1212,12 +1034,7 @@
                     </div>
                     ${hist.length ? `
                       <div class="history-list">
-                        ${hist.map((h) => `
-                          <div class="history-item">
-                            <span>${h.type}${h.amount ? ` (${h.amount})` : ""}</span>
-                            <span>${h.date}</span>
-                          </div>
-                        `).join("")}
+                        ${hist.map((h) => `<div class="history-item"><span>${h.type}${h.amount ? ` (${h.amount})` : ""}</span><span>${h.date}</span></div>`).join("")}
                       </div>
                     ` : `<div class="meta">No dated session history yet.</div>`}
                   </div>
@@ -1227,17 +1044,11 @@
           </div>
         `;
 
-        document.getElementById("privPrevDay").addEventListener("click", () => {
-          state.privateView = dayOrder[(curIdx - 1 + dayOrder.length) % dayOrder.length];
-          saveState(); render();
-        });
-        document.getElementById("privNextDay").addEventListener("click", () => {
-          state.privateView = dayOrder[(curIdx + 1) % dayOrder.length];
-          saveState(); render();
-        });
-        c.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => {
-          state.privateView = b.dataset.pv; saveState(); render();
-        }));
+        document.getElementById("privPrevDay").addEventListener("click", () => { state.privateView = dayOrder[(curIdx - 1 + dayOrder.length) % dayOrder.length]; saveState(); render(); });
+        document.getElementById("privNextDay").addEventListener("click", () => { state.privateView = dayOrder[(curIdx + 1) % dayOrder.length]; saveState(); render(); });
+        c.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => { state.privateView = b.dataset.pv; saveState(); render(); }));
+        c.querySelectorAll("[data-pmenu]").forEach((b) => b.addEventListener("click", () => openPrivMenu(b.dataset.pmenu)));
+
         document.getElementById("addPrivBtn").addEventListener("click", () => {
           const name = prompt("Student name:");
           if (!name || !name.trim()) return;
@@ -1248,48 +1059,59 @@
           state.privateStudents.push({ id: "p_" + Date.now(), name: name.trim(), days, time, rate: Number.isFinite(rate) ? rate : 150, unpaidSessions: 0, lastStatus: "None", payments: [], history: [] });
           saveState(); render();
         });
-        c.querySelectorAll("[data-edit-rate]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.editRate);
-          if (!st) return;
-          const next = prompt(`New price per session for ${st.name}:`, String(st.rate));
-          if (next === null) return;
-          const num = Number(next);
-          if (Number.isFinite(num) && num >= 0) {
-            st.rate = num; saveState(); showToast(`${st.name} rate updated to ${num}`); render();
+        c.querySelectorAll("[data-phad]").forEach((b) => b.addEventListener("click", () => { const st = state.privateStudents.find((x) => x.id === b.dataset.phad); if (!st) return; st.unpaidSessions++; st.lastStatus = "Had"; logPrivateEvent(st, "Had Session", 0); saveState(); showToast(`${st.name}: +1 unpaid (${todayISO()})`); render(); }));
+        c.querySelectorAll("[data-pmiss]").forEach((b) => b.addEventListener("click", () => { const st = state.privateStudents.find((x) => x.id === b.dataset.pmiss); if (!st) return; st.lastStatus = "Canceled"; logPrivateEvent(st, "Canceled", 0); saveState(); showToast(`${st.name}: canceled (${todayISO()})`); render(); }));
+        c.querySelectorAll("[data-ppaid]").forEach((b) => b.addEventListener("click", () => { const st = state.privateStudents.find((x) => x.id === b.dataset.ppaid); if (!st) return; const amt = st.unpaidSessions * st.rate; if (!Array.isArray(st.payments)) st.payments = []; st.payments.unshift({ date: todayISO(), amount: amt }); st.unpaidSessions = 0; st.lastStatus = "Paid"; logPrivateEvent(st, "Paid", amt); saveState(); showToast(`${st.name}: paid (${amt})`); render(); }));
+      }
+
+      function buildReportText(st, isSchool) {
+        if (!st) return "";
+        const isWeekly = state.reportPeriod === "weekly";
+        const isAr = state.reportLang === "ar";
+        const days7 = lastNDates(7);
+        const start7 = days7[0];
+        const end7 = days7[days7.length - 1];
+
+        if (!isSchool) {
+          const due = st.unpaidSessions * st.rate;
+          const hist = Array.isArray(st.history) ? st.history : [];
+          if (isWeekly) {
+            const weekItems = hist.filter((h) => days7.includes(h.date));
+            const hadCount = weekItems.filter((h) => h.type === "Had Session").length;
+            const cancelCount = weekItems.filter((h) => h.type === "Canceled").length;
+            const paidSum = weekItems.filter((h) => h.type === "Paid").reduce((sum, h) => sum + (h.amount || 0), 0);
+            return isAr
+              ? `تقرير أسبوعي (${start7} إلى ${end7}) للطالب/ة ${st.name}:\n- حصص منفذة: ${hadCount}\n- حصص ملغاة: ${cancelCount}\n- المدفوع هذا الأسبوع: ${paidSum}\n- المتبقي غير المدفوع: ${st.unpaidSessions} (${due})`
+              : `Weekly Report (${start7} to ${end7}) for ${st.name}:\n- Sessions held: ${hadCount}\n- Canceled/missed: ${cancelCount}\n- Paid this week: ${paidSum}\n- Unpaid balance: ${st.unpaidSessions} sessions (${due})`;
           }
-        }));
-        c.querySelectorAll("[data-del-priv]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.delPriv);
-          if (!st || !confirm(`Delete private student "${st.name}"?`)) return;
-          state.privateStudents = state.privateStudents.filter((x) => x.id !== st.id);
-          saveState(); showToast(`Deleted ${st.name}`); render();
-        }));
-        c.querySelectorAll("[data-phad]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.phad);
-          if (!st) return;
-          st.unpaidSessions++;
-          st.lastStatus = "Had";
-          logPrivateEvent(st, "Had Session", 0);
-          saveState(); showToast(`${st.name}: +1 unpaid (${todayISO()})`); render();
-        }));
-        c.querySelectorAll("[data-pmiss]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.pmiss);
-          if (!st) return;
-          st.lastStatus = "Canceled";
-          logPrivateEvent(st, "Canceled", 0);
-          saveState(); showToast(`${st.name}: canceled (${todayISO()})`); render();
-        }));
-        c.querySelectorAll("[data-ppaid]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.privateStudents.find((x) => x.id === b.dataset.ppaid);
-          if (!st) return;
-          const amt = st.unpaidSessions * st.rate;
-          if (!Array.isArray(st.payments)) st.payments = [];
-          st.payments.unshift({ date: todayISO(), amount: amt });
-          st.unpaidSessions = 0;
-          st.lastStatus = "Paid";
-          logPrivateEvent(st, "Paid", amt);
-          saveState(); showToast(`${st.name}: paid (${amt})`); render();
-        }));
+          if (isAr) {
+            return state.reportType === "session"
+              ? `مرحباً، ملخص سريع لحصة ${st.name} الخصوصية اليوم (${todayISO()}). الموعد القادم: ${st.time}.`
+              : `مرحباً، تذكير ودي بخصوص حصص ${st.name} الخصوصية؛ يوجد حالياً ${st.unpaidSessions} حصة غير مدفوعة منذ آخر تسوية (${due}).`;
+          }
+          return state.reportType === "session"
+            ? `Hi, quick note after ${st.name}'s private session today (${todayISO()}). Next session: ${st.time}.`
+            : `Hi, gentle reminder regarding ${st.name}'s private sessions. There are currently ${st.unpaidSessions} unpaid sessions since the last payment (${due}).`;
+        }
+
+        if (isWeekly) {
+          let present = 0, absent = 0, hwDone = 0, loggedDays = 0;
+          days7.forEach((d) => {
+            const log = state.schoolHistory[d]?.[st.id];
+            if (!log) return;
+            loggedDays++;
+            if (log.attendance === "Present") present++; else absent++;
+            if (log.homework === "Done") hwDone++;
+          });
+          return isAr
+            ? `تقرير أسبوعي (${start7} إلى ${end7}) للطالب/ة ${st.name} (${st.className}):\n- أيام مسجلة: ${loggedDays}\n- حضور: ${present} | غياب: ${absent}\n- واجبات مكتملة: ${hwDone}`
+            : `Weekly School Report (${start7} to ${end7}) for ${st.name} (${st.className}):\n- Days logged: ${loggedDays}\n- Present: ${present} | Absent: ${absent}\n- Homework done: ${hwDone}`;
+        }
+
+        const log = getSchoolLog(state.schoolDate, st.id);
+        return isAr
+          ? `مرحباً، تقرير اليوم (${state.schoolDate}) للطالب/ة ${st.name} (${st.className}):\n- الحضور: ${log.attendance}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- السلوك: ${log.behavior}`
+          : `Hi, here is ${st.name}'s school update (${st.className}) for ${state.schoolDate}:\n- Attendance: ${log.attendance}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Behavior: ${log.behavior}`;
       }
 
       function renderReports(c) {
@@ -1297,34 +1119,18 @@
         const pool = isSchool ? state.schoolStudents : state.privateStudents;
         let st = pool.find((x) => x.id === state.selectedReportStudentId) || pool[0];
         if (st) state.selectedReportStudentId = st.id;
-
-        let msg = "";
-        if (st && !isSchool) {
-          const due = st.unpaidSessions * st.rate;
-          if (state.reportLang === "ar") {
-            msg = state.reportType === "session"
-              ? `مرحباً، ملخص سريع لحصة ${st.name} الخصوصية اليوم (${todayISO()}). الموعد القادم: ${st.time}.`
-              : `مرحباً، تذكير ودي بخصوص حصص ${st.name} الخصوصية؛ يوجد حالياً ${st.unpaidSessions} حصة غير مدفوعة منذ آخر تسوية (${due}).`;
-          } else {
-            msg = state.reportType === "session"
-              ? `Hi, quick note after ${st.name}'s private session today (${todayISO()}). Next session: ${st.time}.`
-              : `Hi, gentle reminder regarding ${st.name}'s private sessions. There are currently ${st.unpaidSessions} unpaid sessions since the last payment (${due}).`;
-          }
-        } else if (st && isSchool) {
-          const log = getSchoolLog(state.schoolDate, st.id);
-          if (state.reportLang === "ar") {
-            msg = `مرحباً، تقرير اليوم (${state.schoolDate}) للطالب/ة ${st.name} (${st.className}):\n- الحضور: ${log.attendance}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- السلوك: ${log.behavior}`;
-          } else {
-            msg = `Hi, here is ${st.name}'s school update (${st.className}) for ${state.schoolDate}:\n- Attendance: ${log.attendance}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Behavior: ${log.behavior}`;
-          }
-        }
+        const msg = buildReportText(st, isSchool);
 
         c.innerHTML = `
           <div class="card">
-            <strong>WhatsApp Report Generator</strong>
+            <strong>WhatsApp & PDF Reports</strong>
             <div class="btn-row">
               <button class="pill ${!isSchool ? "active" : ""}" data-src="private">Private Students</button>
               <button class="pill ${isSchool ? "active" : ""}" data-src="school">School Students</button>
+            </div>
+            <div class="btn-row">
+              <button class="pill ${state.reportPeriod === "daily" ? "active" : ""}" data-rp="daily">Daily</button>
+              <button class="pill ${state.reportPeriod === "weekly" ? "active" : ""}" data-rp="weekly">Weekly (7d)</button>
             </div>
             <select id="repStudent">
               ${pool.length ? pool.map((s) => isSchool
@@ -1333,34 +1139,42 @@
               ).join("") : `<option value="">No students found</option>`}
             </select>
             <div class="btn-row">
-              ${!isSchool ? `
+              ${!isSchool && state.reportPeriod === "daily" ? `
                 <button class="pill ${state.reportType === "reminder" ? "active" : ""}" data-rt="reminder">Reminder</button>
                 <button class="pill ${state.reportType === "session" ? "active" : ""}" data-rt="session">Session Note</button>
-              ` : `<span class="meta">School date: ${state.schoolDate}</span>`}
+              ` : ""}
               <button class="pill ${state.reportLang === "en" ? "active" : ""}" data-rl="en">English</button>
               <button class="pill ${state.reportLang === "ar" ? "active" : ""}" data-rl="ar">العربية</button>
             </div>
             <textarea id="repText" ${state.reportLang === "ar" ? 'dir="rtl"' : ""}>${msg}</textarea>
-            <button class="btn primary" id="copyRepBtn">Copy for WhatsApp</button>
+            <div class="grid-2">
+              <button class="btn primary" id="copyRepBtn">Copy for WhatsApp</button>
+              <button class="btn" id="pdfRepBtn">Download PDF</button>
+            </div>
           </div>
         `;
-        c.querySelectorAll("[data-src]").forEach((b) => b.addEventListener("click", () => {
-          state.reportSource = b.dataset.src;
-          state.selectedReportStudentId = "";
-          saveState(); render();
-        }));
-        document.getElementById("repStudent").addEventListener("change", (e) => {
-          state.selectedReportStudentId = e.target.value; saveState(); render();
-        });
-        c.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => {
-          state.reportType = b.dataset.rt; saveState(); render();
-        }));
-        c.querySelectorAll("[data-rl]").forEach((b) => b.addEventListener("click", () => {
-          state.reportLang = b.dataset.rl; saveState(); render();
-        }));
+
+        c.querySelectorAll("[data-src]").forEach((b) => b.addEventListener("click", () => { state.reportSource = b.dataset.src; state.selectedReportStudentId = ""; saveState(); render(); }));
+        c.querySelectorAll("[data-rp]").forEach((b) => b.addEventListener("click", () => { state.reportPeriod = b.dataset.rp; saveState(); render(); }));
+        document.getElementById("repStudent").addEventListener("change", (e) => { state.selectedReportStudentId = e.target.value; saveState(); render(); });
+        c.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => { state.reportType = b.dataset.rt; saveState(); render(); }));
+        c.querySelectorAll("[data-rl]").forEach((b) => b.addEventListener("click", () => { state.reportLang = b.dataset.rl; saveState(); render(); }));
+
         document.getElementById("copyRepBtn").addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(document.getElementById("repText").value); showToast("Copied"); }
           catch (_) { showToast("Copy manually"); }
+        });
+
+        document.getElementById("pdfRepBtn").addEventListener("click", () => {
+          const text = document.getElementById("repText").value;
+          const sheet = document.getElementById("printSheet");
+          document.getElementById("printTitle").textContent = `TeacherAid ${state.reportPeriod === "weekly" ? "Weekly" : "Daily"} Report`;
+          document.getElementById("printMeta").textContent = `${st ? st.name : "Student"} • Generated ${todayISO()}`;
+          document.getElementById("printBody").setAttribute("dir", state.reportLang === "ar" ? "rtl" : "ltr");
+          document.getElementById("printBody").textContent = text;
+          sheet.classList.add("print-only");
+          window.print();
+          showToast("Choose 'Save as PDF' in print menu");
         });
       }
 
