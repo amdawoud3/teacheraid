@@ -312,6 +312,16 @@
       font-weight: 700;
     }
 
+    .day-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-nav .pills {
+      flex: 1;
+    }
+
     .pills {
       display: flex;
       gap: 8px;
@@ -330,6 +340,8 @@
       font-weight: 650;
       white-space: nowrap;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .pill.active {
       background: var(--teal);
@@ -585,6 +597,20 @@
     </div>
   </div>
 
+  <!-- Class Actions Modal (Long Press) -->
+  <div class="modal-backdrop" id="classActionModal">
+    <div class="modal">
+      <div class="card-head">
+        <strong id="classActionTitle">Class Options</strong>
+        <button class="btn" id="closeClassActionModal">Cancel</button>
+      </div>
+      <div class="stack">
+        <button class="btn primary" id="renameClassBtn">Edit Class Name</button>
+        <button class="btn danger" id="deleteClassBtn">Delete Class</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Backup Modal -->
   <div class="modal-backdrop" id="backupModal">
     <div class="modal">
@@ -617,12 +643,15 @@
         moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
         chat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
         plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
-        calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`
+        calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+        chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+        chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`
       };
 
       const STORAGE_KEY = "teacheraid_state_v2";
       const THEME_KEY = "teacheraid_theme";
       const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const todayDay = DAYS[new Date().getDay()];
 
       function todayISO() {
         const d = new Date();
@@ -646,10 +675,10 @@
         activeTab: "home",
         selectedClass: "All Classes",
         schoolDate: todayISO(),
-        privateView: "today",
+        privateView: todayDay, // "All" or "Sun".."Sat"
         reportLang: "en",
         reportType: "reminder",
-        reportSource: "private", // "private" | "school"
+        reportSource: "private",
         selectedReportStudentId: "",
         classes: ["Grade 4A", "Grade 6B"],
         schoolStudents: [
@@ -679,6 +708,8 @@
       if (!state.schoolHistory || typeof state.schoolHistory !== "object") state.schoolHistory = {};
       if (!state.schoolDate) state.schoolDate = todayISO();
       if (!state.reportSource) state.reportSource = "private";
+      if (state.privateView === "today") state.privateView = todayDay;
+      if (state.privateView === "all") state.privateView = "All";
 
       function saveState() { safeWrite(STORAGE_KEY, state); }
 
@@ -727,9 +758,12 @@
         applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
       });
 
-      const todayDay = DAYS[new Date().getDay()];
-      function todaysPrivateStudents() {
-        return state.privateStudents.filter((s) => Array.isArray(s.days) && s.days.includes(todayDay));
+      function studentsForDay(day) {
+        if (day === "All") return state.privateStudents;
+        const dLow = day.toLowerCase();
+        return state.privateStudents.filter((s) =>
+          Array.isArray(s.days) && s.days.some((d) => d.toLowerCase().startsWith(dLow))
+        );
       }
 
       function greetingText() {
@@ -750,6 +784,52 @@
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
       document.getElementById("modeSwitchBtn").addEventListener("click", () => {
         setTab(state.activeTab === "private" ? "school" : "private");
+      });
+
+      // Class Long-Press Action Modal
+      const classActionModal = document.getElementById("classActionModal");
+      let activeActionClass = null;
+
+      function openClassActions(clsName) {
+        activeActionClass = clsName;
+        document.getElementById("classActionTitle").textContent = clsName;
+        classActionModal.classList.add("open");
+      }
+
+      document.getElementById("closeClassActionModal").addEventListener("click", () => {
+        classActionModal.classList.remove("open");
+      });
+
+      document.getElementById("renameClassBtn").addEventListener("click", () => {
+        classActionModal.classList.remove("open");
+        if (!activeActionClass) return;
+        const next = prompt(`Rename "${activeActionClass}" to:`, activeActionClass);
+        if (!next || !next.trim() || next.trim() === activeActionClass) return;
+        const trimmed = next.trim();
+        state.classes = state.classes.map((c) => (c === activeActionClass ? trimmed : c));
+        state.schoolStudents.forEach((s) => {
+          if (s.className === activeActionClass) s.className = trimmed;
+        });
+        if (state.selectedClass === activeActionClass) state.selectedClass = trimmed;
+        saveState();
+        showToast(`Renamed to ${trimmed}`);
+        render();
+      });
+
+      document.getElementById("deleteClassBtn").addEventListener("click", () => {
+        classActionModal.classList.remove("open");
+        if (!activeActionClass) return;
+        const count = state.schoolStudents.filter((s) => s.className === activeActionClass).length;
+        const msg = count
+          ? `Delete "${activeActionClass}" and its ${count} student(s)?`
+          : `Delete class "${activeActionClass}"?`;
+        if (!confirm(msg)) return;
+        state.classes = state.classes.filter((c) => c !== activeActionClass);
+        state.schoolStudents = state.schoolStudents.filter((s) => s.className !== activeActionClass);
+        if (state.selectedClass === activeActionClass) state.selectedClass = "All Classes";
+        saveState();
+        showToast(`Deleted ${activeActionClass}`);
+        render();
       });
 
       // Quick Log Modal
@@ -873,7 +953,7 @@
           const log = state.schoolHistory[tIso]?.[s.id];
           return !log || log.attendance === "Present";
         }).length;
-        const todayPriv = todaysPrivateStudents().length;
+        const todayPriv = studentsForDay(todayDay).length;
 
         c.innerHTML = `
           <div class="hero">
@@ -971,6 +1051,7 @@
               ${filters.map((cl) => `<button class="pill ${state.selectedClass === cl ? "active" : ""}" data-class="${cl}">${cl}</button>`).join("")}
               <button class="pill" id="addClassBtn">+ Class</button>
             </div>
+            <div class="meta">Tip: Hold (long-press) any class name to rename or delete it.</div>
           </div>
 
           <div class="card">
@@ -1009,9 +1090,42 @@
         document.getElementById("nextDateBtn").addEventListener("click", () => {
           state.schoolDate = shiftDate(state.schoolDate, 1); saveState(); render();
         });
-        c.querySelectorAll(".pill[data-class]").forEach((p) => p.addEventListener("click", () => {
-          state.selectedClass = p.dataset.class; saveState(); render();
-        }));
+
+        c.querySelectorAll(".pill[data-class]").forEach((p) => {
+          const clsName = p.dataset.class;
+          let pressTimer = null;
+          let longPressed = false;
+
+          if (clsName !== "All Classes") {
+            const startPress = () => {
+              longPressed = false;
+              pressTimer = setTimeout(() => {
+                longPressed = true;
+                openClassActions(clsName);
+              }, 500);
+            };
+            const cancelPress = () => clearTimeout(pressTimer);
+
+            p.addEventListener("touchstart", startPress, { passive: true });
+            p.addEventListener("touchend", cancelPress);
+            p.addEventListener("touchmove", cancelPress);
+            p.addEventListener("mousedown", startPress);
+            p.addEventListener("mouseup", cancelPress);
+            p.addEventListener("mouseleave", cancelPress);
+            p.addEventListener("contextmenu", (e) => {
+              e.preventDefault();
+              openClassActions(clsName);
+            });
+          }
+
+          p.addEventListener("click", () => {
+            if (longPressed) return;
+            state.selectedClass = clsName;
+            saveState();
+            render();
+          });
+        });
+
         document.getElementById("addClassBtn").addEventListener("click", () => {
           const n = prompt("New class name (e.g. Grade 5A):");
           if (!n || !n.trim()) return;
@@ -1021,7 +1135,8 @@
         document.getElementById("addSchoolStudentBtn").addEventListener("click", () => {
           const n = prompt("Student name:");
           if (!n || !n.trim()) return;
-          const cls = state.selectedClass === "All Classes" ? state.classes[0] : state.selectedClass;
+          const cls = state.selectedClass === "All Classes" ? (state.classes[0] || "General") : state.selectedClass;
+          if (!state.classes.includes(cls)) state.classes.push(cls);
           state.schoolStudents.push({ id: "s_" + Date.now(), name: n.trim(), className: cls });
           saveState(); render();
         });
@@ -1056,15 +1171,22 @@
       }
 
       function renderPrivate(c) {
-        const list = state.privateView === "today" ? todaysPrivateStudents() : state.privateStudents;
+        const dayOrder = ["All", ...DAYS];
+        const list = studentsForDay(state.privateView);
+        const curIdx = dayOrder.indexOf(state.privateView);
+
         c.innerHTML = `
           <div class="card">
             <div class="card-head">
-              <div class="pills">
-                <button class="pill ${state.privateView === "today" ? "active" : ""}" data-pv="today">Today (${todayDay})</button>
-                <button class="pill ${state.privateView === "all" ? "active" : ""}" data-pv="all">All Students</button>
-              </div>
+              <strong>${state.privateView === "All" ? "All Private Students" : `${state.privateView}${state.privateView === todayDay ? " (Today)" : ""}`}</strong>
               <button class="btn primary" id="addPrivBtn">+ Student</button>
+            </div>
+            <div class="day-nav">
+              <button class="icon-btn" id="privPrevDay" aria-label="Previous day">${ICONS.chevLeft}</button>
+              <div class="pills">
+                ${dayOrder.map((d) => `<button class="pill ${state.privateView === d ? "active" : ""}" data-pv="${d}">${d === todayDay ? `${d}•` : d}</button>`).join("")}
+              </div>
+              <button class="icon-btn" id="privNextDay" aria-label="Next day">${ICONS.chevRight}</button>
             </div>
             <div class="stack">
               ${list.length ? list.map((s) => {
@@ -1100,18 +1222,27 @@
                     ` : `<div class="meta">No dated session history yet.</div>`}
                   </div>
                 `;
-              }).join("") : `<div class="meta">No private students scheduled here.</div>`}
+              }).join("") : `<div class="meta">No private students scheduled for ${state.privateView}.</div>`}
             </div>
           </div>
         `;
 
+        document.getElementById("privPrevDay").addEventListener("click", () => {
+          state.privateView = dayOrder[(curIdx - 1 + dayOrder.length) % dayOrder.length];
+          saveState(); render();
+        });
+        document.getElementById("privNextDay").addEventListener("click", () => {
+          state.privateView = dayOrder[(curIdx + 1) % dayOrder.length];
+          saveState(); render();
+        });
         c.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => {
           state.privateView = b.dataset.pv; saveState(); render();
         }));
         document.getElementById("addPrivBtn").addEventListener("click", () => {
           const name = prompt("Student name:");
           if (!name || !name.trim()) return;
-          const days = (prompt("Days (e.g. Sun, Tue):", todayDay) || todayDay).split(",").map((x) => x.trim()).filter(Boolean);
+          const defaultDay = state.privateView === "All" ? todayDay : state.privateView;
+          const days = (prompt("Days (e.g. Sun, Tue):", defaultDay) || defaultDay).split(",").map((x) => x.trim()).filter(Boolean);
           const time = prompt("Time (e.g. 5:00 PM):", "5:00 PM") || "5:00 PM";
           const rate = Number(prompt("Price per session:", "150") || "150");
           state.privateStudents.push({ id: "p_" + Date.now(), name: name.trim(), days, time, rate: Number.isFinite(rate) ? rate : 150, unpaidSessions: 0, lastStatus: "None", payments: [], history: [] });
