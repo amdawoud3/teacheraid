@@ -373,6 +373,22 @@
       color: var(--teal);
     }
 
+    .history-list {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -393,12 +409,13 @@
       justify-content: center;
       gap: 6px;
     }
+    .btn.sm { padding: 6px 9px; font-size: 11px; border-radius: 9px; }
     .btn.primary { background: var(--teal); color: #042422; border-color: var(--teal); }
     .btn.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
     .btn.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
     .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
 
     input, select, textarea {
@@ -632,18 +649,18 @@
         privateView: "today",
         reportLang: "en",
         reportType: "reminder",
+        reportSource: "private", // "private" | "school"
         selectedReportStudentId: "",
         classes: ["Grade 4A", "Grade 6B"],
         schoolStudents: [
           { id: "s1", name: "Sara", className: "Grade 4A" },
           { id: "s2", name: "Omar", className: "Grade 6B" }
         ],
-        // Saved permanently by date: { "2026-12-20": { "s1": { attendance, homework, tools, behavior } } }
         schoolHistory: {},
         privateStudents: [
-          { id: "p1", name: "Ali", days: ["Sun", "Tue"], time: "5:00 PM", rate: 150, unpaidSessions: 2, lastStatus: "None", payments: [] },
-          { id: "p2", name: "Mona", days: ["Sun"], time: "6:30 PM", rate: 200, unpaidSessions: 1, lastStatus: "None", payments: [] },
-          { id: "p3", name: "Youssef", days: ["Mon", "Thu"], time: "4:00 PM", rate: 120, unpaidSessions: 3, lastStatus: "None", payments: [] }
+          { id: "p1", name: "Ali", days: ["Sun", "Tue"], time: "5:00 PM", rate: 150, unpaidSessions: 2, lastStatus: "None", payments: [], history: [] },
+          { id: "p2", name: "Mona", days: ["Sun"], time: "6:30 PM", rate: 200, unpaidSessions: 1, lastStatus: "None", payments: [], history: [] },
+          { id: "p3", name: "Youssef", days: ["Mon", "Thu"], time: "4:00 PM", rate: 120, unpaidSessions: 3, lastStatus: "None", payments: [], history: [] }
         ]
       };
 
@@ -661,6 +678,7 @@
       let state = { ...DEFAULT_STATE, ...safeRead(STORAGE_KEY, {}) };
       if (!state.schoolHistory || typeof state.schoolHistory !== "object") state.schoolHistory = {};
       if (!state.schoolDate) state.schoolDate = todayISO();
+      if (!state.reportSource) state.reportSource = "private";
 
       function saveState() { safeWrite(STORAGE_KEY, state); }
 
@@ -670,6 +688,12 @@
           state.schoolHistory[dateIso][studentId] = { attendance: "Present", homework: "Done", tools: "Ready", behavior: "Good" };
         }
         return state.schoolHistory[dateIso][studentId];
+      }
+
+      function logPrivateEvent(st, type, amount) {
+        if (!Array.isArray(st.history)) st.history = [];
+        st.history.unshift({ date: todayISO(), type, amount: amount || 0 });
+        if (st.history.length > 25) st.history = st.history.slice(0, 25);
       }
 
       // Wire static SVG icons
@@ -750,7 +774,7 @@
         const priv = state.privateStudents.find((s) => lower.includes(s.name.toLowerCase()));
         if (priv) {
           if (lower.includes("paid") || lower.includes("pay")) return { type: "paid", st: priv, label: `${priv.name} → Mark Paid` };
-          if (lower.includes("miss") || lower.includes("cancel")) return { type: "missed", st: priv, label: `${priv.name} → Missed` };
+          if (lower.includes("miss") || lower.includes("cancel")) return { type: "missed", st: priv, label: `${priv.name} → Canceled/Missed` };
           if (lower.includes("had") || lower.includes("session") || lower.includes("done")) return { type: "had", st: priv, label: `${priv.name} → Had Session (+1)` };
         }
         const sch = state.schoolStudents.find((s) => lower.includes(s.name.toLowerCase()));
@@ -773,11 +797,20 @@
       document.getElementById("applyCmdBtn").addEventListener("click", () => {
         if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Enter a valid command");
         const st = pendingCmd.st;
-        if (pendingCmd.type === "had") { st.unpaidSessions++; st.lastStatus = "Had"; }
-        else if (pendingCmd.type === "missed") { st.lastStatus = "Missed"; }
-        else if (pendingCmd.type === "paid") {
-          st.payments.unshift({ date: todayISO(), amount: st.unpaidSessions * st.rate });
-          st.unpaidSessions = 0; st.lastStatus = "Paid";
+        if (pendingCmd.type === "had") {
+          st.unpaidSessions++;
+          st.lastStatus = "Had";
+          logPrivateEvent(st, "Had Session", 0);
+        } else if (pendingCmd.type === "missed") {
+          st.lastStatus = "Canceled";
+          logPrivateEvent(st, "Canceled", 0);
+        } else if (pendingCmd.type === "paid") {
+          const amt = st.unpaidSessions * st.rate;
+          if (!Array.isArray(st.payments)) st.payments = [];
+          st.payments.unshift({ date: todayISO(), amount: amt });
+          st.unpaidSessions = 0;
+          st.lastStatus = "Paid";
+          logPrivateEvent(st, "Paid", amt);
         } else if (pendingCmd.type === "absent") {
           getSchoolLog(state.schoolDate, st.id).attendance = "Absent";
         } else if (pendingCmd.type === "no_hw") {
@@ -820,6 +853,7 @@
         r.readAsText(file);
       });
       document.getElementById("resetDemoBtn").addEventListener("click", () => {
+        if (!confirm("Reset all data back to the demo students?")) return;
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         saveState(); render(); showToast("Demo data restored");
       });
@@ -897,7 +931,7 @@
               </div>
               <div>
                 <div class="qa-title">Reports</div>
-                <div class="qa-sub">WhatsApp templates</div>
+                <div class="qa-sub">School & Private</div>
               </div>
             </button>
 
@@ -945,7 +979,7 @@
               <button class="btn primary" id="addSchoolStudentBtn">+ Student</button>
             </div>
             <div class="stack">
-              ${filtered.map((s) => {
+              ${filtered.length ? filtered.map((s) => {
                 const log = getSchoolLog(state.schoolDate, s.id);
                 return `
                   <div class="student-card">
@@ -954,7 +988,7 @@
                         <div class="student-name">${s.name}</div>
                         <div class="meta">${s.className} • Saved for ${state.schoolDate}</div>
                       </div>
-                      <span class="tag">${log.attendance}</span>
+                      <button class="btn sm danger" data-del-sch="${s.id}">Delete</button>
                     </div>
                     <div class="grid-2">
                       <button class="btn ${log.attendance === "Present" ? "ok" : "danger"}" data-att="${s.id}">Att: ${log.attendance}</button>
@@ -964,7 +998,7 @@
                     </div>
                   </div>
                 `;
-              }).join("")}
+              }).join("") : `<div class="meta">No students in this class yet.</div>`}
             </div>
           </div>
         `;
@@ -991,6 +1025,12 @@
           state.schoolStudents.push({ id: "s_" + Date.now(), name: n.trim(), className: cls });
           saveState(); render();
         });
+        c.querySelectorAll("[data-del-sch]").forEach((b) => b.addEventListener("click", () => {
+          const st = state.schoolStudents.find((x) => x.id === b.dataset.delSch);
+          if (!st || !confirm(`Delete school student "${st.name}"?`)) return;
+          state.schoolStudents = state.schoolStudents.filter((x) => x.id !== st.id);
+          saveState(); showToast(`Deleted ${st.name}`); render();
+        }));
 
         c.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => {
           const l = getSchoolLog(state.schoolDate, b.dataset.att);
@@ -1029,6 +1069,7 @@
             <div class="stack">
               ${list.length ? list.map((s) => {
                 const due = s.unpaidSessions * s.rate;
+                const hist = Array.isArray(s.history) ? s.history.slice(0, 5) : [];
                 return `
                   <div class="student-card">
                     <div class="student-top">
@@ -1037,13 +1078,26 @@
                         <div class="meta">Days: ${(s.days || []).join(", ")} • Rate: <strong>${s.rate}/session</strong></div>
                         <div class="meta"><strong>${s.unpaidSessions} unpaid</strong> • <strong>${due} due</strong> • Last: ${s.lastStatus}</div>
                       </div>
-                      <button class="btn" data-edit-rate="${s.id}">Edit Rate</button>
+                      <div class="btn-row">
+                        <button class="btn sm" data-edit-rate="${s.id}">Rate</button>
+                        <button class="btn sm danger" data-del-priv="${s.id}">Delete</button>
+                      </div>
                     </div>
                     <div class="btn-row">
                       <button class="btn ok" data-phad="${s.id}">Had Session</button>
-                      <button class="btn warn" data-pmiss="${s.id}">Missed</button>
+                      <button class="btn warn" data-pmiss="${s.id}">Missed / Canceled</button>
                       <button class="btn primary" data-ppaid="${s.id}">Mark Paid</button>
                     </div>
+                    ${hist.length ? `
+                      <div class="history-list">
+                        ${hist.map((h) => `
+                          <div class="history-item">
+                            <span>${h.type}${h.amount ? ` (${h.amount})` : ""}</span>
+                            <span>${h.date}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : `<div class="meta">No dated session history yet.</div>`}
                   </div>
                 `;
               }).join("") : `<div class="meta">No private students scheduled here.</div>`}
@@ -1060,7 +1114,7 @@
           const days = (prompt("Days (e.g. Sun, Tue):", todayDay) || todayDay).split(",").map((x) => x.trim()).filter(Boolean);
           const time = prompt("Time (e.g. 5:00 PM):", "5:00 PM") || "5:00 PM";
           const rate = Number(prompt("Price per session:", "150") || "150");
-          state.privateStudents.push({ id: "p_" + Date.now(), name: name.trim(), days, time, rate: Number.isFinite(rate) ? rate : 150, unpaidSessions: 0, lastStatus: "None", payments: [] });
+          state.privateStudents.push({ id: "p_" + Date.now(), name: name.trim(), days, time, rate: Number.isFinite(rate) ? rate : 150, unpaidSessions: 0, lastStatus: "None", payments: [], history: [] });
           saveState(); render();
         });
         c.querySelectorAll("[data-edit-rate]").forEach((b) => b.addEventListener("click", () => {
@@ -1073,31 +1127,48 @@
             st.rate = num; saveState(); showToast(`${st.name} rate updated to ${num}`); render();
           }
         }));
+        c.querySelectorAll("[data-del-priv]").forEach((b) => b.addEventListener("click", () => {
+          const st = state.privateStudents.find((x) => x.id === b.dataset.delPriv);
+          if (!st || !confirm(`Delete private student "${st.name}"?`)) return;
+          state.privateStudents = state.privateStudents.filter((x) => x.id !== st.id);
+          saveState(); showToast(`Deleted ${st.name}`); render();
+        }));
         c.querySelectorAll("[data-phad]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.phad);
           if (!st) return;
-          st.unpaidSessions++; st.lastStatus = "Had"; saveState(); showToast(`${st.name}: +1 unpaid`); render();
+          st.unpaidSessions++;
+          st.lastStatus = "Had";
+          logPrivateEvent(st, "Had Session", 0);
+          saveState(); showToast(`${st.name}: +1 unpaid (${todayISO()})`); render();
         }));
         c.querySelectorAll("[data-pmiss]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.pmiss);
           if (!st) return;
-          st.lastStatus = "Missed"; saveState(); showToast(`${st.name}: missed`); render();
+          st.lastStatus = "Canceled";
+          logPrivateEvent(st, "Canceled", 0);
+          saveState(); showToast(`${st.name}: canceled (${todayISO()})`); render();
         }));
         c.querySelectorAll("[data-ppaid]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.ppaid);
           if (!st) return;
           const amt = st.unpaidSessions * st.rate;
+          if (!Array.isArray(st.payments)) st.payments = [];
           st.payments.unshift({ date: todayISO(), amount: amt });
-          st.unpaidSessions = 0; st.lastStatus = "Paid";
+          st.unpaidSessions = 0;
+          st.lastStatus = "Paid";
+          logPrivateEvent(st, "Paid", amt);
           saveState(); showToast(`${st.name}: paid (${amt})`); render();
         }));
       }
 
       function renderReports(c) {
-        if (!state.selectedReportStudentId && state.privateStudents[0]) state.selectedReportStudentId = state.privateStudents[0].id;
-        const st = state.privateStudents.find((x) => x.id === state.selectedReportStudentId) || state.privateStudents[0];
+        const isSchool = state.reportSource === "school";
+        const pool = isSchool ? state.schoolStudents : state.privateStudents;
+        let st = pool.find((x) => x.id === state.selectedReportStudentId) || pool[0];
+        if (st) state.selectedReportStudentId = st.id;
+
         let msg = "";
-        if (st) {
+        if (st && !isSchool) {
           const due = st.unpaidSessions * st.rate;
           if (state.reportLang === "ar") {
             msg = state.reportType === "session"
@@ -1108,16 +1179,33 @@
               ? `Hi, quick note after ${st.name}'s private session today (${todayISO()}). Next session: ${st.time}.`
               : `Hi, gentle reminder regarding ${st.name}'s private sessions. There are currently ${st.unpaidSessions} unpaid sessions since the last payment (${due}).`;
           }
+        } else if (st && isSchool) {
+          const log = getSchoolLog(state.schoolDate, st.id);
+          if (state.reportLang === "ar") {
+            msg = `مرحباً، تقرير اليوم (${state.schoolDate}) للطالب/ة ${st.name} (${st.className}):\n- الحضور: ${log.attendance}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- السلوك: ${log.behavior}`;
+          } else {
+            msg = `Hi, here is ${st.name}'s school update (${st.className}) for ${state.schoolDate}:\n- Attendance: ${log.attendance}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Behavior: ${log.behavior}`;
+          }
         }
+
         c.innerHTML = `
           <div class="card">
             <strong>WhatsApp Report Generator</strong>
+            <div class="btn-row">
+              <button class="pill ${!isSchool ? "active" : ""}" data-src="private">Private Students</button>
+              <button class="pill ${isSchool ? "active" : ""}" data-src="school">School Students</button>
+            </div>
             <select id="repStudent">
-              ${state.privateStudents.map((s) => `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name} (${s.unpaidSessions} unpaid)</option>`).join("")}
+              ${pool.length ? pool.map((s) => isSchool
+                ? `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name} (${s.className})</option>`
+                : `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name} (${s.unpaidSessions} unpaid)</option>`
+              ).join("") : `<option value="">No students found</option>`}
             </select>
             <div class="btn-row">
-              <button class="pill ${state.reportType === "reminder" ? "active" : ""}" data-rt="reminder">Reminder</button>
-              <button class="pill ${state.reportType === "session" ? "active" : ""}" data-rt="session">Session Note</button>
+              ${!isSchool ? `
+                <button class="pill ${state.reportType === "reminder" ? "active" : ""}" data-rt="reminder">Reminder</button>
+                <button class="pill ${state.reportType === "session" ? "active" : ""}" data-rt="session">Session Note</button>
+              ` : `<span class="meta">School date: ${state.schoolDate}</span>`}
               <button class="pill ${state.reportLang === "en" ? "active" : ""}" data-rl="en">English</button>
               <button class="pill ${state.reportLang === "ar" ? "active" : ""}" data-rl="ar">العربية</button>
             </div>
@@ -1125,9 +1213,20 @@
             <button class="btn primary" id="copyRepBtn">Copy for WhatsApp</button>
           </div>
         `;
-        document.getElementById("repStudent").addEventListener("change", (e) => { state.selectedReportStudentId = e.target.value; saveState(); render(); });
-        c.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => { state.reportType = b.dataset.rt; saveState(); render(); }));
-        c.querySelectorAll("[data-rl]").forEach((b) => b.addEventListener("click", () => { state.reportLang = b.dataset.rl; saveState(); render(); }));
+        c.querySelectorAll("[data-src]").forEach((b) => b.addEventListener("click", () => {
+          state.reportSource = b.dataset.src;
+          state.selectedReportStudentId = "";
+          saveState(); render();
+        }));
+        document.getElementById("repStudent").addEventListener("change", (e) => {
+          state.selectedReportStudentId = e.target.value; saveState(); render();
+        });
+        c.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => {
+          state.reportType = b.dataset.rt; saveState(); render();
+        }));
+        c.querySelectorAll("[data-rl]").forEach((b) => b.addEventListener("click", () => {
+          state.reportLang = b.dataset.rl; saveState(); render();
+        }));
         document.getElementById("copyRepBtn").addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(document.getElementById("repText").value); showToast("Copied"); }
           catch (_) { showToast("Copy manually"); }
