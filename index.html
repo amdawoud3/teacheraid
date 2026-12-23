@@ -116,6 +116,14 @@
       display: grid;
       place-items: center;
       cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .icon-btn.listening {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
     main {
@@ -255,6 +263,7 @@
     .tag { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--teal-soft); color: var(--teal); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cmd-row { display: flex; align-items: center; gap: 8px; }
 
     .rep-table {
       width: 100%;
@@ -266,7 +275,7 @@
     }
     .rep-table th, .rep-table td {
       padding: 9px 10px;
-      text-align: left;
+      text-align: start;
       border-bottom: 1px solid var(--border);
     }
     .rep-table th {
@@ -320,6 +329,7 @@
     textarea { min-height: 120px; resize: vertical; }
 
     .fab-wrap { position: fixed; right: 16px; bottom: 78px; z-index: 25; display: flex; align-items: center; gap: 8px; }
+    body[dir="rtl"] .fab-wrap { right: auto; left: 16px; }
     .fab-main {
       display: inline-flex;
       align-items: center;
@@ -431,7 +441,7 @@
           <span id="modeLabel">School</span>
         </button>
         <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
-        <button class="icon-btn" id="quickCmdBtn" aria-label="Quick Log Command"></button>
+        <button class="icon-btn" id="langBtn" aria-label="Toggle language">AR</button>
       </div>
     </header>
 
@@ -440,15 +450,15 @@
     <div class="fab-wrap" id="fabWrap">
       <button class="fab-main" id="fabAddBtn">
         <span id="fabPlusIcon"></span>
-        <span>Quick Log</span>
+        <span id="fabLabel">Quick Log</span>
       </button>
     </div>
 
     <nav class="bottom-nav" aria-label="Primary Navigation">
-      <button class="nav-btn active" data-tab="home"><span id="icoHome"></span><span>Home</span></button>
-      <button class="nav-btn" data-tab="school"><span id="icoSchool"></span><span>School</span></button>
-      <button class="nav-btn" data-tab="private"><span id="icoPrivate"></span><span>Private</span></button>
-      <button class="nav-btn" data-tab="reports"><span id="icoReports"></span><span>Reports</span></button>
+      <button class="nav-btn active" data-tab="home"><span id="icoHome"></span><span id="navHome">Home</span></button>
+      <button class="nav-btn" data-tab="school"><span id="icoSchool"></span><span id="navSchool">School</span></button>
+      <button class="nav-btn" data-tab="private"><span id="icoPrivate"></span><span id="navPrivate">Private</span></button>
+      <button class="nav-btn" data-tab="reports"><span id="icoReports"></span><span id="navReports">Reports</span></button>
     </nav>
   </div>
 
@@ -458,15 +468,25 @@
     <pre id="printBody"></pre>
   </div>
 
-  <!-- Quick Log Modal -->
+  <!-- Quick Log Modal (with Speech Recognition) -->
   <div class="modal-backdrop" id="cmdModal">
     <div class="modal">
       <div class="card-head">
-        <strong>Quick Log Command</strong>
+        <strong id="cmdTitle">Quick Log</strong>
         <button class="btn" id="closeCmdModal">Close</button>
       </div>
-      <div class="meta">Type a quick update for today without switching tabs.</div>
-      <input id="cmdInput" type="text" placeholder='e.g. "Ali had session", "Sara absent"' />
+      <div class="meta" id="cmdHint">Speak or type a short update (name + action).</div>
+      <div class="cmd-row">
+        <input id="cmdInput" type="text" placeholder='e.g. "Ali had session", "Sara absent"' />
+        <button class="icon-btn" id="micBtn" aria-label="Voice input"></button>
+      </div>
+      <div class="btn-row">
+        <select id="voiceLangSelect" style="width:auto;padding:7px 10px;font-size:12px;">
+          <option value="ar-SA">العربية (ar-SA)</option>
+          <option value="en-US">English (en-US)</option>
+        </select>
+        <span class="meta" id="voiceStatus" style="align-self:center;">Mic ready</span>
+      </div>
       <div class="pills">
         <button class="pill" data-sample="Ali had session">Ali had session</button>
         <button class="pill" data-sample="Ali paid">Ali paid</button>
@@ -595,6 +615,7 @@
         backup: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
         sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
         moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+        mic: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>`,
         chat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
         plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
         calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
@@ -605,9 +626,34 @@
 
       const STORAGE_KEY = "teacheraid_state_v2";
       const THEME_KEY = "teacheraid_theme";
+      const LANG_KEY = "teacheraid_ui_lang";
       const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const WEEKEND_DAYS = new Set(["Fri", "Sat"]);
       const todayDay = DAYS[new Date().getDay()];
+
+      const UI = {
+        en: {
+          dir: "ltr", toggle: "AR", home: "Home", school: "School", priv: "Private", reports: "Reports",
+          quickLog: "Quick Log", greetMorning: "Good morning, Teacher", greetAfternoon: "Good afternoon, Teacher", greetEvening: "Good evening, Teacher",
+          students: "Students", presentToday: "Present Today", privateToday: "Private Today",
+          attendance: "Attendance", attSub: "1st & 2nd, HW & late", privSub: "Sessions & schedules",
+          repSub: "Daily, weekly & record", backup: "Backup", backupSub: "Save & restore data",
+          micReady: "Mic ready", listening: "Listening...", noSpeech: "Speech API unavailable — type above"
+        },
+        ar: {
+          dir: "rtl", toggle: "EN", home: "الرئيسية", school: "المدرسة", priv: "الخصوصي", reports: "التقارير",
+          quickLog: "تسجيل سريع", greetMorning: "صباح الخير، أستاذ", greetAfternoon: "مساء الخير، أستاذ", greetEvening: "مساء الخير، أستاذ",
+          students: "الطلاب", presentToday: "حضور اليوم", privateToday: "خصوصي اليوم",
+          attendance: "الحضور", attSub: "حصة 1 و2 والواجبات", privSub: "الحصص والمواعيد",
+          repSub: "يومي وأسبوعي والسجل", backup: "النسخ الاحتياطي", backupSub: "حفظ واستعادة البيانات",
+          micReady: "الميكروفون جاهز", listening: "جاري الاستماع...", noSpeech: "الصوت غير مدعوم — اكتب هنا"
+        }
+      };
+
+      let uiLang = "en";
+      try { uiLang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en"; } catch (_) {}
+
+      function t(key) { return (UI[uiLang] && UI[uiLang][key]) || UI.en[key] || key; }
 
       function todayISO() {
         const d = new Date();
@@ -629,7 +675,7 @@
 
       function formatNiceDate(iso) {
         const d = new Date(iso + "T12:00:00");
-        return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        return d.toLocaleDateString(uiLang === "ar" ? "ar-SA" : undefined, { weekday: "short", month: "short", day: "numeric" });
       }
 
       function lastNDates(n) {
@@ -678,7 +724,6 @@
       if (!state.reportPeriod) state.reportPeriod = "daily";
       if (!state.reportSubTab) state.reportSubTab = "report";
 
-      // Always launch on Home with today's date & day selected
       state.activeTab = "home";
       state.schoolDate = todayISO();
       state.privateView = todayDay;
@@ -689,6 +734,8 @@
         if (!state.schoolHistory[dateIso]) state.schoolHistory[dateIso] = {};
         if (!state.schoolHistory[dateIso][studentId]) {
           state.schoolHistory[dateIso][studentId] = {
+            session1: "Present",
+            session2: "Present",
             attendance: "Present",
             homework: "Done",
             tools: "Ready",
@@ -698,19 +745,22 @@
           };
         }
         const l = state.schoolHistory[dateIso][studentId];
+        if (!l.session1) l.session1 = l.attendance || "Present";
+        if (!l.session2) l.session2 = l.attendance || "Present";
         if (typeof l.participating !== "boolean") l.participating = true;
         if (typeof l.late !== "boolean") l.late = false;
         return l;
       }
 
+      function syncAttendanceSummary(log) {
+        const s1 = log.session1 === "Present";
+        const s2 = log.session2 === "Present";
+        log.attendance = (s1 || s2) ? "Present" : "Absent";
+      }
+
       function logPrivateEvent(st, type, amount, paidFlag) {
         if (!Array.isArray(st.history)) st.history = [];
-        st.history.unshift({
-          date: todayISO(),
-          type,
-          amount: amount || 0,
-          paid: Boolean(paidFlag)
-        });
+        st.history.unshift({ date: todayISO(), type, amount: amount || 0, paid: Boolean(paidFlag) });
         if (st.history.length > 100) st.history = st.history.slice(0, 100);
       }
 
@@ -730,7 +780,7 @@
       document.getElementById("icoSchool").innerHTML = ICONS.checkList;
       document.getElementById("icoPrivate").innerHTML = ICONS.users;
       document.getElementById("icoReports").innerHTML = ICONS.chart;
-      document.getElementById("quickCmdBtn").innerHTML = ICONS.chat;
+      document.getElementById("micBtn").innerHTML = ICONS.mic;
       document.getElementById("fabPlusIcon").innerHTML = ICONS.plus;
       document.getElementById("modeIcon").innerHTML = ICONS.school;
 
@@ -741,6 +791,26 @@
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
       }
+
+      function applyLanguage() {
+        document.body.setAttribute("dir", t("dir"));
+        document.getElementById("langBtn").textContent = t("toggle");
+        document.getElementById("navHome").textContent = t("home");
+        document.getElementById("navSchool").textContent = t("school");
+        document.getElementById("navPrivate").textContent = t("priv");
+        document.getElementById("navReports").textContent = t("reports");
+        document.getElementById("fabLabel").textContent = t("quickLog");
+        document.getElementById("modeLabel").textContent = state.activeTab === "private" ? t("priv") : t("school");
+        const vs = document.getElementById("voiceLangSelect");
+        if (vs && !vs.dataset.touched) vs.value = uiLang === "ar" ? "ar-SA" : "en-US";
+      }
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        uiLang = uiLang === "en" ? "ar" : "en";
+        try { localStorage.setItem(LANG_KEY, uiLang); } catch (_) {}
+        applyLanguage();
+        render();
+      });
 
       function applyTheme(mode) {
         const isDark = mode === "dark";
@@ -765,16 +835,16 @@
 
       function greetingText() {
         const h = new Date().getHours();
-        if (h < 12) return "Good morning, Teacher";
-        if (h < 17) return "Good afternoon, Teacher";
-        return "Good evening, Teacher";
+        if (h < 12) return t("greetMorning");
+        if (h < 17) return t("greetAfternoon");
+        return t("greetEvening");
       }
 
       function setTab(tab) {
         state.activeTab = tab;
         saveState();
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-        document.getElementById("modeLabel").textContent = tab === "private" ? "Private" : "School";
+        applyLanguage();
         render();
       }
 
@@ -869,24 +939,14 @@
         const time = document.getElementById("addPrivTime").value.trim() || "5:00 PM";
         const oneTime = document.getElementById("addPrivSchedule").value === "once";
         state.privateStudents.push({
-          id: "p_" + Date.now(),
-          name,
-          days: days.length ? days : [todayDay],
-          time,
-          rate: Number.isFinite(rate) && rate >= 0 ? rate : 150,
-          oneTime,
-          unpaidSessions: 0,
-          lastStatus: "None",
-          payments: [],
-          history: []
+          id: "p_" + Date.now(), name, days: days.length ? days : [todayDay], time,
+          rate: Number.isFinite(rate) && rate >= 0 ? rate : 150, oneTime,
+          unpaidSessions: 0, lastStatus: "None", payments: [], history: []
         });
-        saveState();
-        addPrivModal.classList.remove("open");
-        showToast(`Added ${name} (${oneTime ? "One-time" : "Weekly"})`);
-        render();
+        saveState(); addPrivModal.classList.remove("open"); showToast(`Added ${name}`); render();
       });
 
-      // Private Three-Dots Menu + Edit Modal
+      // Private Menu & Edit
       const privMenuModal = document.getElementById("privMenuModal");
       const editPrivModal = document.getElementById("editPrivModal");
       let activePrivId = null;
@@ -921,15 +981,10 @@
         const days = document.getElementById("editPrivDays").value.split(",").map((x) => x.trim()).filter(Boolean);
         const time = document.getElementById("editPrivTime").value.trim() || "5:00 PM";
         if (!name) return showToast("Enter a name");
-        st.name = name;
-        st.rate = Number.isFinite(rate) && rate >= 0 ? rate : st.rate;
-        st.days = days.length ? days : [todayDay];
-        st.time = time;
+        st.name = name; st.rate = Number.isFinite(rate) && rate >= 0 ? rate : st.rate;
+        st.days = days.length ? days : [todayDay]; st.time = time;
         st.oneTime = document.getElementById("editPrivSchedule").value === "once";
-        saveState();
-        editPrivModal.classList.remove("open");
-        showToast(`Updated ${st.name}`);
-        render();
+        saveState(); editPrivModal.classList.remove("open"); showToast(`Updated ${st.name}`); render();
       });
 
       document.getElementById("deletePrivFromMenuBtn").addEventListener("click", () => {
@@ -940,37 +995,70 @@
         saveState(); showToast(`Deleted ${st.name}`); render();
       });
 
-      // Quick Log Modal
+      // Quick Log + Improved Speech Recognition
       const cmdModal = document.getElementById("cmdModal");
       const cmdInput = document.getElementById("cmdInput");
       const cmdPreview = document.getElementById("cmdPreview");
+      const micBtn = document.getElementById("micBtn");
+      const voiceStatus = document.getElementById("voiceStatus");
+      const voiceLangSelect = document.getElementById("voiceLangSelect");
       let pendingCmd = null;
+      let recognition = null;
+      let isListening = false;
+
+      voiceLangSelect.addEventListener("change", () => { voiceLangSelect.dataset.touched = "1"; });
+
+      function stopRecognition() {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        voiceStatus.textContent = t("micReady");
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+        }
+      }
 
       function openCmd() {
         cmdModal.classList.add("open");
         cmdInput.value = "";
+        voiceStatus.textContent = t("micReady");
         updateCmdPreview();
         setTimeout(() => cmdInput.focus(), 50);
       }
-      document.getElementById("quickCmdBtn").addEventListener("click", openCmd);
       document.getElementById("fabAddBtn").addEventListener("click", openCmd);
-      document.getElementById("closeCmdModal").addEventListener("click", () => cmdModal.classList.remove("open"));
+      document.getElementById("closeCmdModal").addEventListener("click", () => {
+        stopRecognition();
+        cmdModal.classList.remove("open");
+      });
+
+      function normalizeSpeech(text) {
+        return (text || "")
+          .toLowerCase()
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/[.,،!?؟]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
 
       function parseCommand(text) {
-        const lower = (text || "").trim().toLowerCase();
-        if (!lower) return null;
-        const priv = state.privateStudents.find((s) => lower.includes(s.name.toLowerCase()));
+        const norm = normalizeSpeech(text);
+        if (!norm) return null;
+
+        const priv = state.privateStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
         if (priv) {
-          if (lower.includes("paid") || lower.includes("pay")) return { type: "paid", st: priv, label: `${priv.name} → Mark Paid` };
-          if (lower.includes("miss") || lower.includes("cancel")) return { type: "missed", st: priv, label: `${priv.name} → Canceled/Missed` };
-          if (lower.includes("had") || lower.includes("session") || lower.includes("done")) return { type: "had", st: priv, label: `${priv.name} → Had Session (+1)` };
+          if (/(paid|pay|دفع|خالص|مدفوع)/.test(norm)) return { type: "paid", st: priv, label: `${priv.name} → Mark Paid` };
+          if (/(miss|cancel|الغاء|ملغاه|غاب)/.test(norm)) return { type: "missed", st: priv, label: `${priv.name} → Canceled` };
+          if (/(had|session|done|حصه|اخذ)/.test(norm)) return { type: "had", st: priv, label: `${priv.name} → Had Session (+1)` };
         }
-        const sch = state.schoolStudents.find((s) => lower.includes(s.name.toLowerCase()));
+
+        const sch = state.schoolStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
         if (sch) {
-          if (lower.includes("absent") || lower.includes("miss")) return { type: "absent", st: sch, label: `${sch.name} → Absent (${state.schoolDate})` };
-          if (lower.includes("homework") || lower.includes("hw")) return { type: "no_hw", st: sch, label: `${sch.name} → HW Missing (${state.schoolDate})` };
+          if (/(absent|miss|غائب|غايب|غياب)/.test(norm)) return { type: "absent", st: sch, label: `${sch.name} → Absent (${state.schoolDate})` };
+          if (/(homework|hw|واجب)/.test(norm)) return { type: "no_hw", st: sch, label: `${sch.name} → HW Missing (${state.schoolDate})` };
+          if (/(late|متاخر)/.test(norm)) return { type: "late", st: sch, label: `${sch.name} → Late (${state.schoolDate})` };
         }
-        return { type: "unknown", label: "Try: 'Ali had session' or 'Sara absent'" };
+        return { type: "unknown", label: "Try: 'Ali had session' or 'سارة غائب'" };
       }
 
       function updateCmdPreview() {
@@ -982,14 +1070,66 @@
         p.addEventListener("click", () => { cmdInput.value = p.dataset.sample; updateCmdPreview(); });
       });
 
+      micBtn.addEventListener("click", () => {
+        if (isListening) return stopRecognition();
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          voiceStatus.textContent = t("noSpeech");
+          return showToast(t("noSpeech"));
+        }
+        recognition = new SR();
+        recognition.lang = voiceLangSelect.value || (uiLang === "ar" ? "ar-SA" : "en-US");
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 3;
+
+        isListening = true;
+        micBtn.classList.add("listening");
+        voiceStatus.textContent = t("listening");
+
+        recognition.onresult = (event) => {
+          let finalText = "";
+          let interimText = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            const transcript = res[0] ? res[0].transcript : "";
+            if (res.isFinal) finalText += transcript;
+            else interimText += transcript;
+          }
+          const combined = (finalText || interimText).trim();
+          if (combined) {
+            cmdInput.value = combined;
+            updateCmdPreview();
+          }
+        };
+
+        recognition.onerror = (e) => {
+          voiceStatus.textContent = `Mic error: ${e.error || "retry"}`;
+          isListening = false;
+          micBtn.classList.remove("listening");
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          micBtn.classList.remove("listening");
+          if (voiceStatus.textContent === t("listening")) voiceStatus.textContent = t("micReady");
+        };
+
+        try { recognition.start(); } catch (_) { stopRecognition(); }
+      });
+
       document.getElementById("applyCmdBtn").addEventListener("click", () => {
-        if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Enter a valid command");
+        stopRecognition();
+        if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Enter or speak a valid command");
         const st = pendingCmd.st;
         if (pendingCmd.type === "had") { st.unpaidSessions++; st.lastStatus = "Had"; logPrivateEvent(st, "Had Session", st.rate, false); }
         else if (pendingCmd.type === "missed") { st.lastStatus = "Canceled"; logPrivateEvent(st, "Canceled", 0, false); }
         else if (pendingCmd.type === "paid") { markPrivatePaid(st); }
-        else if (pendingCmd.type === "absent") { getSchoolLog(state.schoolDate, st.id).attendance = "Absent"; }
+        else if (pendingCmd.type === "absent") {
+          const log = getSchoolLog(state.schoolDate, st.id);
+          log.session1 = "Absent"; log.session2 = "Absent"; log.attendance = "Absent";
+        }
         else if (pendingCmd.type === "no_hw") { getSchoolLog(state.schoolDate, st.id).homework = "Missing"; }
+        else if (pendingCmd.type === "late") { getSchoolLog(state.schoolDate, st.id).late = true; }
         saveState(); cmdModal.classList.remove("open"); showToast("Saved: " + pendingCmd.label); render();
       });
 
@@ -1026,6 +1166,7 @@
       });
 
       function render() {
+        applyLanguage();
         const c = document.getElementById("viewContainer");
         if (state.activeTab === "home") return renderHome(c);
         if (state.activeTab === "school") return renderSchool(c);
@@ -1038,7 +1179,7 @@
         const isOffToday = Boolean(state.schoolDaysOff[tIso]) || WEEKEND_DAYS.has(todayDay);
         const presentToday = isOffToday ? 0 : state.schoolStudents.filter((s) => {
           const log = state.schoolHistory[tIso]?.[s.id];
-          return log && log.attendance === "Present";
+          return log && (log.session1 === "Present" || log.session2 === "Present" || log.attendance === "Present");
         }).length;
         const todayPriv = studentsForDay(todayDay).length;
 
@@ -1049,32 +1190,32 @@
                 <div class="hero-date">${ICONS.calendar}<span>${formatNiceDate(tIso)}</span></div>
                 <h1 class="hero-greeting">${greetingText()}</h1>
               </div>
-              <button class="hero-cmd-btn" id="heroCmdBtn">${ICONS.chat}<span>Quick Log</span></button>
+              <button class="hero-cmd-btn" id="heroCmdBtn">${ICONS.mic}<span>${t("quickLog")}</span></button>
             </div>
             <div class="hero-stats">
-              <div class="hero-stat"><div class="hero-stat-num">${state.schoolStudents.length}</div><div class="hero-stat-label">Students</div></div>
-              <div class="hero-stat"><div class="hero-stat-num">${isOffToday ? "Off" : presentToday}</div><div class="hero-stat-label">Present Today</div></div>
-              <div class="hero-stat"><div class="hero-stat-num">${todayPriv}</div><div class="hero-stat-label">Private Today</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">${state.schoolStudents.length}</div><div class="hero-stat-label">${t("students")}</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">${isOffToday ? "Off" : presentToday}</div><div class="hero-stat-label">${t("presentToday")}</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">${todayPriv}</div><div class="hero-stat-label">${t("privateToday")}</div></div>
             </div>
           </div>
 
-          <h2 class="section-title">Quick Access</h2>
+          <h2 class="section-title">${t("quickLog")}</h2>
           <div class="qa-grid">
             <button class="qa-card" data-go="school">
               <div class="qa-top"><div class="qa-icon-box">${ICONS.checkList}</div><span class="qa-badge">${isOffToday ? "Off" : `${presentToday}/${state.schoolStudents.length}`}</span></div>
-              <div><div class="qa-title">Attendance</div><div class="qa-sub">Roll call, HW & late</div></div>
+              <div><div class="qa-title">${t("attendance")}</div><div class="qa-sub">${t("attSub")}</div></div>
             </button>
             <button class="qa-card" data-go="private">
-              <div class="qa-top"><div class="qa-icon-box">${ICONS.users}</div><span class="qa-badge">${todayPriv} today</span></div>
-              <div><div class="qa-title">Private</div><div class="qa-sub">Sessions & schedules</div></div>
+              <div class="qa-top"><div class="qa-icon-box">${ICONS.users}</div><span class="qa-badge">${todayPriv}</span></div>
+              <div><div class="qa-title">${t("priv")}</div><div class="qa-sub">${t("privSub")}</div></div>
             </button>
             <button class="qa-card" data-go="reports">
-              <div class="qa-top"><div class="qa-icon-box">${ICONS.chart}</div><span class="qa-badge">Table / PDF</span></div>
-              <div><div class="qa-title">Reports</div><div class="qa-sub">Daily, weekly & record</div></div>
+              <div class="qa-top"><div class="qa-icon-box">${ICONS.chart}</div><span class="qa-badge">PDF</span></div>
+              <div><div class="qa-title">${t("reports")}</div><div class="qa-sub">${t("repSub")}</div></div>
             </button>
             <button class="qa-card" id="qaBackupBtn">
               <div class="qa-top"><div class="qa-icon-box">${ICONS.backup}</div><span class="qa-badge">JSON</span></div>
-              <div><div class="qa-title">Backup</div><div class="qa-sub">Save & restore data</div></div>
+              <div><div class="qa-title">${t("backup")}</div><div class="qa-sub">${t("backupSub")}</div></div>
             </button>
           </div>
         `;
@@ -1109,12 +1250,11 @@
               ${filters.map((cl) => `<button class="pill ${state.selectedClass === cl ? "active" : ""}" data-class="${cl}">${cl}</button>`).join("")}
               <button class="pill" id="addClassBtn">+ Class</button>
             </div>
-            <div class="meta">Tip: Long-press any class name to rename or delete it.</div>
           </div>
 
           <div class="card">
             <div class="card-head">
-              <strong>Students (${filtered.length})</strong>
+              <strong>${t("students")} (${filtered.length})</strong>
               <button class="btn primary" id="addSchoolStudentBtn">+ Student</button>
             </div>
             <div class="stack">
@@ -1123,19 +1263,17 @@
                 return `
                   <div class="student-card">
                     <div class="student-top">
-                      <div>
-                        <div class="student-name">${s.name}</div>
-                        <div class="meta">${s.className} • Saved for ${state.schoolDate}</div>
-                      </div>
+                      <div class="student-name">${s.name}</div>
                       <button class="btn sm danger" data-del-sch="${s.id}">Delete</button>
                     </div>
                     <div class="grid-2">
-                      <button class="btn ${log.attendance === "Present" ? "ok" : "danger"}" data-att="${s.id}">Att: ${log.attendance}</button>
+                      <button class="btn ${log.session1 === "Present" ? "ok" : "danger"}" data-s1="${s.id}">1st: ${log.session1}</button>
+                      <button class="btn ${log.session2 === "Present" ? "ok" : "danger"}" data-s2="${s.id}">2nd: ${log.session2}</button>
                       <button class="btn ${log.homework === "Done" ? "ok" : "warn"}" data-hw="${s.id}">HW: ${log.homework}</button>
                       <button class="btn ${log.tools === "Ready" ? "ok" : "warn"}" data-tools="${s.id}">Tools: ${log.tools}</button>
                       <button class="btn" data-beh="${s.id}">Behavior: ${log.behavior}</button>
                       <button class="btn ${log.participating ? "ok" : "warn"}" data-part="${s.id}">${log.participating ? "Participating: Yes" : "Participating: No"}</button>
-                      <button class="btn ${log.late ? "danger" : "ok"}" data-late="${s.id}">${log.late ? "Late: Yes" : "On Time"}</button>
+                      <button class="btn ${log.late ? "danger" : "ok"}" data-late="${s.id}" style="grid-column:1 / -1;">${log.late ? "Late: Yes" : "On Time"}</button>
                     </div>
                   </div>
                 `;
@@ -1186,7 +1324,16 @@
           state.schoolStudents = state.schoolStudents.filter((x) => x.id !== st.id);
           saveState(); showToast(`Deleted ${st.name}`); render();
         }));
-        c.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.att); l.attendance = l.attendance === "Present" ? "Absent" : "Present"; saveState(); render(); }));
+        c.querySelectorAll("[data-s1]").forEach((b) => b.addEventListener("click", () => {
+          const l = getSchoolLog(state.schoolDate, b.dataset.s1);
+          l.session1 = l.session1 === "Present" ? "Absent" : "Present";
+          syncAttendanceSummary(l); saveState(); render();
+        }));
+        c.querySelectorAll("[data-s2]").forEach((b) => b.addEventListener("click", () => {
+          const l = getSchoolLog(state.schoolDate, b.dataset.s2);
+          l.session2 = l.session2 === "Present" ? "Absent" : "Present";
+          syncAttendanceSummary(l); saveState(); render();
+        }));
         c.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.hw); l.homework = l.homework === "Done" ? "Missing" : "Done"; saveState(); render(); }));
         c.querySelectorAll("[data-tools]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.tools); l.tools = l.tools === "Ready" ? "Needs Book" : "Ready"; saveState(); render(); }));
         c.querySelectorAll("[data-beh]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.beh); const seq = ["Good", "Fair", "Needs Focus"]; l.behavior = seq[(seq.indexOf(l.behavior) + 1) % seq.length]; saveState(); render(); }));
@@ -1202,7 +1349,7 @@
         c.innerHTML = `
           <div class="card">
             <div class="card-head">
-              <strong>${state.privateView === "All" ? "All Private Students" : `${state.privateView}${state.privateView === todayDay ? " (Today)" : ""}`}</strong>
+              <strong>${state.privateView === "All" ? t("priv") : `${state.privateView}${state.privateView === todayDay ? " •" : ""}`}</strong>
               <button class="btn primary" id="addPrivBtn">+ Student</button>
             </div>
             <div class="day-nav">
@@ -1216,10 +1363,7 @@
               ${list.length ? list.map((s) => `
                 <div class="student-card">
                   <div class="student-top">
-                    <div>
-                      <div class="student-name">${s.name} <span class="tag">${s.time}</span> ${s.oneTime ? `<span class="tag">One-time</span>` : ""}</div>
-                      <div class="meta">Days: ${(s.days || []).join(", ")} • Rate: <strong>${s.rate}/session</strong></div>
-                    </div>
+                    <div class="student-name">${s.name} <span class="tag">${s.time}</span> ${s.oneTime ? `<span class="tag">One-time</span>` : ""}</div>
                     <button class="icon-btn" data-pmenu="${s.id}" aria-label="Options">${ICONS.dots}</button>
                   </div>
                   <div class="btn-row">
@@ -1279,42 +1423,39 @@
         }
 
         if (isWeekly) {
-          let present = 0, absent = 0, hwDone = 0, partYes = 0, lateCount = 0, loggedDays = 0;
+          let s1Present = 0, s2Present = 0, absent = 0, hwDone = 0, partYes = 0, lateCount = 0, loggedDays = 0;
           days7.forEach((d) => {
-            const dName = dayNameFromISO(d);
-            if (WEEKEND_DAYS.has(dName)) return; // Exclude Fri/Sat weekends
-            if (state.schoolDaysOff[d]) return; // Exclude marked holidays
+            if (WEEKEND_DAYS.has(dayNameFromISO(d)) || state.schoolDaysOff[d]) return;
             const log = state.schoolHistory[d]?.[st.id];
-            if (!log) return; // Exclude unlogged days
+            if (!log) return;
             loggedDays++;
-            if (log.attendance === "Present") present++; else absent++;
+            const p1 = (log.session1 || log.attendance) === "Present";
+            const p2 = (log.session2 || log.attendance) === "Present";
+            if (p1) s1Present++;
+            if (p2) s2Present++;
+            if (!p1 && !p2) absent++;
             if (log.homework === "Done") hwDone++;
             if (log.participating) partYes++;
             if (log.late) lateCount++;
           });
           return isAr
-            ? `تقرير أيام الدوام الأخيرة (${start7} إلى ${end7}، بدون عطلة نهاية الأسبوع) للطالب/ة ${st.name} (${st.className}):\n- أيام مسجلة: ${loggedDays}\n- حضور: ${present} | غياب: ${absent}\n- واجبات مكتملة: ${hwDone}\n- مشاركة فعالة: ${partYes} يوم\n- تأخير: ${lateCount} يوم`
-            : `School Days Summary (${start7} to ${end7}, weekends excluded) for ${st.name} (${st.className}):\n- Days logged: ${loggedDays}\n- Present: ${present} | Absent: ${absent}\n- Homework done: ${hwDone}\n- Participating: ${partYes} day(s)\n- Late: ${lateCount} day(s)`;
+            ? `تقرير أيام الدوام (${start7} إلى ${end7}) للطالب/ة ${st.name}:\n- أيام مسجلة: ${loggedDays}\n- حضور الحصة 1: ${s1Present} | حضور الحصة 2: ${s2Present} | غياب كامل: ${absent}\n- واجبات مكتملة: ${hwDone}\n- مشاركة: ${partYes} | تأخير: ${lateCount}`
+            : `School Days Summary (${start7} to ${end7}) for ${st.name}:\n- Days logged: ${loggedDays}\n- 1st session present: ${s1Present} | 2nd session present: ${s2Present} | Absent: ${absent}\n- Homework done: ${hwDone}\n- Participating: ${partYes} | Late: ${lateCount}`;
         }
 
-        const dName = dayNameFromISO(state.schoolDate);
-        if (WEEKEND_DAYS.has(dName)) {
-          return isAr ? `عطلة نهاية الأسبوع (${state.schoolDate}).` : `Weekend (${state.schoolDate}) — no school attendance.`;
+        if (WEEKEND_DAYS.has(dayNameFromISO(state.schoolDate))) {
+          return isAr ? `عطلة نهاية الأسبوع (${state.schoolDate}).` : `Weekend (${state.schoolDate}).`;
         }
         if (state.schoolDaysOff[state.schoolDate]) {
-          return isAr
-            ? `يوم إجازة (${state.schoolDate}): ${state.schoolDaysOff[state.schoolDate]}`
-            : `Day Off (${state.schoolDate}): ${state.schoolDaysOff[state.schoolDate]}`;
+          return isAr ? `يوم إجازة (${state.schoolDate}): ${state.schoolDaysOff[state.schoolDate]}` : `Day Off (${state.schoolDate}): ${state.schoolDaysOff[state.schoolDate]}`;
         }
         const log = state.schoolHistory[state.schoolDate]?.[st.id];
-        if (!log) {
-          return isAr
-            ? `لا توجد بيانات مسجلة للطالب/ة ${st.name} في يوم ${state.schoolDate}.`
-            : `No school data logged for ${st.name} on ${state.schoolDate}.`;
-        }
+        if (!log) return isAr ? `لا توجد بيانات مسجلة لـ ${st.name} في ${state.schoolDate}.` : `No data logged for ${st.name} on ${state.schoolDate}.`;
+        const s1 = log.session1 || log.attendance;
+        const s2 = log.session2 || log.attendance;
         return isAr
-          ? `تقرير اليوم (${state.schoolDate}) للطالب/ة ${st.name} (${st.className}):\n- الحضور: ${log.attendance}\n- التأخير: ${log.late ? "متأخر" : "في الموعد"}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- المشاركة: ${log.participating ? "نعم" : "لا"}\n- السلوك: ${log.behavior}`
-          : `School Update for ${st.name} (${st.className}) on ${state.schoolDate}:\n- Attendance: ${log.attendance}\n- Punctuality: ${log.late ? "Late" : "On Time"}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Participating: ${log.participating ? "Yes" : "No"}\n- Behavior: ${log.behavior}`;
+          ? `تقرير اليوم (${state.schoolDate}) لـ ${st.name}:\n- الحصة 1: ${s1} | الحصة 2: ${s2}\n- التأخير: ${log.late ? "متأخر" : "في الموعد"}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- المشاركة: ${log.participating ? "نعم" : "لا"}\n- السلوك: ${log.behavior}`
+          : `School Update (${state.schoolDate}) for ${st.name}:\n- 1st session: ${s1} | 2nd session: ${s2}\n- Late: ${log.late ? "Yes" : "No"}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Participating: ${log.participating ? "Yes" : "No"}\n- Behavior: ${log.behavior}`;
       }
 
       function renderReports(c) {
@@ -1328,15 +1469,13 @@
         const unpaidRows = (!isSchool && st)
           ? (st.history || []).filter((h) => !h.paid && (h.type === "Had Session" || h.type === "Canceled")).slice().reverse()
           : [];
-        const paidRows = (!isSchool && st)
-          ? (st.history || []).filter((h) => h.paid)
-          : [];
+        const paidRows = (!isSchool && st) ? (st.history || []).filter((h) => h.paid) : [];
         const totalDue = (!isSchool && st) ? st.unpaidSessions * st.rate : 0;
 
         c.innerHTML = `
           <div class="card">
             <div class="card-head">
-              <strong>${isRecordTab ? "Paid Record" : "Reports"}</strong>
+              <strong>${isRecordTab ? "Paid Record" : t("reports")}</strong>
               <div class="btn-row">
                 <button class="pill ${!isRecordTab ? "active" : ""}" data-rst="report">Report</button>
                 <button class="pill ${isRecordTab ? "active" : ""}" data-rst="record">Record</button>
@@ -1344,15 +1483,12 @@
             </div>
 
             <div class="btn-row">
-              <button class="pill ${!isSchool ? "active" : ""}" data-src="private">Private Students</button>
-              <button class="pill ${isSchool ? "active" : ""}" data-src="school">School Students</button>
+              <button class="pill ${!isSchool ? "active" : ""}" data-src="private">${t("priv")}</button>
+              <button class="pill ${isSchool ? "active" : ""}" data-src="school">${t("school")}</button>
             </div>
 
             <select id="repStudent">
-              ${pool.length ? pool.map((s) => isSchool
-                ? `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name} (${s.className})</option>`
-                : `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name}</option>`
-              ).join("") : `<option value="">No students found</option>`}
+              ${pool.length ? pool.map((s) => `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name}</option>`).join("") : `<option value="">No students found</option>`}
             </select>
 
             ${isRecordTab ? `
@@ -1363,7 +1499,7 @@
                     ${paidRows.length ? paidRows.map((h) => `<tr><td>${h.date}</td><td>${h.type}</td><td>${h.amount || "-"}</td></tr>`).join("") : `<tr><td colspan="3" class="meta">No paid records archived yet.</td></tr>`}
                   </tbody>
                 </table>
-              ` : `<div class="meta">Switch to Private Students to view paid session records.</div>`}
+              ` : `<div class="meta">Switch to Private to view paid session records.</div>`}
             ` : `
               ${!isSchool && st ? `
                 <table class="rep-table">
@@ -1377,7 +1513,7 @@
               ` : `
                 <div class="btn-row">
                   <button class="pill ${state.reportPeriod === "daily" ? "active" : ""}" data-rp="daily">Daily</button>
-                  <button class="pill ${state.reportPeriod === "weekly" ? "active" : ""}" data-rp="weekly">School Days (no weekends)</button>
+                  <button class="pill ${state.reportPeriod === "weekly" ? "active" : ""}" data-rp="weekly">School Days</button>
                 </div>
               `}
 
