@@ -263,7 +263,35 @@
     .tag { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--teal-soft); color: var(--teal); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .cmd-row { display: flex; align-items: center; gap: 8px; }
+
+    /* Split Attendance Button (same size as a normal cell, split in half) */
+    .split-att {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      min-height: 36px;
+    }
+    .split-att button {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .split-att button:first-child { border-inline-end: 1px solid var(--border); }
+    .split-att button.is-present { background: var(--ok-soft); color: var(--ok); }
+    .split-att button.is-absent { background: var(--danger-soft); color: var(--danger); }
 
     .rep-table {
       width: 100%;
@@ -297,20 +325,26 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 13px;
+      padding: 8px 10px;
+      font-size: 12px;
       font-weight: 650;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
+      min-height: 36px;
     }
-    .btn.sm { padding: 6px 9px; font-size: 11px; border-radius: 9px; }
+    .btn.sm { padding: 6px 9px; font-size: 11px; border-radius: 9px; min-height: 0; }
     .btn.primary { background: var(--teal); color: #042422; border-color: var(--teal); }
     .btn.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
     .btn.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
     .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    .btn.inactive, .btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
@@ -616,7 +650,6 @@
         sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
         moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
         mic: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>`,
-        chat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
         plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
         calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
         chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
@@ -758,6 +791,10 @@
         log.attendance = (s1 || s2) ? "Present" : "Absent";
       }
 
+      function isFullyAbsent(log) {
+        return (log.session1 || log.attendance) === "Absent" && (log.session2 || log.attendance) === "Absent";
+      }
+
       function logPrivateEvent(st, type, amount, paidFlag) {
         if (!Array.isArray(st.history)) st.history = [];
         st.history.unshift({ date: todayISO(), type, amount: amount || 0, paid: Boolean(paidFlag) });
@@ -853,7 +890,6 @@
         setTab(state.activeTab === "private" ? "school" : "private");
       });
 
-      // Class Long-Press Action Modal
       const classActionModal = document.getElementById("classActionModal");
       let activeActionClass = null;
 
@@ -888,7 +924,6 @@
         saveState(); showToast(`Deleted ${activeActionClass}`); render();
       });
 
-      // Day Off / Holiday Modal
       const dayOffModal = document.getElementById("dayOffModal");
       const dayOffReasonInput = document.getElementById("dayOffReasonInput");
       const removeDayOffBtn = document.getElementById("removeDayOffBtn");
@@ -905,20 +940,13 @@
       document.getElementById("saveDayOffBtn").addEventListener("click", () => {
         const reason = dayOffReasonInput.value.trim() || "Holiday / Day Off";
         state.schoolDaysOff[state.schoolDate] = reason;
-        saveState();
-        dayOffModal.classList.remove("open");
-        showToast(`Marked day off: ${reason}`);
-        render();
+        saveState(); dayOffModal.classList.remove("open"); showToast(`Marked day off: ${reason}`); render();
       });
       removeDayOffBtn.addEventListener("click", () => {
         delete state.schoolDaysOff[state.schoolDate];
-        saveState();
-        dayOffModal.classList.remove("open");
-        showToast("Day off removed");
-        render();
+        saveState(); dayOffModal.classList.remove("open"); showToast("Day off removed"); render();
       });
 
-      // Add Private Student Modal
       const addPrivModal = document.getElementById("addPrivModal");
       function openAddPrivModal() {
         const defaultDay = state.privateView === "All" ? todayDay : state.privateView;
@@ -946,7 +974,6 @@
         saveState(); addPrivModal.classList.remove("open"); showToast(`Added ${name}`); render();
       });
 
-      // Private Menu & Edit
       const privMenuModal = document.getElementById("privMenuModal");
       const editPrivModal = document.getElementById("editPrivModal");
       let activePrivId = null;
@@ -995,7 +1022,6 @@
         saveState(); showToast(`Deleted ${st.name}`); render();
       });
 
-      // Quick Log + Improved Speech Recognition
       const cmdModal = document.getElementById("cmdModal");
       const cmdInput = document.getElementById("cmdInput");
       const cmdPreview = document.getElementById("cmdPreview");
@@ -1012,9 +1038,7 @@
         isListening = false;
         micBtn.classList.remove("listening");
         voiceStatus.textContent = t("micReady");
-        if (recognition) {
-          try { recognition.stop(); } catch (_) {}
-        }
+        if (recognition) { try { recognition.stop(); } catch (_) {} }
       }
 
       function openCmd() {
@@ -1025,33 +1049,21 @@
         setTimeout(() => cmdInput.focus(), 50);
       }
       document.getElementById("fabAddBtn").addEventListener("click", openCmd);
-      document.getElementById("closeCmdModal").addEventListener("click", () => {
-        stopRecognition();
-        cmdModal.classList.remove("open");
-      });
+      document.getElementById("closeCmdModal").addEventListener("click", () => { stopRecognition(); cmdModal.classList.remove("open"); });
 
       function normalizeSpeech(text) {
-        return (text || "")
-          .toLowerCase()
-          .replace(/[أإآ]/g, "ا")
-          .replace(/ة/g, "ه")
-          .replace(/ى/g, "ي")
-          .replace(/[.,،!?؟]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
+        return (text || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[.,،!?؟]/g, " ").replace(/\s+/g, " ").trim();
       }
 
       function parseCommand(text) {
         const norm = normalizeSpeech(text);
         if (!norm) return null;
-
         const priv = state.privateStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
         if (priv) {
           if (/(paid|pay|دفع|خالص|مدفوع)/.test(norm)) return { type: "paid", st: priv, label: `${priv.name} → Mark Paid` };
           if (/(miss|cancel|الغاء|ملغاه|غاب)/.test(norm)) return { type: "missed", st: priv, label: `${priv.name} → Canceled` };
           if (/(had|session|done|حصه|اخذ)/.test(norm)) return { type: "had", st: priv, label: `${priv.name} → Had Session (+1)` };
         }
-
         const sch = state.schoolStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
         if (sch) {
           if (/(absent|miss|غائب|غايب|غياب)/.test(norm)) return { type: "absent", st: sch, label: `${sch.name} → Absent (${state.schoolDate})` };
@@ -1073,47 +1085,26 @@
       micBtn.addEventListener("click", () => {
         if (isListening) return stopRecognition();
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) {
-          voiceStatus.textContent = t("noSpeech");
-          return showToast(t("noSpeech"));
-        }
+        if (!SR) { voiceStatus.textContent = t("noSpeech"); return showToast(t("noSpeech")); }
         recognition = new SR();
         recognition.lang = voiceLangSelect.value || (uiLang === "ar" ? "ar-SA" : "en-US");
         recognition.interimResults = true;
         recognition.maxAlternatives = 3;
-
         isListening = true;
         micBtn.classList.add("listening");
         voiceStatus.textContent = t("listening");
-
         recognition.onresult = (event) => {
-          let finalText = "";
-          let interimText = "";
+          let finalText = "", interimText = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
             const res = event.results[i];
-            const transcript = res[0] ? res[0].transcript : "";
-            if (res.isFinal) finalText += transcript;
-            else interimText += transcript;
+            const tr = res[0] ? res[0].transcript : "";
+            if (res.isFinal) finalText += tr; else interimText += tr;
           }
           const combined = (finalText || interimText).trim();
-          if (combined) {
-            cmdInput.value = combined;
-            updateCmdPreview();
-          }
+          if (combined) { cmdInput.value = combined; updateCmdPreview(); }
         };
-
-        recognition.onerror = (e) => {
-          voiceStatus.textContent = `Mic error: ${e.error || "retry"}`;
-          isListening = false;
-          micBtn.classList.remove("listening");
-        };
-
-        recognition.onend = () => {
-          isListening = false;
-          micBtn.classList.remove("listening");
-          if (voiceStatus.textContent === t("listening")) voiceStatus.textContent = t("micReady");
-        };
-
+        recognition.onerror = (e) => { voiceStatus.textContent = `Mic error: ${e.error || "retry"}`; isListening = false; micBtn.classList.remove("listening"); };
+        recognition.onend = () => { isListening = false; micBtn.classList.remove("listening"); if (voiceStatus.textContent === t("listening")) voiceStatus.textContent = t("micReady"); };
         try { recognition.start(); } catch (_) { stopRecognition(); }
       });
 
@@ -1133,7 +1124,6 @@
         saveState(); cmdModal.classList.remove("open"); showToast("Saved: " + pendingCmd.label); render();
       });
 
-      // Backup Modal
       const backupModal = document.getElementById("backupModal");
       document.getElementById("closeBackupModal").addEventListener("click", () => backupModal.classList.remove("open"));
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -1260,20 +1250,25 @@
             <div class="stack">
               ${filtered.length ? filtered.map((s) => {
                 const log = getSchoolLog(state.schoolDate, s.id);
+                const absentAll = isFullyAbsent(log);
+                const dis = absentAll ? "disabled" : "";
+                const disCls = absentAll ? "inactive" : "";
                 return `
                   <div class="student-card">
                     <div class="student-top">
                       <div class="student-name">${s.name}</div>
                       <button class="btn sm danger" data-del-sch="${s.id}">Delete</button>
                     </div>
-                    <div class="grid-2">
-                      <button class="btn ${log.session1 === "Present" ? "ok" : "danger"}" data-s1="${s.id}">1st: ${log.session1}</button>
-                      <button class="btn ${log.session2 === "Present" ? "ok" : "danger"}" data-s2="${s.id}">2nd: ${log.session2}</button>
-                      <button class="btn ${log.homework === "Done" ? "ok" : "warn"}" data-hw="${s.id}">HW: ${log.homework}</button>
-                      <button class="btn ${log.tools === "Ready" ? "ok" : "warn"}" data-tools="${s.id}">Tools: ${log.tools}</button>
-                      <button class="btn" data-beh="${s.id}">Behavior: ${log.behavior}</button>
-                      <button class="btn ${log.participating ? "ok" : "warn"}" data-part="${s.id}">${log.participating ? "Participating: Yes" : "Participating: No"}</button>
-                      <button class="btn ${log.late ? "danger" : "ok"}" data-late="${s.id}" style="grid-column:1 / -1;">${log.late ? "Late: Yes" : "On Time"}</button>
+                    <div class="grid-3">
+                      <div class="split-att">
+                        <button type="button" class="${log.session1 === "Present" ? "is-present" : "is-absent"}" data-s1="${s.id}" title="1st session">1:${log.session1 === "Present" ? "P" : "A"}</button>
+                        <button type="button" class="${log.session2 === "Present" ? "is-present" : "is-absent"}" data-s2="${s.id}" title="2nd session">2:${log.session2 === "Present" ? "P" : "A"}</button>
+                      </div>
+                      <button class="btn ${log.homework === "Done" ? "ok" : "warn"} ${disCls}" ${dis} data-hw="${s.id}">HW: ${log.homework === "Done" ? "✓" : "✕"}</button>
+                      <button class="btn ${log.tools === "Ready" ? "ok" : "warn"} ${disCls}" ${dis} data-tools="${s.id}">Tools: ${log.tools === "Ready" ? "✓" : "!"}</button>
+                      <button class="btn ${disCls}" ${dis} data-beh="${s.id}">${log.behavior}</button>
+                      <button class="btn ${log.participating ? "ok" : "warn"} ${disCls}" ${dis} data-part="${s.id}">Part: ${log.participating ? "✓" : "✕"}</button>
+                      <button class="btn ${log.late ? "danger" : "ok"} ${disCls}" ${dis} data-late="${s.id}">${log.late ? "Late" : "On Time"}</button>
                     </div>
                   </div>
                 `;
@@ -1453,6 +1448,9 @@
         if (!log) return isAr ? `لا توجد بيانات مسجلة لـ ${st.name} في ${state.schoolDate}.` : `No data logged for ${st.name} on ${state.schoolDate}.`;
         const s1 = log.session1 || log.attendance;
         const s2 = log.session2 || log.attendance;
+        if (isFullyAbsent(log)) {
+          return isAr ? `تقرير اليوم (${state.schoolDate}) لـ ${st.name}: غائب` : `School Update (${state.schoolDate}) for ${st.name}: Absent`;
+        }
         return isAr
           ? `تقرير اليوم (${state.schoolDate}) لـ ${st.name}:\n- الحصة 1: ${s1} | الحصة 2: ${s2}\n- التأخير: ${log.late ? "متأخر" : "في الموعد"}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- المشاركة: ${log.participating ? "نعم" : "لا"}\n- السلوك: ${log.behavior}`
           : `School Update (${state.schoolDate}) for ${st.name}:\n- 1st session: ${s1} | 2nd session: ${s2}\n- Late: ${log.late ? "Yes" : "No"}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Participating: ${log.participating ? "Yes" : "No"}\n- Behavior: ${log.behavior}`;
