@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1111" />
+  <meta name="theme-color" content="#181c20" />
   <title>TeacherAid</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f3f6f6;
+      --bg: #f3f5f4;
       --surface: #ffffff;
-      --surface-2: #e9efef;
-      --text: #0b1414;
-      --muted: #526363;
-      --border: #d0dada;
-      --hero-bg: linear-gradient(135deg, #86e3de 0%, #5fd3cc 100%);
-      --hero-text: #072625;
-      --hero-sub: rgba(7, 38, 37, 0.72);
-      --hero-pill: rgba(255, 255, 255, 0.38);
-      --teal: #0f766e;
-      --teal-soft: rgba(15, 118, 110, 0.14);
-      --accent-pill: #7be0da;
-      --accent-pill-text: #062827;
-      --nav-active: #c87b4b;
+      --surface-2: #e7eceb;
+      --text: #151b1e;
+      --muted: #58656c;
+      --border: #cfd8d9;
+      --hero-bg: #e6dfd3;
+      --hero-text: #171b1e;
+      --hero-sub: rgba(23, 27, 30, 0.72);
+      --hero-pill: #1f262b;
+      --hero-pill-text: #e6dfd3;
+      --teal: #2f3b42;
+      --teal-soft: rgba(47, 59, 66, 0.12);
+      --accent-pill: #1f262b;
+      --accent-pill-text: #e6dfd3;
+      --nav-active: #151b1e;
       --ok: #15803d;
       --ok-soft: rgba(21, 128, 61, 0.14);
       --warn: #b45309;
@@ -32,27 +33,28 @@
     }
 
     body.dark {
-      --bg: #080c0c;
-      --surface: #111818;
-      --surface-2: #182222;
-      --text: #f2f7f7;
-      --muted: #8ea3a3;
-      --border: #233232;
-      --hero-bg: linear-gradient(135deg, #96ebe6 0%, #6dd5cf 100%);
-      --hero-text: #062625;
-      --hero-sub: rgba(6, 38, 37, 0.75);
-      --hero-pill: rgba(6, 38, 37, 0.11);
-      --teal: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.16);
-      --accent-pill: #8ce5e0;
-      --accent-pill-text: #052322;
-      --nav-active: #e09f70;
-      --ok: #4ade80;
-      --ok-soft: rgba(74, 222, 128, 0.14);
-      --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.14);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
+      --bg: #181c20;
+      --surface: #22282e;
+      --surface-2: #2b333b;
+      --text: #ebe7df;
+      --muted: #9aa6ae;
+      --border: #37414a;
+      --hero-bg: #e6dfd3;
+      --hero-text: #181c20;
+      --hero-sub: rgba(24, 28, 32, 0.74);
+      --hero-pill: #232a30;
+      --hero-pill-text: #ebe7df;
+      --teal: #586975;
+      --teal-soft: rgba(88, 105, 117, 0.24);
+      --accent-pill: #e6dfd3;
+      --accent-pill-text: #181c20;
+      --nav-active: #e6dfd3;
+      --ok: #68b684;
+      --ok-soft: rgba(104, 182, 132, 0.18);
+      --warn: #d4a359;
+      --warn-soft: rgba(212, 163, 89, 0.18);
+      --danger: #d97777;
+      --danger-soft: rgba(217, 119, 119, 0.18);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -99,8 +101,8 @@
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--teal-soft);
-      color: var(--teal);
+      background: var(--surface);
+      color: var(--text);
       font-size: 13px;
       font-weight: 650;
       cursor: pointer;
@@ -152,18 +154,23 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 0;
       background: var(--hero-pill);
-      color: var(--hero-text);
+      color: var(--hero-pill-text);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .hero-stat { background: var(--hero-pill); border-radius: 16px; padding: 10px 12px; }
+    .hero-stat {
+      background: rgba(24, 28, 32, 0.06);
+      border: 1px solid rgba(24, 28, 32, 0.14);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
     .hero-stat-num { font-size: 20px; font-weight: 750; line-height: 1.15; }
     .hero-stat-label { font-size: 11px; font-weight: 600; color: var(--hero-sub); margin-top: 2px; }
 
@@ -177,17 +184,16 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       cursor: pointer;
       text-align: left;
       color: var(--text);
     }
     .qa-card:active { transform: scale(0.98); }
     .qa-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .qa-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+    .qa-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--text); display: grid; place-items: center; }
     .qa-badge { padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; }
-    .qa-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
-    .qa-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .qa-title { font-size: 16px; font-weight: 700; line-height: 1.2; }
 
     .card {
       background: var(--surface);
@@ -229,7 +235,7 @@
       font-weight: 650;
     }
 
-    .pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex-wrap: wrap; }
     .pills::-webkit-scrollbar { display: none; }
 
     .pill {
@@ -245,7 +251,7 @@
       user-select: none;
       -webkit-user-select: none;
     }
-    .pill.active { background: var(--teal); color: #042422; border-color: var(--teal); }
+    .pill.active { background: var(--hero-bg); color: var(--hero-text); border-color: var(--hero-bg); }
 
     .student-card {
       background: var(--surface-2);
@@ -257,16 +263,15 @@
       gap: 10px;
     }
 
-    .student-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .student-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .student-name { font-size: 15px; font-weight: 700; }
     .meta { font-size: 12px; color: var(--muted); }
-    .tag { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--teal-soft); color: var(--teal); }
+    .tag { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--teal-soft); color: var(--text); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .cmd-row { display: flex; align-items: center; gap: 8px; }
 
-    /* Split Attendance Button (same size as a normal cell, split in half) */
     .split-att {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -317,7 +322,7 @@
     .rep-table tfoot td {
       font-weight: 750;
       background: var(--teal-soft);
-      color: var(--teal);
+      color: var(--text);
     }
 
     .btn {
@@ -336,12 +341,12 @@
       min-height: 36px;
     }
     .btn.sm { padding: 6px 9px; font-size: 11px; border-radius: 9px; min-height: 0; }
-    .btn.primary { background: var(--teal); color: #042422; border-color: var(--teal); }
+    .btn.primary { background: var(--hero-bg); color: var(--hero-text); border-color: var(--hero-bg); }
     .btn.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
     .btn.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
     .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
     .btn.inactive, .btn:disabled {
-      opacity: 0.38;
+      opacity: 0.36;
       cursor: not-allowed;
       pointer-events: none;
     }
@@ -360,7 +365,7 @@
       font-size: 14px;
       font-family: inherit;
     }
-    textarea { min-height: 120px; resize: vertical; }
+    textarea { min-height: 130px; resize: vertical; }
 
     .fab-wrap { position: fixed; right: 16px; bottom: 78px; z-index: 25; display: flex; align-items: center; gap: 8px; }
     body[dir="rtl"] .fab-wrap { right: auto; left: 16px; }
@@ -375,7 +380,7 @@
       color: var(--accent-pill-text);
       font-size: 14px;
       font-weight: 750;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
       cursor: pointer;
     }
 
@@ -442,12 +447,12 @@
       bottom: 84px;
       transform: translateX(-50%);
       z-index: 60;
-      background: var(--text);
-      color: var(--bg);
+      background: var(--hero-bg);
+      color: var(--hero-text);
       padding: 9px 15px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -502,14 +507,14 @@
     <pre id="printBody"></pre>
   </div>
 
-  <!-- Quick Log Modal (with Speech Recognition) -->
+  <!-- Quick Log Modal -->
   <div class="modal-backdrop" id="cmdModal">
     <div class="modal">
       <div class="card-head">
         <strong id="cmdTitle">Quick Log</strong>
         <button class="btn" id="closeCmdModal">Close</button>
       </div>
-      <div class="meta" id="cmdHint">Speak or type a short update (name + action).</div>
+      <div class="meta" id="cmdHint">Speak or tap chips to match student + action.</div>
       <div class="cmd-row">
         <input id="cmdInput" type="text" placeholder='e.g. "Ali had session", "Sara absent"' />
         <button class="icon-btn" id="micBtn" aria-label="Voice input"></button>
@@ -521,14 +526,44 @@
         </select>
         <span class="meta" id="voiceStatus" style="align-self:center;">Mic ready</span>
       </div>
+      <div class="pills" id="voiceStudentChips"></div>
       <div class="pills">
-        <button class="pill" data-sample="Ali had session">Ali had session</button>
-        <button class="pill" data-sample="Ali paid">Ali paid</button>
-        <button class="pill" data-sample="Sara absent">Sara absent</button>
-        <button class="pill" data-sample="Omar no homework">Omar no homework</button>
+        <button class="pill" data-action="absent">Absent</button>
+        <button class="pill" data-action="no_hw">No HW</button>
+        <button class="pill" data-action="late">Late</button>
+        <button class="pill" data-action="had">Had Session</button>
+        <button class="pill" data-action="paid">Paid</button>
       </div>
       <div class="meta" id="cmdPreview">Detected action will appear here.</div>
       <button class="btn primary" id="applyCmdBtn">Apply Change</button>
+    </div>
+  </div>
+
+  <!-- School Student 3-Dots Menu Modal -->
+  <div class="modal-backdrop" id="schoolMenuModal">
+    <div class="modal">
+      <div class="card-head">
+        <strong id="schoolMenuTitle">Student Options</strong>
+        <button class="btn" id="closeSchoolMenuModal">Cancel</button>
+      </div>
+      <div class="stack">
+        <button class="btn primary" id="openSchoolNoteBtn">Add Note</button>
+        <button class="btn danger" id="deleteSchoolFromMenuBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- School Student Note Modal -->
+  <div class="modal-backdrop" id="schoolNoteModal">
+    <div class="modal">
+      <div class="card-head">
+        <strong id="schoolNoteTitle">Student Note</strong>
+        <button class="btn" id="closeSchoolNoteModal">Cancel</button>
+      </div>
+      <label class="field-label">Note for report
+        <textarea id="schoolNoteInput" placeholder="Write a note for this student's report..."></textarea>
+      </label>
+      <button class="btn primary" id="saveSchoolNoteBtn">Save Note</button>
     </div>
   </div>
 
@@ -553,7 +588,7 @@
         <strong id="dayOffModalTitle">Mark Day Off / Holiday</strong>
         <button class="btn" id="closeDayOffModal">Cancel</button>
       </div>
-      <label class="field-label">Reason (e.g. National Day, Eid Vacation, School Closed)
+      <label class="field-label">Reason
         <input id="dayOffReasonInput" type="text" placeholder="Enter reason..." />
       </label>
       <div class="btn-row">
@@ -667,19 +702,17 @@
       const UI = {
         en: {
           dir: "ltr", toggle: "AR", home: "Home", school: "School", priv: "Private", reports: "Reports",
-          quickLog: "Quick Log", greetMorning: "Good morning, Teacher", greetAfternoon: "Good afternoon, Teacher", greetEvening: "Good evening, Teacher",
+          quickLog: "Quick Log", quickAccess: "Quick Access",
+          greetMorning: "Good morning, Teacher", greetAfternoon: "Good afternoon, Teacher", greetEvening: "Good evening, Teacher",
           students: "Students", presentToday: "Present Today", privateToday: "Private Today",
-          attendance: "Attendance", attSub: "1st & 2nd, HW & late", privSub: "Sessions & schedules",
-          repSub: "Daily, weekly & record", backup: "Backup", backupSub: "Save & restore data",
-          micReady: "Mic ready", listening: "Listening...", noSpeech: "Speech API unavailable — type above"
+          backup: "Backup", micReady: "Mic ready", listening: "Listening...", noSpeech: "Speech API unavailable — type or tap chips"
         },
         ar: {
           dir: "rtl", toggle: "EN", home: "الرئيسية", school: "المدرسة", priv: "الخصوصي", reports: "التقارير",
-          quickLog: "تسجيل سريع", greetMorning: "صباح الخير، أستاذ", greetAfternoon: "مساء الخير، أستاذ", greetEvening: "مساء الخير، أستاذ",
+          quickLog: "تسجيل سريع", quickAccess: "وصول سريع",
+          greetMorning: "صباح الخير، أستاذ", greetAfternoon: "مساء الخير، أستاذ", greetEvening: "مساء الخير، أستاذ",
           students: "الطلاب", presentToday: "حضور اليوم", privateToday: "خصوصي اليوم",
-          attendance: "الحضور", attSub: "حصة 1 و2 والواجبات", privSub: "الحصص والمواعيد",
-          repSub: "يومي وأسبوعي والسجل", backup: "النسخ الاحتياطي", backupSub: "حفظ واستعادة البيانات",
-          micReady: "الميكروفون جاهز", listening: "جاري الاستماع...", noSpeech: "الصوت غير مدعوم — اكتب هنا"
+          backup: "النسخ الاحتياطي", micReady: "الميكروفون جاهز", listening: "جاري الاستماع...", noSpeech: "الصوت غير مدعوم — اكتب أو اختر"
         }
       };
 
@@ -723,6 +756,7 @@
         selectedClass: "All Classes",
         schoolDate: todayISO(),
         schoolDaysOff: {},
+        schoolNotes: {},
         privateView: todayDay,
         reportLang: "en",
         reportType: "reminder",
@@ -753,6 +787,7 @@
       let state = { ...DEFAULT_STATE, ...safeRead(STORAGE_KEY, {}) };
       if (!state.schoolHistory || typeof state.schoolHistory !== "object") state.schoolHistory = {};
       if (!state.schoolDaysOff || typeof state.schoolDaysOff !== "object") state.schoolDaysOff = {};
+      if (!state.schoolNotes || typeof state.schoolNotes !== "object") state.schoolNotes = {};
       if (!state.reportSource) state.reportSource = "private";
       if (!state.reportPeriod) state.reportPeriod = "daily";
       if (!state.reportSubTab) state.reportSubTab = "report";
@@ -786,9 +821,7 @@
       }
 
       function syncAttendanceSummary(log) {
-        const s1 = log.session1 === "Present";
-        const s2 = log.session2 === "Present";
-        log.attendance = (s1 || s2) ? "Present" : "Absent";
+        log.attendance = (log.session1 === "Present" || log.session2 === "Present") ? "Present" : "Absent";
       }
 
       function isFullyAbsent(log) {
@@ -890,6 +923,51 @@
         setTab(state.activeTab === "private" ? "school" : "private");
       });
 
+      // School 3-Dots Menu + Note Modal
+      const schoolMenuModal = document.getElementById("schoolMenuModal");
+      const schoolNoteModal = document.getElementById("schoolNoteModal");
+      let activeSchoolStudentId = null;
+
+      function openSchoolMenu(id) {
+        const st = state.schoolStudents.find((x) => x.id === id);
+        if (!st) return;
+        activeSchoolStudentId = id;
+        document.getElementById("schoolMenuTitle").textContent = st.name;
+        schoolMenuModal.classList.add("open");
+      }
+      document.getElementById("closeSchoolMenuModal").addEventListener("click", () => schoolMenuModal.classList.remove("open"));
+      document.getElementById("closeSchoolNoteModal").addEventListener("click", () => schoolNoteModal.classList.remove("open"));
+
+      document.getElementById("openSchoolNoteBtn").addEventListener("click", () => {
+        schoolMenuModal.classList.remove("open");
+        const st = state.schoolStudents.find((x) => x.id === activeSchoolStudentId);
+        if (!st) return;
+        document.getElementById("schoolNoteTitle").textContent = `${st.name} — Note`;
+        document.getElementById("schoolNoteInput").value = state.schoolNotes[st.id] || "";
+        schoolNoteModal.classList.add("open");
+        setTimeout(() => document.getElementById("schoolNoteInput").focus(), 50);
+      });
+
+      document.getElementById("saveSchoolNoteBtn").addEventListener("click", () => {
+        if (!activeSchoolStudentId) return;
+        const val = document.getElementById("schoolNoteInput").value.trim();
+        if (val) state.schoolNotes[activeSchoolStudentId] = val;
+        else delete state.schoolNotes[activeSchoolStudentId];
+        saveState();
+        schoolNoteModal.classList.remove("open");
+        showToast("Note saved for report");
+      });
+
+      document.getElementById("deleteSchoolFromMenuBtn").addEventListener("click", () => {
+        schoolMenuModal.classList.remove("open");
+        const st = state.schoolStudents.find((x) => x.id === activeSchoolStudentId);
+        if (!st || !confirm(`Delete school student "${st.name}"?`)) return;
+        state.schoolStudents = state.schoolStudents.filter((x) => x.id !== st.id);
+        delete state.schoolNotes[st.id];
+        saveState(); showToast(`Deleted ${st.name}`); render();
+      });
+
+      // Class Long-Press Action Modal
       const classActionModal = document.getElementById("classActionModal");
       let activeActionClass = null;
 
@@ -924,6 +1002,7 @@
         saveState(); showToast(`Deleted ${activeActionClass}`); render();
       });
 
+      // Day Off Modal
       const dayOffModal = document.getElementById("dayOffModal");
       const dayOffReasonInput = document.getElementById("dayOffReasonInput");
       const removeDayOffBtn = document.getElementById("removeDayOffBtn");
@@ -947,6 +1026,7 @@
         saveState(); dayOffModal.classList.remove("open"); showToast("Day off removed"); render();
       });
 
+      // Add Private Student Modal
       const addPrivModal = document.getElementById("addPrivModal");
       function openAddPrivModal() {
         const defaultDay = state.privateView === "All" ? todayDay : state.privateView;
@@ -974,6 +1054,7 @@
         saveState(); addPrivModal.classList.remove("open"); showToast(`Added ${name}`); render();
       });
 
+      // Private Menu & Edit
       const privMenuModal = document.getElementById("privMenuModal");
       const editPrivModal = document.getElementById("editPrivModal");
       let activePrivId = null;
@@ -1022,13 +1103,17 @@
         saveState(); showToast(`Deleted ${st.name}`); render();
       });
 
+      // Quick Log + Context-Aware Speech + Candidate Chips
       const cmdModal = document.getElementById("cmdModal");
       const cmdInput = document.getElementById("cmdInput");
       const cmdPreview = document.getElementById("cmdPreview");
       const micBtn = document.getElementById("micBtn");
       const voiceStatus = document.getElementById("voiceStatus");
       const voiceLangSelect = document.getElementById("voiceLangSelect");
+      const voiceStudentChips = document.getElementById("voiceStudentChips");
       let pendingCmd = null;
+      let selectedVoiceStudent = null;
+      let selectedVoiceAction = "";
       let recognition = null;
       let isListening = false;
 
@@ -1041,45 +1126,87 @@
         if (recognition) { try { recognition.stop(); } catch (_) {} }
       }
 
-      function openCmd() {
-        cmdModal.classList.add("open");
-        cmdInput.value = "";
-        voiceStatus.textContent = t("micReady");
-        updateCmdPreview();
-        setTimeout(() => cmdInput.focus(), 50);
-      }
-      document.getElementById("fabAddBtn").addEventListener("click", openCmd);
-      document.getElementById("closeCmdModal").addEventListener("click", () => { stopRecognition(); cmdModal.classList.remove("open"); });
-
       function normalizeSpeech(text) {
         return (text || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[.,،!?؟]/g, " ").replace(/\s+/g, " ").trim();
       }
 
+      function renderVoiceChips() {
+        const isPrivCtx = state.activeTab === "private";
+        const pool = isPrivCtx
+          ? [...state.privateStudents.map((s) => ({ kind: "private", st: s })), ...state.schoolStudents.map((s) => ({ kind: "school", st: s }))]
+          : [...state.schoolStudents.map((s) => ({ kind: "school", st: s })), ...state.privateStudents.map((s) => ({ kind: "private", st: s }))];
+        voiceStudentChips.innerHTML = pool.slice(0, 8).map((item) => {
+          const active = selectedVoiceStudent && selectedVoiceStudent.st.id === item.st.id;
+          return `<button type="button" class="pill ${active ? "active" : ""}" data-vstu="${item.kind}:${item.st.id}">${item.st.name}</button>`;
+        }).join("");
+        voiceStudentChips.querySelectorAll("[data-vstu]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [kind, id] = btn.dataset.vstu.split(":");
+            const st = (kind === "private" ? state.privateStudents : state.schoolStudents).find((x) => x.id === id);
+            if (!st) return;
+            selectedVoiceStudent = { kind, st };
+            renderVoiceChips();
+            updateCmdPreview();
+          });
+        });
+      }
+
       function parseCommand(text) {
         const norm = normalizeSpeech(text);
-        if (!norm) return null;
-        const priv = state.privateStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
-        if (priv) {
-          if (/(paid|pay|دفع|خالص|مدفوع)/.test(norm)) return { type: "paid", st: priv, label: `${priv.name} → Mark Paid` };
-          if (/(miss|cancel|الغاء|ملغاه|غاب)/.test(norm)) return { type: "missed", st: priv, label: `${priv.name} → Canceled` };
-          if (/(had|session|done|حصه|اخذ)/.test(norm)) return { type: "had", st: priv, label: `${priv.name} → Had Session (+1)` };
+        let matched = selectedVoiceStudent;
+        if (!matched && norm) {
+          const priv = state.privateStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
+          const sch = state.schoolStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
+          if (state.activeTab === "private") matched = priv ? { kind: "private", st: priv } : (sch ? { kind: "school", st: sch } : null);
+          else matched = sch ? { kind: "school", st: sch } : (priv ? { kind: "private", st: priv } : null);
         }
-        const sch = state.schoolStudents.find((s) => norm.includes(normalizeSpeech(s.name)));
-        if (sch) {
-          if (/(absent|miss|غائب|غايب|غياب)/.test(norm)) return { type: "absent", st: sch, label: `${sch.name} → Absent (${state.schoolDate})` };
-          if (/(homework|hw|واجب)/.test(norm)) return { type: "no_hw", st: sch, label: `${sch.name} → HW Missing (${state.schoolDate})` };
-          if (/(late|متاخر)/.test(norm)) return { type: "late", st: sch, label: `${sch.name} → Late (${state.schoolDate})` };
+
+        let action = selectedVoiceAction;
+        if (!action && norm) {
+          if (/(paid|pay|دفع|خالص|مدفوع)/.test(norm)) action = "paid";
+          else if (/(had|session|done|حصه|اخذ)/.test(norm)) action = "had";
+          else if (/(absent|miss|غائب|غايب|غياب|غاب)/.test(norm)) action = "absent";
+          else if (/(homework|hw|واجب)/.test(norm)) action = "no_hw";
+          else if (/(late|متاخر)/.test(norm)) action = "late";
         }
-        return { type: "unknown", label: "Try: 'Ali had session' or 'سارة غائب'" };
+
+        if (!matched || !action) return { type: "unknown", label: "Tap a student chip & action (or speak)" };
+        const labels = {
+          paid: `${matched.st.name} → Paid`,
+          had: `${matched.st.name} → Had Session (+1)`,
+          absent: `${matched.st.name} → Absent`,
+          no_hw: `${matched.st.name} → No HW`,
+          late: `${matched.st.name} → Late`
+        };
+        return { type: action, kind: matched.kind, st: matched.st, label: labels[action] || action };
       }
 
       function updateCmdPreview() {
         pendingCmd = parseCommand(cmdInput.value);
         cmdPreview.textContent = pendingCmd ? `Detected: ${pendingCmd.label}` : "Detected action will appear here.";
       }
-      cmdInput.addEventListener("input", updateCmdPreview);
-      cmdModal.querySelectorAll(".pill[data-sample]").forEach((p) => {
-        p.addEventListener("click", () => { cmdInput.value = p.dataset.sample; updateCmdPreview(); });
+
+      function openCmd() {
+        cmdModal.classList.add("open");
+        cmdInput.value = "";
+        selectedVoiceStudent = null;
+        selectedVoiceAction = "";
+        cmdModal.querySelectorAll("[data-action]").forEach((p) => p.classList.remove("active"));
+        voiceStatus.textContent = t("micReady");
+        renderVoiceChips();
+        updateCmdPreview();
+        setTimeout(() => cmdInput.focus(), 50);
+      }
+      document.getElementById("fabAddBtn").addEventListener("click", openCmd);
+      document.getElementById("closeCmdModal").addEventListener("click", () => { stopRecognition(); cmdModal.classList.remove("open"); });
+
+      cmdInput.addEventListener("input", () => { selectedVoiceStudent = null; selectedVoiceAction = ""; updateCmdPreview(); });
+      cmdModal.querySelectorAll("[data-action]").forEach((p) => {
+        p.addEventListener("click", () => {
+          selectedVoiceAction = p.dataset.action;
+          cmdModal.querySelectorAll("[data-action]").forEach((x) => x.classList.toggle("active", x === p));
+          updateCmdPreview();
+        });
       });
 
       micBtn.addEventListener("click", () => {
@@ -1101,7 +1228,12 @@
             if (res.isFinal) finalText += tr; else interimText += tr;
           }
           const combined = (finalText || interimText).trim();
-          if (combined) { cmdInput.value = combined; updateCmdPreview(); }
+          if (combined) {
+            selectedVoiceStudent = null;
+            selectedVoiceAction = "";
+            cmdInput.value = combined;
+            updateCmdPreview();
+          }
         };
         recognition.onerror = (e) => { voiceStatus.textContent = `Mic error: ${e.error || "retry"}`; isListening = false; micBtn.classList.remove("listening"); };
         recognition.onend = () => { isListening = false; micBtn.classList.remove("listening"); if (voiceStatus.textContent === t("listening")) voiceStatus.textContent = t("micReady"); };
@@ -1110,10 +1242,9 @@
 
       document.getElementById("applyCmdBtn").addEventListener("click", () => {
         stopRecognition();
-        if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Enter or speak a valid command");
+        if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Select a student & action");
         const st = pendingCmd.st;
         if (pendingCmd.type === "had") { st.unpaidSessions++; st.lastStatus = "Had"; logPrivateEvent(st, "Had Session", st.rate, false); }
-        else if (pendingCmd.type === "missed") { st.lastStatus = "Canceled"; logPrivateEvent(st, "Canceled", 0, false); }
         else if (pendingCmd.type === "paid") { markPrivatePaid(st); }
         else if (pendingCmd.type === "absent") {
           const log = getSchoolLog(state.schoolDate, st.id);
@@ -1124,6 +1255,7 @@
         saveState(); cmdModal.classList.remove("open"); showToast("Saved: " + pendingCmd.label); render();
       });
 
+      // Backup Modal
       const backupModal = document.getElementById("backupModal");
       document.getElementById("closeBackupModal").addEventListener("click", () => backupModal.classList.remove("open"));
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -1189,23 +1321,23 @@
             </div>
           </div>
 
-          <h2 class="section-title">${t("quickLog")}</h2>
+          <h2 class="section-title">${t("quickAccess")}</h2>
           <div class="qa-grid">
             <button class="qa-card" data-go="school">
               <div class="qa-top"><div class="qa-icon-box">${ICONS.checkList}</div><span class="qa-badge">${isOffToday ? "Off" : `${presentToday}/${state.schoolStudents.length}`}</span></div>
-              <div><div class="qa-title">${t("attendance")}</div><div class="qa-sub">${t("attSub")}</div></div>
+              <div class="qa-title">${t("school")}</div>
             </button>
             <button class="qa-card" data-go="private">
               <div class="qa-top"><div class="qa-icon-box">${ICONS.users}</div><span class="qa-badge">${todayPriv}</span></div>
-              <div><div class="qa-title">${t("priv")}</div><div class="qa-sub">${t("privSub")}</div></div>
+              <div class="qa-title">${t("priv")}</div>
             </button>
             <button class="qa-card" data-go="reports">
               <div class="qa-top"><div class="qa-icon-box">${ICONS.chart}</div><span class="qa-badge">PDF</span></div>
-              <div><div class="qa-title">${t("reports")}</div><div class="qa-sub">${t("repSub")}</div></div>
+              <div class="qa-title">${t("reports")}</div>
             </button>
             <button class="qa-card" id="qaBackupBtn">
               <div class="qa-top"><div class="qa-icon-box">${ICONS.backup}</div><span class="qa-badge">JSON</span></div>
-              <div><div class="qa-title">${t("backup")}</div><div class="qa-sub">${t("backupSub")}</div></div>
+              <div class="qa-title">${t("backup")}</div>
             </button>
           </div>
         `;
@@ -1257,12 +1389,12 @@
                   <div class="student-card">
                     <div class="student-top">
                       <div class="student-name">${s.name}</div>
-                      <button class="btn sm danger" data-del-sch="${s.id}">Delete</button>
+                      <button class="icon-btn" data-smenu="${s.id}" aria-label="Options">${ICONS.dots}</button>
                     </div>
                     <div class="grid-3">
                       <div class="split-att">
-                        <button type="button" class="${log.session1 === "Present" ? "is-present" : "is-absent"}" data-s1="${s.id}" title="1st session">1:${log.session1 === "Present" ? "P" : "A"}</button>
-                        <button type="button" class="${log.session2 === "Present" ? "is-present" : "is-absent"}" data-s2="${s.id}" title="2nd session">2:${log.session2 === "Present" ? "P" : "A"}</button>
+                        <button type="button" class="${log.session1 === "Present" ? "is-present" : "is-absent"}" data-s1="${s.id}">1:${log.session1 === "Present" ? "P" : "A"}</button>
+                        <button type="button" class="${log.session2 === "Present" ? "is-present" : "is-absent"}" data-s2="${s.id}">2:${log.session2 === "Present" ? "P" : "A"}</button>
                       </div>
                       <button class="btn ${log.homework === "Done" ? "ok" : "warn"} ${disCls}" ${dis} data-hw="${s.id}">HW: ${log.homework === "Done" ? "✓" : "✕"}</button>
                       <button class="btn ${log.tools === "Ready" ? "ok" : "warn"} ${disCls}" ${dis} data-tools="${s.id}">Tools: ${log.tools === "Ready" ? "✓" : "!"}</button>
@@ -1313,22 +1445,13 @@
           state.schoolStudents.push({ id: "s_" + Date.now(), name: n.trim(), className: cls });
           saveState(); render();
         });
-        c.querySelectorAll("[data-del-sch]").forEach((b) => b.addEventListener("click", () => {
-          const st = state.schoolStudents.find((x) => x.id === b.dataset.delSch);
-          if (!st || !confirm(`Delete school student "${st.name}"?`)) return;
-          state.schoolStudents = state.schoolStudents.filter((x) => x.id !== st.id);
-          saveState(); showToast(`Deleted ${st.name}`); render();
-        }));
-        c.querySelectorAll("[data-s1]").forEach((b) => b.addEventListener("click", () => {
-          const l = getSchoolLog(state.schoolDate, b.dataset.s1);
-          l.session1 = l.session1 === "Present" ? "Absent" : "Present";
-          syncAttendanceSummary(l); saveState(); render();
-        }));
-        c.querySelectorAll("[data-s2]").forEach((b) => b.addEventListener("click", () => {
-          const l = getSchoolLog(state.schoolDate, b.dataset.s2);
-          l.session2 = l.session2 === "Present" ? "Absent" : "Present";
-          syncAttendanceSummary(l); saveState(); render();
-        }));
+        c.querySelectorAll("[data-smenu]").forEach((b) => b.addEventListener("click", () => openSchoolMenu(b.dataset.smenu)));
+        c.querySelectorAll("[data-s1]").forEach((b) => {
+          b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.s1); l.session1 = l.session1 === "Present" ? "Absent" : "Present"; syncAttendanceSummary(l); saveState(); render(); });
+        });
+        c.querySelectorAll("[data-s2]").forEach((b) => {
+          b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.s2); l.session2 = l.session2 === "Present" ? "Absent" : "Present"; syncAttendanceSummary(l); saveState(); render(); });
+        });
         c.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.hw); l.homework = l.homework === "Done" ? "Missing" : "Done"; saveState(); render(); }));
         c.querySelectorAll("[data-tools]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.tools); l.tools = l.tools === "Ready" ? "Needs Book" : "Ready"; saveState(); render(); }));
         c.querySelectorAll("[data-beh]").forEach((b) => b.addEventListener("click", () => { const l = getSchoolLog(state.schoolDate, b.dataset.beh); const seq = ["Good", "Fair", "Needs Focus"]; l.behavior = seq[(seq.indexOf(l.behavior) + 1) % seq.length]; saveState(); render(); }));
@@ -1405,8 +1528,7 @@
         const isWeekly = state.reportPeriod === "weekly";
         const isAr = state.reportLang === "ar";
         const days7 = lastNDates(7);
-        const start7 = days7[0];
-        const end7 = days7[days7.length - 1];
+        const noteText = isSchool ? (state.schoolNotes[st.id] || "") : "";
 
         if (!isSchool) {
           const due = st.unpaidSessions * st.rate;
@@ -1418,12 +1540,12 @@
         }
 
         if (isWeekly) {
-          let s1Present = 0, s2Present = 0, absent = 0, hwDone = 0, partYes = 0, lateCount = 0, loggedDays = 0;
+          let s1Present = 0, s2Present = 0, absent = 0, hwDone = 0, partYes = 0, lateCount = 0;
+          const behaviors = [];
           days7.forEach((d) => {
             if (WEEKEND_DAYS.has(dayNameFromISO(d)) || state.schoolDaysOff[d]) return;
             const log = state.schoolHistory[d]?.[st.id];
             if (!log) return;
-            loggedDays++;
             const p1 = (log.session1 || log.attendance) === "Present";
             const p2 = (log.session2 || log.attendance) === "Present";
             if (p1) s1Present++;
@@ -1432,10 +1554,13 @@
             if (log.homework === "Done") hwDone++;
             if (log.participating) partYes++;
             if (log.late) lateCount++;
+            if (log.behavior) behaviors.push(log.behavior);
           });
-          return isAr
-            ? `تقرير أيام الدوام (${start7} إلى ${end7}) للطالب/ة ${st.name}:\n- أيام مسجلة: ${loggedDays}\n- حضور الحصة 1: ${s1Present} | حضور الحصة 2: ${s2Present} | غياب كامل: ${absent}\n- واجبات مكتملة: ${hwDone}\n- مشاركة: ${partYes} | تأخير: ${lateCount}`
-            : `School Days Summary (${start7} to ${end7}) for ${st.name}:\n- Days logged: ${loggedDays}\n- 1st session present: ${s1Present} | 2nd session present: ${s2Present} | Absent: ${absent}\n- Homework done: ${hwDone}\n- Participating: ${partYes} | Late: ${lateCount}`;
+          const behaviorSummary = behaviors.length ? behaviors[behaviors.length - 1] : "Good";
+          if (isAr) {
+            return `أولياء الأمور الكرام،\nهذا تقرير الطالب ${st.name} خلال الأسبوع الماضي:\n- حضور الحصة ١: ${s1Present} | حضور الحصة ٢: ${s2Present} | غياب: ${absent}\n- الواجبات المكتملة: ${hwDone} | المشاركة: ${partYes} | التأخير: ${lateCount}\n- السلوك: ${behaviorSummary}${noteText ? `\n- ملاحظات: ${noteText}` : ""}`;
+          }
+          return `Dear parents,\nHere is your son's report for the past week (${st.name}):\n- 1st session present: ${s1Present} | 2nd session present: ${s2Present} | Absent: ${absent}\n- Homework done: ${hwDone} | Participating: ${partYes} | Late: ${lateCount}\n- Behavior: ${behaviorSummary}${noteText ? `\n- Notes: ${noteText}` : ""}`;
         }
 
         if (WEEKEND_DAYS.has(dayNameFromISO(state.schoolDate))) {
@@ -1449,11 +1574,13 @@
         const s1 = log.session1 || log.attendance;
         const s2 = log.session2 || log.attendance;
         if (isFullyAbsent(log)) {
-          return isAr ? `تقرير اليوم (${state.schoolDate}) لـ ${st.name}: غائب` : `School Update (${state.schoolDate}) for ${st.name}: Absent`;
+          return isAr
+            ? `أولياء الأمور الكرام،\nهذا تقرير الطالب ${st.name} ليوم ${state.schoolDate}: غائب${noteText ? `\n- ملاحظات: ${noteText}` : ""}`
+            : `Dear parents,\nHere is your son's report for ${state.schoolDate} (${st.name}): Absent${noteText ? `\n- Notes: ${noteText}` : ""}`;
         }
         return isAr
-          ? `تقرير اليوم (${state.schoolDate}) لـ ${st.name}:\n- الحصة 1: ${s1} | الحصة 2: ${s2}\n- التأخير: ${log.late ? "متأخر" : "في الموعد"}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- المشاركة: ${log.participating ? "نعم" : "لا"}\n- السلوك: ${log.behavior}`
-          : `School Update (${state.schoolDate}) for ${st.name}:\n- 1st session: ${s1} | 2nd session: ${s2}\n- Late: ${log.late ? "Yes" : "No"}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Participating: ${log.participating ? "Yes" : "No"}\n- Behavior: ${log.behavior}`;
+          ? `أولياء الأمور الكرام،\nهذا تقرير الطالب ${st.name} ليوم ${state.schoolDate}:\n- الحصة ١: ${s1} | الحصة ٢: ${s2}\n- التأخير: ${log.late ? "متأخر" : "في الموعد"}\n- الواجب: ${log.homework}\n- الأدوات: ${log.tools}\n- المشاركة: ${log.participating ? "نعم" : "لا"}\n- السلوك: ${log.behavior}${noteText ? `\n- ملاحظات: ${noteText}` : ""}`
+          : `Dear parents,\nHere is your son's report for ${state.schoolDate} (${st.name}):\n- 1st session: ${s1} | 2nd session: ${s2}\n- Late: ${log.late ? "Yes" : "No"}\n- Homework: ${log.homework}\n- Tools: ${log.tools}\n- Participating: ${log.participating ? "Yes" : "No"}\n- Behavior: ${log.behavior}${noteText ? `\n- Notes: ${noteText}` : ""}`;
       }
 
       function renderReports(c) {
