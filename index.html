@@ -220,7 +220,6 @@
 
     .date-label { font-size: 13px; font-weight: 700; text-align: center; }
 
-    /* Single-day private switcher with arrows on both sides */
     .day-switcher {
       display: flex;
       align-items: center;
@@ -275,7 +274,6 @@
     }
     .pill.active { background: var(--hero-bg); color: var(--hero-text); border-color: var(--hero-bg); }
 
-    /* Narrowed gaps on student cards */
     .student-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -303,6 +301,7 @@
       flex-wrap: wrap;
     }
     .student-top .icon-btn { width: 28px; height: 28px; }
+    .done-check { color: var(--ok); font-size: 14px; }
 
     .meta { font-size: 12px; color: var(--muted); }
     .tag { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--teal-soft); color: var(--text); }
@@ -651,7 +650,7 @@
       <label class="field-label">Schedule Type
         <select id="addPrivSchedule">
           <option value="repeat">Repeating weekly (same day & hour)</option>
-          <option value="once">One-time session (only for this day & time)</option>
+          <option value="once">One-time session (removed after taken/canceled)</option>
         </select>
       </label>
       <button class="btn primary" id="saveAddPrivBtn">Add Student</button>
@@ -693,14 +692,15 @@
     </div>
   </div>
 
-  <!-- Backup Modal -->
+  <!-- Backup & Reminders Modal -->
   <div class="modal-backdrop" id="backupModal">
     <div class="modal">
       <div class="card-head">
-        <strong>Backup & Restore</strong>
+        <strong>Backup & Reminders</strong>
         <button class="btn" id="closeBackupModal">Close</button>
       </div>
       <div class="meta">All student records and daily history are saved privately on this device. Export JSON weekly to Google Drive.</div>
+      <button class="btn" id="toggleRemindersBtn">5-Min Session Alerts: Off</button>
       <div class="btn-row">
         <button class="btn primary" id="exportJsonBtn">Export JSON</button>
         <button class="btn" id="importJsonBtn">Import JSON</button>
@@ -797,6 +797,8 @@
         schoolDaysOff: {},
         schoolNotes: {},
         privateView: todayDay,
+        remindersEnabled: false,
+        notifiedSessions: {},
         reportLang: "en",
         reportType: "reminder",
         reportPeriod: "daily",
@@ -827,6 +829,7 @@
       if (!state.schoolHistory || typeof state.schoolHistory !== "object") state.schoolHistory = {};
       if (!state.schoolDaysOff || typeof state.schoolDaysOff !== "object") state.schoolDaysOff = {};
       if (!state.schoolNotes || typeof state.schoolNotes !== "object") state.schoolNotes = {};
+      if (!state.notifiedSessions || typeof state.notifiedSessions !== "object") state.notifiedSessions = {};
       if (!state.reportSource) state.reportSource = "private";
       if (!state.reportPeriod) state.reportPeriod = "daily";
       if (!state.reportSubTab) state.reportSubTab = "report";
@@ -867,10 +870,26 @@
         return (log.session1 || log.attendance) === "Absent" && (log.session2 || log.attendance) === "Absent";
       }
 
+      function hasTakenSessionOnDay(st, day) {
+        const targetDate = day === todayDay ? todayISO() : null;
+        if (targetDate && Array.isArray(st.history)) {
+          return st.history.some((h) => h.date === targetDate && h.type === "Had Session");
+        }
+        return st.lastStatus === "Had";
+      }
+
       function logPrivateEvent(st, type, amount, paidFlag) {
         if (!Array.isArray(st.history)) st.history = [];
         st.history.unshift({ date: todayISO(), type, amount: amount || 0, paid: Boolean(paidFlag) });
         if (st.history.length > 100) st.history = st.history.slice(0, 100);
+      }
+
+      function removeIfOneTime(st) {
+        if (st && st.oneTime) {
+          state.privateStudents = state.privateStudents.filter((x) => x.id !== st.id);
+          return true;
+        }
+        return false;
       }
 
       function markPrivatePaid(st) {
@@ -884,6 +903,46 @@
         logPrivateEvent(st, "Paid", amt, true);
         return amt;
       }
+
+      // 5-minute upcoming private session notifications
+      function parseTimeToMinutes(timeStr) {
+        if (!timeStr) return null;
+        const m = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+        if (!m) return null;
+        let h = Number(m[1]);
+        const min = Number(m[2]);
+        const ap = (m[3] || "").toUpperCase();
+        if (ap === "PM" && h < 12) h += 12;
+        if (ap === "AM" && h === 12) h = 0;
+        return h * 60 + min;
+      }
+
+      function checkUpcomingSessionReminders() {
+        if (!state.remindersEnabled || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+        const now = new Date();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        const tIso = todayISO();
+        const dName = DAYS[now.getDay()];
+
+        state.privateStudents.forEach((st) => {
+          if (!Array.isArray(st.days) || !st.days.some((d) => d.toLowerCase().startsWith(dName.toLowerCase()))) return;
+          const sMin = parseTimeToMinutes(st.time);
+          if (sMin === null) return;
+          const diff = sMin - nowMin;
+          if (diff >= 0 && diff <= 5) {
+            const key = `${tIso}_${st.id}_${st.time}`;
+            if (state.notifiedSessions[key]) return;
+            state.notifiedSessions[key] = true;
+            saveState();
+            try {
+              new Notification(`Session in ${diff || 5} min: ${st.name}`, {
+                body: `Private session at ${st.time}`
+              });
+            } catch (_) {}
+          }
+        });
+      }
+      setInterval(checkUpcomingSessionReminders, 30000);
 
       document.getElementById("icoHome").innerHTML = ICONS.home;
       document.getElementById("icoSchool").innerHTML = ICONS.checkList;
@@ -1321,19 +1380,47 @@
       document.getElementById("applyCmdBtn").addEventListener("click", () => {
         if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Select a student & action");
         const st = pendingCmd.st;
-        if (pendingCmd.type === "had") { st.unpaidSessions++; st.lastStatus = "Had"; logPrivateEvent(st, "Had Session", st.rate, false); }
-        else if (pendingCmd.type === "paid") { markPrivatePaid(st); }
-        else if (pendingCmd.type === "absent") {
+        if (pendingCmd.type === "had") {
+          st.unpaidSessions++; st.lastStatus = "Had";
+          logPrivateEvent(st, "Had Session", st.rate, false);
+          removeIfOneTime(st);
+        } else if (pendingCmd.type === "paid") {
+          markPrivatePaid(st);
+        } else if (pendingCmd.type === "absent") {
           const log = getSchoolLog(state.schoolDate, st.id);
           log.session1 = "Absent"; log.session2 = "Absent"; log.attendance = "Absent";
+        } else if (pendingCmd.type === "no_hw") {
+          getSchoolLog(state.schoolDate, st.id).homework = "Missing";
+        } else if (pendingCmd.type === "late") {
+          getSchoolLog(state.schoolDate, st.id).late = true;
         }
-        else if (pendingCmd.type === "no_hw") { getSchoolLog(state.schoolDate, st.id).homework = "Missing"; }
-        else if (pendingCmd.type === "late") { getSchoolLog(state.schoolDate, st.id).late = true; }
         saveState(); closeModal(cmdModal, false); showToast("Saved: " + pendingCmd.label); render();
       });
 
-      // Backup Modal
+      // Backup & Reminders Modal
       const backupModal = document.getElementById("backupModal");
+      const toggleRemindersBtn = document.getElementById("toggleRemindersBtn");
+
+      function syncReminderButton() {
+        toggleRemindersBtn.textContent = `5-Min Session Alerts: ${state.remindersEnabled ? "On" : "Off"}`;
+        toggleRemindersBtn.classList.toggle("primary", Boolean(state.remindersEnabled));
+      }
+
+      toggleRemindersBtn.addEventListener("click", async () => {
+        if (!state.remindersEnabled) {
+          if (typeof Notification === "undefined") return showToast("Notifications not supported on this browser");
+          const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+          if (perm !== "granted") return showToast("Notification permission denied");
+          state.remindersEnabled = true;
+          checkUpcomingSessionReminders();
+        } else {
+          state.remindersEnabled = false;
+        }
+        saveState();
+        syncReminderButton();
+        showToast(state.remindersEnabled ? "5-min alerts enabled" : "5-min alerts disabled");
+      });
+
       document.getElementById("closeBackupModal").addEventListener("click", () => closeModal(backupModal, false));
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -1419,7 +1506,7 @@
           </div>
         `;
         document.getElementById("heroCmdBtn")?.addEventListener("click", openCmd);
-        document.getElementById("qaBackupBtn")?.addEventListener("click", () => openModal(backupModal));
+        document.getElementById("qaBackupBtn")?.addEventListener("click", () => { syncReminderButton(); openModal(backupModal); });
         c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.go)));
       }
 
@@ -1556,19 +1643,22 @@
               <button class="icon-btn" id="privNextDay" aria-label="Next day">${ICONS.chevRight}</button>
             </div>
             <div class="stack">
-              ${list.length ? list.map((s) => `
-                <div class="student-card">
-                  <div class="student-top">
-                    <div class="student-name">${s.name} <span class="tag">${s.time}</span> ${s.oneTime ? `<span class="tag">One-time</span>` : ""}</div>
-                    <button class="icon-btn" data-pmenu="${s.id}" aria-label="Options">${ICONS.dots}</button>
+              ${list.length ? list.map((s) => {
+                const taken = hasTakenSessionOnDay(s, state.privateView);
+                return `
+                  <div class="student-card">
+                    <div class="student-top">
+                      <div class="student-name">${s.name} ${taken ? `<span class="done-check" title="Taken">✔️</span>` : ""} <span class="tag">${s.time}</span> ${s.oneTime ? `<span class="tag">One-time</span>` : ""}</div>
+                      <button class="icon-btn" data-pmenu="${s.id}" aria-label="Options">${ICONS.dots}</button>
+                    </div>
+                    <div class="btn-row">
+                      <button class="btn ok" data-phad="${s.id}">Had Session</button>
+                      <button class="btn warn" data-pmiss="${s.id}">Missed / Canceled</button>
+                      <button class="btn primary" data-ppaid="${s.id}">Mark Paid</button>
+                    </div>
                   </div>
-                  <div class="btn-row">
-                    <button class="btn ok" data-phad="${s.id}">Had Session</button>
-                    <button class="btn warn" data-pmiss="${s.id}">Missed / Canceled</button>
-                    <button class="btn primary" data-ppaid="${s.id}">Mark Paid</button>
-                  </div>
-                </div>
-              `).join("") : `<div class="meta">No private students scheduled for ${state.privateView}.</div>`}
+                `;
+              }).join("") : `<div class="meta">No private students scheduled for ${state.privateView}.</div>`}
             </div>
           </div>
         `;
@@ -1583,14 +1673,20 @@
           if (!st) return;
           st.unpaidSessions++; st.lastStatus = "Had";
           logPrivateEvent(st, "Had Session", st.rate, false);
-          saveState(); showToast(`${st.name}: session logged (${todayISO()})`); render();
+          const removed = removeIfOneTime(st);
+          saveState();
+          showToast(removed ? `${st.name}: one-time session removed` : `${st.name}: session logged (${todayISO()})`);
+          render();
         }));
         c.querySelectorAll("[data-pmiss]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.pmiss);
           if (!st) return;
           st.lastStatus = "Canceled";
           logPrivateEvent(st, "Canceled", 0, false);
-          saveState(); showToast(`${st.name}: canceled (${todayISO()})`); render();
+          const removed = removeIfOneTime(st);
+          saveState();
+          showToast(removed ? `${st.name}: one-time session removed` : `${st.name}: canceled (${todayISO()})`);
+          render();
         }));
         c.querySelectorAll("[data-ppaid]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.ppaid);
@@ -1708,8 +1804,8 @@
       }
 
       function renderReports(c) {
-        const isSchool = state.reportSource === "school";
         const isRecordTab = state.reportSubTab === "record";
+        const isSchool = !isRecordTab && state.reportSource === "school";
         const pool = isSchool ? state.schoolStudents : state.privateStudents;
         let st = pool.find((x) => x.id === state.selectedReportStudentId) || pool[0];
         if (st) state.selectedReportStudentId = st.id;
@@ -1731,24 +1827,26 @@
               </div>
             </div>
 
-            <div class="btn-row">
-              <button class="pill ${!isSchool ? "active" : ""}" data-src="private">${t("priv")}</button>
-              <button class="pill ${isSchool ? "active" : ""}" data-src="school">${t("school")}</button>
-            </div>
+            ${!isRecordTab ? `
+              <div class="btn-row">
+                <button class="pill ${!isSchool ? "active" : ""}" data-src="private">${t("priv")}</button>
+                <button class="pill ${isSchool ? "active" : ""}" data-src="school">${t("school")}</button>
+              </div>
+            ` : ""}
 
             <select id="repStudent">
               ${pool.length ? pool.map((s) => `<option value="${s.id}" ${s.id === state.selectedReportStudentId ? "selected" : ""}>${s.name}</option>`).join("") : `<option value="">No students found</option>`}
             </select>
 
             ${isRecordTab ? `
-              ${!isSchool && st ? `
+              ${st ? `
                 <table class="rep-table">
                   <thead><tr><th>Date</th><th>Status</th><th>Amount</th></tr></thead>
                   <tbody>
                     ${paidRows.length ? paidRows.map((h) => `<tr><td>${h.date}</td><td>${h.type}</td><td>${h.amount || "-"}</td></tr>`).join("") : `<tr><td colspan="3" class="meta">No paid records archived yet.</td></tr>`}
                   </tbody>
                 </table>
-              ` : `<div class="meta">Switch to Private to view paid session records.</div>`}
+              ` : `<div class="meta">No private students found.</div>`}
             ` : `
               ${!isSchool && st ? `
                 <table class="rep-table">
@@ -1779,7 +1877,11 @@
           </div>
         `;
 
-        c.querySelectorAll("[data-rst]").forEach((b) => b.addEventListener("click", () => { state.reportSubTab = b.dataset.rst; saveState(); render(); }));
+        c.querySelectorAll("[data-rst]").forEach((b) => b.addEventListener("click", () => {
+          state.reportSubTab = b.dataset.rst;
+          if (state.reportSubTab === "record") state.reportSource = "private";
+          saveState(); render();
+        }));
         c.querySelectorAll("[data-src]").forEach((b) => b.addEventListener("click", () => { state.reportSource = b.dataset.src; state.selectedReportStudentId = ""; saveState(); render(); }));
         c.querySelectorAll("[data-rp]").forEach((b) => b.addEventListener("click", () => { state.reportPeriod = b.dataset.rp; saveState(); render(); }));
         c.querySelectorAll("[data-rl]").forEach((b) => b.addEventListener("click", () => { state.reportLang = b.dataset.rl; saveState(); render(); }));
