@@ -650,7 +650,7 @@
       <label class="field-label">Schedule Type
         <select id="addPrivSchedule">
           <option value="repeat">Repeating weekly (same day & hour)</option>
-          <option value="once">One-time session (removed after taken/canceled)</option>
+          <option value="once">One-time session (merged to student report after taken/canceled)</option>
         </select>
       </label>
       <button class="btn primary" id="saveAddPrivBtn">Add Student</button>
@@ -815,7 +815,8 @@
           { id: "p1", name: "Ali", days: ["Sun", "Tue"], time: "5:00 PM", rate: 150, oneTime: false, unpaidSessions: 2, lastStatus: "None", payments: [], history: [] },
           { id: "p2", name: "Mona", days: ["Sun"], time: "6:30 PM", rate: 200, oneTime: false, unpaidSessions: 1, lastStatus: "None", payments: [], history: [] },
           { id: "p3", name: "Youssef", days: ["Mon", "Thu"], time: "4:00 PM", rate: 120, oneTime: false, unpaidSessions: 3, lastStatus: "None", payments: [], history: [] }
-        ]
+        ],
+        extraPrivateRecords: []
       };
 
       function safeRead(key, fallback) {
@@ -830,6 +831,7 @@
       if (!state.schoolDaysOff || typeof state.schoolDaysOff !== "object") state.schoolDaysOff = {};
       if (!state.schoolNotes || typeof state.schoolNotes !== "object") state.schoolNotes = {};
       if (!state.notifiedSessions || typeof state.notifiedSessions !== "object") state.notifiedSessions = {};
+      if (!Array.isArray(state.extraPrivateRecords)) state.extraPrivateRecords = [];
       if (!state.reportSource) state.reportSource = "private";
       if (!state.reportPeriod) state.reportPeriod = "daily";
       if (!state.reportSubTab) state.reportSubTab = "report";
@@ -870,22 +872,73 @@
         return (log.session1 || log.attendance) === "Absent" && (log.session2 || log.attendance) === "Absent";
       }
 
+      // Only show ✔️ for today after marking today's session taken
       function hasTakenSessionOnDay(st, day) {
-        const targetDate = day === todayDay ? todayISO() : null;
-        if (targetDate && Array.isArray(st.history)) {
-          return st.history.some((h) => h.date === targetDate && h.type === "Had Session");
-        }
-        return st.lastStatus === "Had";
+        if (day !== todayDay) return false;
+        const tIso = todayISO();
+        return Array.isArray(st.history) && st.history.some((h) => h.date === tIso && h.type === "Had Session");
       }
 
-      function logPrivateEvent(st, type, amount, paidFlag) {
+      function logPrivateEvent(st, type, amount, paidFlag, extraOneTime = false) {
         if (!Array.isArray(st.history)) st.history = [];
-        st.history.unshift({ date: todayISO(), type, amount: amount || 0, paid: Boolean(paidFlag) });
+        st.history.unshift({
+          date: todayISO(),
+          type,
+          amount: amount || 0,
+          paid: Boolean(paidFlag),
+          extraOneTime: Boolean(extraOneTime)
+        });
         if (st.history.length > 100) st.history = st.history.slice(0, 100);
       }
 
-      function removeIfOneTime(st) {
+      function normalizeNameKey(name) {
+        return String(name || "").trim().toLowerCase();
+      }
+
+      function mergeOneTimeIntoStudent(oneTimeSt, status) {
+        const key = normalizeNameKey(oneTimeSt.name);
+        const existing = state.privateStudents.find(
+          (s) => s.id !== oneTimeSt.id && !s.oneTime && normalizeNameKey(s.name) === key
+        );
+
+        const latest = (oneTimeSt.history && oneTimeSt.history[0]) || {
+          date: todayISO(),
+          type: status,
+          amount: status === "Had Session" ? oneTimeSt.rate : 0,
+          paid: false
+        };
+
+        if (existing) {
+          if (status === "Had Session") {
+            existing.unpaidSessions = (existing.unpaidSessions || 0) + 1;
+            existing.lastStatus = "Had";
+          } else {
+            existing.lastStatus = "Canceled";
+          }
+          logPrivateEvent(
+            existing,
+            status,
+            status === "Had Session" ? existing.rate : 0,
+            false,
+            true
+          );
+          state.selectedReportStudentId = existing.id;
+        } else {
+          state.extraPrivateRecords.unshift({
+            id: "ot_" + Date.now(),
+            name: oneTimeSt.name,
+            rate: oneTimeSt.rate,
+            date: latest.date || todayISO(),
+            type: status,
+            amount: status === "Had Session" ? oneTimeSt.rate : 0,
+            paid: false
+          });
+        }
+      }
+
+      function removeIfOneTime(st, status = "Had Session") {
         if (st && st.oneTime) {
+          mergeOneTimeIntoStudent(st, status);
           state.privateStudents = state.privateStudents.filter((x) => x.id !== st.id);
           return true;
         }
@@ -900,7 +953,7 @@
         unpaidRows.forEach((h) => { h.paid = true; h.paidDate = todayISO(); });
         st.unpaidSessions = 0;
         st.lastStatus = "Paid";
-        logPrivateEvent(st, "Paid", amt, true);
+        logPrivateEvent(st, "Paid", amt, true, false);
         return amt;
       }
 
@@ -1381,9 +1434,10 @@
         if (!pendingCmd || pendingCmd.type === "unknown") return showToast("Select a student & action");
         const st = pendingCmd.st;
         if (pendingCmd.type === "had") {
+          const wasOneTime = Boolean(st.oneTime);
           st.unpaidSessions++; st.lastStatus = "Had";
-          logPrivateEvent(st, "Had Session", st.rate, false);
-          removeIfOneTime(st);
+          logPrivateEvent(st, "Had Session", st.rate, false, false);
+          if (wasOneTime) removeIfOneTime(st, "Had Session");
         } else if (pendingCmd.type === "paid") {
           markPrivatePaid(st);
         } else if (pendingCmd.type === "absent") {
@@ -1440,6 +1494,7 @@
             const parsed = JSON.parse(String(r.result || "{}"));
             if (Array.isArray(parsed.privateStudents)) {
               state = { ...DEFAULT_STATE, ...parsed, activeTab: "home", schoolDate: todayISO(), privateView: todayDay };
+              if (!Array.isArray(state.extraPrivateRecords)) state.extraPrivateRecords = [];
               saveState(); render(); showToast("Backup restored");
             }
           } catch (_) { showToast("Invalid JSON"); }
@@ -1671,21 +1726,23 @@
         c.querySelectorAll("[data-phad]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.phad);
           if (!st) return;
+          const wasOneTime = Boolean(st.oneTime);
           st.unpaidSessions++; st.lastStatus = "Had";
-          logPrivateEvent(st, "Had Session", st.rate, false);
-          const removed = removeIfOneTime(st);
+          logPrivateEvent(st, "Had Session", st.rate, false, false);
+          if (wasOneTime) removeIfOneTime(st, "Had Session");
           saveState();
-          showToast(removed ? `${st.name}: one-time session removed` : `${st.name}: session logged (${todayISO()})`);
+          showToast(wasOneTime ? `${st.name}: extra session added to report & removed` : `${st.name}: session logged (${todayISO()})`);
           render();
         }));
         c.querySelectorAll("[data-pmiss]").forEach((b) => b.addEventListener("click", () => {
           const st = state.privateStudents.find((x) => x.id === b.dataset.pmiss);
           if (!st) return;
+          const wasOneTime = Boolean(st.oneTime);
           st.lastStatus = "Canceled";
-          logPrivateEvent(st, "Canceled", 0, false);
-          const removed = removeIfOneTime(st);
+          logPrivateEvent(st, "Canceled", 0, false, false);
+          if (wasOneTime) removeIfOneTime(st, "Canceled");
           saveState();
-          showToast(removed ? `${st.name}: one-time session removed` : `${st.name}: canceled (${todayISO()})`);
+          showToast(wasOneTime ? `${st.name}: extra canceled session added to report & removed` : `${st.name}: canceled (${todayISO()})`);
           render();
         }));
         c.querySelectorAll("[data-ppaid]").forEach((b) => b.addEventListener("click", () => {
@@ -1706,7 +1763,11 @@
         if (!isSchool) {
           const due = st.unpaidSessions * st.rate;
           const unpaidRows = (st.history || []).filter((h) => !h.paid && (h.type === "Had Session" || h.type === "Canceled")).slice().reverse();
-          const lines = unpaidRows.map((h) => `- ${h.date}: ${h.type === "Had Session" ? (isAr ? "تمت الحصة" : "Taken") : (isAr ? "ملغاة" : "Canceled")}`).join("\n");
+          const lines = unpaidRows.map((h) => {
+            const extraTag = h.extraOneTime ? (isAr ? " (إضافية)" : " (Extra)") : "";
+            const statusText = h.type === "Had Session" ? (isAr ? "تمت الحصة" : "Taken") : (isAr ? "ملغاة" : "Canceled");
+            return `- ${h.date}: ${statusText}${extraTag}`;
+          }).join("\n");
           return isAr
             ? `تقرير الطالب/ة ${st.name} (الحصص غير المدفوعة):\n${lines || "- لا توجد حصص غير مدفوعة"}\nالإجمالي المستحق: ${due}`
             : `Report for ${st.name} (Unpaid sessions):\n${lines || "- No unpaid sessions"}\nTotal Due: ${due}`;
@@ -1852,7 +1913,7 @@
                 <table class="rep-table">
                   <thead><tr><th>Date</th><th>Session Status</th><th>Fee</th></tr></thead>
                   <tbody>
-                    ${unpaidRows.length ? unpaidRows.map((h) => `<tr><td>${h.date}</td><td>${h.type === "Had Session" ? "Taken" : "Canceled"}</td><td>${h.type === "Had Session" ? st.rate : 0}</td></tr>`).join("") : `<tr><td colspan="3" class="meta">All clear! No unpaid sessions.</td></tr>`}
+                    ${unpaidRows.length ? unpaidRows.map((h) => `<tr><td>${h.date}</td><td>${h.type === "Had Session" ? "Taken" : "Canceled"}${h.extraOneTime ? " (Extra)" : ""}</td><td>${h.type === "Had Session" ? st.rate : 0}</td></tr>`).join("") : `<tr><td colspan="3" class="meta">All clear! No unpaid sessions.</td></tr>`}
                   </tbody>
                   <tfoot><tr><td colspan="2">Total Money Due</td><td>${totalDue}</td></tr></tfoot>
                 </table>
